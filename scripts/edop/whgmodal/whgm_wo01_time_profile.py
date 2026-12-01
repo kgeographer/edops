@@ -10,7 +10,8 @@ record. The generator files are not changed: timers wrap W.get_json and the conn
 listed with their reason.
 
 Output: output/edop/whgmodal/wo01/item1_stage_times.csv and item1_units.csv.
-Usage: python -m scripts.edop.whgmodal.whgm_wo01_time_profile [N] [tag]      (the local server must be running; tag goes into the output names)
+Usage: python -m scripts.edop.whgmodal.whgm_wo01_time_profile [N] [tag] [now]
+(the local server must be running; tag goes into the output names; now: pairs, flow and ring built at request time)
 """
 import re
 import sys
@@ -92,8 +93,31 @@ def sample_basins(conn, n=50, n_coast=10, n_large=10):
     return [(int(h), float(la), float(lo), k) for h, la, lo, k in out]
 
 
-def time_one(lat, lon, conn_t, tables):
-    """Stage times (s) for one profile request as the generator builds it, and the filled units."""
+def now_tables(conn, lat, lon, rivers):
+    """The generator's pairs, flow and ring inputs for one point, built at request time (items 2b, 2c) instead of read from the
+    saved tables: (pairs, flow, ring, rivers) in the shapes build_facts takes. Rivers stay the saved table (not in item 2)."""
+    from scripts.edop.whgmodal import flow_now as FN
+    from scripts.edop.whgmodal import ring_now as RN
+    r = conn.execute('SELECT hybas_id FROM public.basin06 WHERE ST_Intersects(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1',
+                     (lon, lat)).fetchone()
+    if r is None:
+        return pd.DataFrame(columns=['core_id', 'nb_id', 'shared_km']), pd.DataFrame(columns=['core_id', 'nb_id', 'flow_real']), {}, rivers
+    hid = int(r[0])
+    nbs = RN.neighbours(conn, hid)
+    pairs = pd.DataFrame([dict(core_id=hid, nb_id=h, shared_km=s) for h, _, s in nbs], columns=['core_id', 'nb_id', 'shared_km'])
+    fl = FN.flow(conn, hid, [h for h, _, _ in nbs])
+    flow = pd.DataFrame([dict(core_id=hid, nb_id=h, flow_real=c) for h, c in fl.items()], columns=['core_id', 'nb_id', 'flow_real'])
+    return pairs, flow, {hid: RN.ring_rows(conn, hid, nbs)}, rivers
+
+
+def time_one(lat, lon, conn_t, tables, now=False):
+    """Stage times (s) for one profile request as the generator builds it, and the filled units. now: pairs, flow and ring
+    are built at request time (timed as now_ring_flow) instead of taken from the saved tables."""
+    t_now = 0.0
+    if now:
+        t0 = time.perf_counter()
+        tables = now_tables(conn_t._c, lat, lon, tables[3])
+        t_now = time.perf_counter() - t0
     pairs, flow, ring, rivers = tables
     app = {}
     orig = W.get_json
@@ -124,11 +148,12 @@ def time_one(lat, lon, conn_t, tables):
     st['facts_other'] = t_facts - sum(st.get(k, 0.0) for k in list(st) if k.startswith(('app_', 'db_')))
     st['fill_units'] = t_fill
     st['build_record'] = t_rec
-    st['total'] = t_facts + t_fill + t_rec
+    st['now_ring_flow'] = t_now
+    st['total'] = t_now + t_facts + t_fill + t_rec
     return st, F, U, rec
 
 
-def main(n=50, tag=''):
+def main(n=50, tag='', now=False):
     OUT.mkdir(parents=True, exist_ok=True)
     conn = db_connect()
     tables = (pd.read_csv(C.OUT / 'q1_pairs.csv', dtype={'tag': str}), pd.read_csv(C.OUT / 'q2_flow_pairs.csv', dtype={'tag': str}),
@@ -137,12 +162,12 @@ def main(n=50, tag=''):
     ct = TimedConn(conn)
     name, (wlat, wlon) = next(iter(C.PLACES.items()))
     t0 = time.perf_counter()
-    time_one(wlat, wlon, ct, tables)                      # warm-up: the invalid-ecoregion list, connection, caches
+    time_one(wlat, wlon, ct, tables, now)                 # warm-up: the invalid-ecoregion list, connection, caches
     print(f'warm-up ({name}): {time.perf_counter() - t0:.1f}s', flush=True)
     rows, units = [], []
     for i, (hid, lat, lon, kind) in enumerate(sample, 1):
         try:
-            st, F, U, rec = time_one(lat, lon, ct, tables)
+            st, F, U, rec = time_one(lat, lon, ct, tables, now)
         except Exception as e:                              # a stage that fails is a finding
             rows.append(dict(hid=hid, kind=kind, lat=lat, lon=lon, error=f'{type(e).__name__}: {e}'[:200]))
             print(f'{i:2d} {hid} {kind}: FAILED {type(e).__name__}: {e}', flush=True)
@@ -166,4 +191,4 @@ def main(n=50, tag=''):
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 50, sys.argv[2] if len(sys.argv) > 2 else '')
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 50, sys.argv[2] if len(sys.argv) > 2 else '', 'now' in sys.argv[3:])
