@@ -92,18 +92,17 @@ _INVALID = []
 
 
 def invalid_ids(conn):
-    """eco_ids whose geometry is not valid (69 of 847); they go through ST_MakeValid before any measuring."""
+    """eco_ids whose stored geometry is not valid (69 of 847). The queries here read geom_valid (scripts/edop/whgmodal/whgm_build_ecoregion_geom_valid.py); this list is kept for the WO-01 measuring scripts."""
     if not _INVALID:
         _INVALID.extend(int(r[0]) for r in conn.execute('SELECT eco_id FROM gaz."Ecoregions2017" WHERE NOT ST_IsValid(geom)').fetchall())
     return _INVALID
 
 
 NEXT_SQL = """
-SELECT e.eco_id::bigint, e.eco_name, ST_Distance(ev.g::geography, p.g::geography) / 1000.0 AS km
+SELECT e.eco_id::bigint, e.eco_name, ST_Distance(e.geom_valid::geography, p.g::geography) / 1000.0 AS km
 FROM gaz."Ecoregions2017" e
-CROSS JOIN LATERAL (SELECT CASE WHEN e.eco_id = ANY(%(inv)s) THEN ST_MakeValid(e.geom) ELSE e.geom END AS g) ev
 CROSS JOIN (SELECT ST_SetSRID(ST_MakePoint(%(lon)s, %(lat)s), 4326) AS g) p
-WHERE ST_DWithin(e.geom, p.g, %(deg)s) AND e.eco_id <> %(own)s
+WHERE ST_DWithin(e.geom_valid, p.g, %(deg)s) AND e.eco_id <> %(own)s
 ORDER BY km LIMIT 1"""
 SEARCH_DEG = 4.0   # prefilter in degrees (about 440 km of latitude; 150 km of longitude at 70 degrees north)
 
@@ -112,22 +111,21 @@ SEARCH_DEG = 4.0   # prefilter in degrees (about 440 km of latitude; 150 km of l
 def next_ecoregion(conn, lat, lon, own_eco_id):
     """(eco_id, name, km) of the nearest ecoregion polygon other than `own_eco_id`, measured from the point; None when
     there is none within the search window. Distance to the polygon, so an ecoregion that adjoins the point's is 0 km."""
-    r = conn.execute(NEXT_SQL, dict(inv=invalid_ids(conn), lon=lon, lat=lat, deg=SEARCH_DEG, own=own_eco_id)).fetchone()
+    r = conn.execute(NEXT_SQL, dict(lon=lon, lat=lat, deg=SEARCH_DEG, own=own_eco_id)).fetchone()
     return (int(r[0]), r[1], float(r[2])) if r else None
 
 
 SHARES_SQL = """
-SELECT e.eco_id::bigint, e.eco_name, ST_Area(ST_Intersection(b.geom, ev.g)::geography) / ST_Area(b.geom::geography) AS share
+SELECT e.eco_id::bigint, e.eco_name, ST_Area(ST_Intersection(b.geom, e.geom_valid)::geography) / ST_Area(b.geom::geography) AS share
 FROM public.basin06 b
-JOIN gaz."Ecoregions2017" e ON e.geom && b.geom
-CROSS JOIN LATERAL (SELECT CASE WHEN e.eco_id = ANY(%s) THEN ST_MakeValid(e.geom) ELSE e.geom END AS g) ev
-WHERE b.hybas_id = %s AND ST_Intersects(ev.g, b.geom)"""
+JOIN gaz."Ecoregions2017" e ON e.geom_valid && b.geom
+WHERE b.hybas_id = %s AND ST_Intersects(e.geom_valid, b.geom)"""
 
 
 def eco_shares(conn, hid):
     """[(eco_id, name, share of the basin's area)] for every ecoregion that has area in the basin, largest first. The
     shares do not sum to 1 where part of the basin lies outside every ecoregion polygon (coasts, lakes)."""
-    rows = conn.execute(SHARES_SQL, (invalid_ids(conn), int(hid))).fetchall()
+    rows = conn.execute(SHARES_SQL, (int(hid),)).fetchall()
     return sorted(((int(a), b, float(c)) for a, b, c in rows if c and c > 0), key=lambda r: -r[2])
 
 
