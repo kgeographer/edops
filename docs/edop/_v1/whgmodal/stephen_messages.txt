@@ -1,0 +1,26 @@
+20 Nov
+
+Hi Stephen,
+
+Looking at the github doc in developer/ again, I see there is a pretty clear way forward notwithstanding possible profile changes. I’d like to be confident I can generate profiles and not redo them - they take too long as it stands to deliver dynamically so they will be persisted for instant retrieval 16k at L06 (hours) and 190k at L08 (Claude says that may be a few days; we’ll see, might rent some cloud for it). 
+
+All of which is to say that I can start putting to gather the /whgmodal endpoint around Dec1, and I hope it will be testable by mid-month. Profiles may have some placeholders at first.
+
+There are a few open questions in my mind, likely more as we proceed…
+I get that you can’t provide a name - too often so many - or a single lat/lon in many cases (same). My impression is that you would send a hull (normally pretty tight) for places with multiple geoms, invoking an area response. The sig engine does different things for settlements and polities; I will have to work out what existing algos will make of a hull that might intersect multiple basins
+I’m guessing that delivering series will have some “wrinkles” - they can no doubt be ironed out but there are some unknowns right now.
+
+The existing ‘engine’ is tuned for UI display and the generic public API, so there is actual work to get /whgmodal happening. Look forward to it, and Claude seems eager.
+
+I’ll be back in touch after the 1st.
+
+best, Karl
+
+===============
+
+Thanks, Karl. I owe you a couple of answers, apologies for obvious detail...
+You'll have spotted that the v4 release is being developed within the live v3 site as a series of beta features visible only to `beta_tester` users, of which you are one. Version 4 was originally conceived primarily as a switch to a graph DB engine, but while developing PLATO I realised that the switch would be an unnecessary complication with drawbacks as well as small advantages, and so in my mind at least the full release could and should happen early next year. But there's really no rush to implement any of this EDOPS integration: the buttons could remain hidden until the service is ready.
+One of the things that drops out of the switch is that a v4 `place` is simply one gazetteer's set of attestations about a spatial entity: a `locus` is a cluster of such `places` that share a dynamic set of similarities - that set of similarities is defined by a search recipe. That's why for EDOPS requests from search results we don't specify a fixed name or geometry but instead provide a `locus` as an unfixed hull (usually tight as you say). A request from a contributed `place` is of course a fixed set of geometries (usually a set of only one), but frequently not the exact same set of geometries as another `place` attested to be `sameAs`.
+... and some questions. Would there be any efficiency gains from our breaking requests down into separate facets, each requiring a user click? If I understand correctly how it works, I guess your engine might usefully cache internal basin-overlap computations from a user's initial call so that any subsequent calls could be processed more efficiently. And if that's the case, (a) do we actually need a dedicated `/whgmodal` endpoint or could we simply use your public API, and (b) would you still need to build your caches? This may be a dumb question because I don't know how you handle settlements and polities, but could multi-basin data-merging practically be done in the user's browser, giving them the option of examining each basin individually?
+
+Please don't respond before you reach Nepal - safe and happy travels!
