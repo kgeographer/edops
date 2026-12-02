@@ -5,8 +5,14 @@ Smoke tests against the deployed v1 alpha (EDOPS_SITE_MODE=v1alpha). Skipped unl
 
     EDOPS_ALPHA_URL=https://edopsv1a.computingplace.org python -m pytest tests/test_live_alpha.py -v     (or ./smoke_alpha.sh)
 
+A local run (to check the tests before a deploy) needs a server in alpha mode whose public address is itself, e.g.
+    EDOPS_SITE_MODE=v1alpha EDOPS_PUBLIC_URL=http://127.0.0.1:8767 python -m uvicorn app.main:app --port 8767
+    EDOPS_ALPHA_URL=http://127.0.0.1:8767 ./smoke_alpha.sh
+(the two nginx checks are skipped on plain http).
+
 Checks the alpha's own surface: the new pages, the alpha mode (banner, noindex, no analytics tag, 0.4 pages answering 404 with a
-pointer), the API on the v1 code (signature_version 0.5, GEDA in Band T), HTTPS and the /api/ cache. Does not depend on the local
+pointer), the API on the v1 code (signature_version 0.5, GEDA in Band T, LBDA on scope=basin, the profile route with and without
+a name and with a river sentence, the 404 with sources), HTTPS and the /api/ cache. Does not depend on the local
 database. Every request to a logged endpoint carries src=ui_aux, which the query log skips, so running this adds no rows to
 public.query_log. (The 0.4 smoke test, test_live_server.py, asserts signature_version 0.4 and is for the live 0.4 site.)
 """
@@ -79,6 +85,7 @@ def test_http_redirects_to_https():
     assert r.status_code == 301 and r.headers["location"] == BASE + "/edops"
 
 
+@pytest.mark.skipif(not BASE.startswith("https://"), reason="the cache header comes from nginx, which a local run has not")
 def test_api_responses_pass_through_the_cache_layer(alpha):
     r = alpha.get("/api/health")
     assert r.headers["x-cache-status"] in ("MISS", "HIT", "UPDATING", "STALE", "BYPASS", "EXPIRED")
@@ -101,7 +108,7 @@ def test_band_t_says_why_geda_is_not_applied_outside_its_footprint(alpha):
     r = alpha.get("/api/areas", params={"scope": "single_basin", **CUSCO, "level": 6, "bands": "T", "from_year": 1438, "to_year": 1470, **QUIET})
     assert r.status_code == 200
     d = r.json()
-    assert {s["id"]: s["reason"] for s in d["sources"]["not_applied"]} == {"geda": "outside_footprint"}
+    assert {s["id"]: s["reason"] for s in d["sources"]["not_applied"]} == {"geda": "outside_footprint", "lbda_v3": "outside_footprint"}
     assert any(row["variable"].startswith("hyde_") for row in d["rows"])
 
 
@@ -120,3 +127,47 @@ def test_the_atlas_data_the_explorer_needs(alpha):
 def test_unknown_polity_is_a_404(alpha):
     r = alpha.get("/api/areas", params={"scope": "polity", "polity": "Nowhere Empire", "year": 1000, **QUIET})
     assert r.status_code == 404
+
+
+CHACO = {"lat": 36.06, "lon": -107.96}             # inside LBDA's footprint
+COLOGNE = {"lat": 50.9375, "lon": 6.9603}         # on the Rhine
+SEA = {"lat": 0.0, "lon": -30.0}                  # open water
+
+
+def _profile(alpha, **p):
+    r = alpha.get("/api/profile", params={"level": 6, **p, **QUIET})
+    assert r.status_code == 200, r.text[:300]
+    return r.json()
+
+
+def test_a_profile_with_and_without_a_name(alpha):
+    named = _profile(alpha, **TIMBUKTU, name="Timbuktu")
+    plain = _profile(alpha, **TIMBUKTU)
+    assert named["sections"][0]["text"].startswith("Timbuktu sits at about")
+    assert plain["sections"][0]["text"].startswith("This place sits at about") and plain["place"] is None
+    assert {"basinatlas_v1", "resolve_ecoregions_2017"} <= {s["id"] for s in named["sources"]["used"]}
+    # the link in the response points at this site: EDOPS_PUBLIC_URL is set on the service
+    assert named["links"]["signature"].startswith(BASE + "/api/signature?scope=basin")
+
+
+def test_a_profile_has_river_sentences_so_the_river_tables_are_there(alpha):
+    d = _profile(alpha, **COLOGNE, name="Cologne")
+    units = {u["id"]: u["text"] for u in d["units"]}
+    assert units["S3.1"] == "Cologne is on the Rhine."
+    assert {"hydrorivers_v1", "openstreetmap", "wikidata"} <= {s["id"] for s in d["sources"]["used"]}
+
+
+def test_scope_basin_serves_lbda_inside_its_footprint(alpha):
+    r = alpha.get("/api/signature", params={**CHACO, "scope": "basin", "level": 6, "bands": "T", "from_year": 1100, "to_year": 1110, **QUIET})
+    assert r.status_code == 200, r.text[:300]
+    d = r.json()
+    assert d["signature_bands"]["T"]["lbda_pmdi"]["status"] == "ok" and len(d["signature_bands"]["T"]["lbda_pmdi"]["series"]) == 11
+    assert "lbda_v3" in {s["id"] for s in d["sources"]["used"]}
+
+
+@pytest.mark.parametrize("path,extra", [("/api/profile", {}), ("/api/signature", {"scope": "basin"})])
+def test_open_water_is_a_404_with_sources(alpha, path, extra):
+    r = alpha.get(path, params={**SEA, "level": 6, **extra, **QUIET})
+    assert r.status_code == 404
+    d = r.json()
+    assert d["reason"] == "no_basin_nearby" and [s["id"] for s in d["sources"]["used"]] == ["basinatlas_v1"]

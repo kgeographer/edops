@@ -13,6 +13,7 @@ Session-by-session detail lives in `logs/session_log_YYYYMMDD.md`. Git commit no
 - `docs/edop/demo/DEMO_tracker.md` — frozen reference (DEMO closed 2026-07-18)
 - `docs/design/deferred_items_register.md` — cross-phase parked items
 - `docs/{cdop|edop}/{phase}/wo{nn}_findings.md` — per-WO findings
+- **Active phase — whgmodal (the public profile route for WHG; since 2026-12-01):** `docs/edop/_v1/whgmodal/` (files `whgm_wo0N_*`; scripts in `scripts/edop/whgmodal/`). **Start with `whgm_wo03_summary.md`**; each WO has a spec, `_summary.md` and `_results.md`. Branch `whgmodal`, cut from `v1`. Detail: `logs/session_log_2026120{1,2}.md`.
 - **Active phase — Regionality:** `docs/edop/_v1/regionality/` (files prefixed `reg_`; scripts, notebooks and tests under `regionality/` subfolders). **Start with `reg_post-wo05-cc.md` (status after WO-05) and `reg_wo06_summary.md` / `reg_wo06_summary02.md`**; per-WO records are `reg_wo0{4,5,6,7,8}_results.md` and `_summary.md`, each ending in a "Needs attention" list. **LBDA (WO-07, WO-08) closed 2026-11-20: start with `reg_wo08_summary.md` and `reg_wo07_summary.md`.**
 - **Active phase — Dashboard (design begun 2026-11-14, build since 2026-11-15; WO-01 to WO-10 done; branch `dashboard`, cut from `v1`):** `docs/edop/_v1/dashboard/` — **read `pre-design_notes_cc.md` there first** (the brief for the design sessions with Fable; Karl's voice), then `dash_wo10_summary.md` (the latest work order; each `dash_wo0N_*` has a spec, a `_summary.md` and a `_results.md` ending in a needs-attention list; Fable drafts the specs; no tracker yet); sibling `dashboard/` dirs under `docs/design/`, `notebooks/edop/`, `output/edop/`, `scripts/edop/`, `tests/` — **design material and WO-02 results: start with `docs/design/dashboard/wo02_summary.md`**
 
@@ -67,6 +68,8 @@ Research framing: `documentation/EDOP_summary_v04.md`
 ---
 
 ## Current work
+
+**whgmodal (WO-01 to WO-03 done 2026-12-01 to 02 on branch `whgmodal`; awaiting Opus and Karl review).** On this branch `GET /api/profile` is public and generates a profile for any point at request time (about 1.7 s locally): name-free text without a `name`, live river sentences (`EDOPS_PROFILE_RIVERS`), a `sources` list, signature link host from `EDOPS_PUBLIC_URL`; LBDA is served on `scope=basin`; no-basin 404s carry `sources`. **Not merged into `v1`, not deployed, not pushed:** the merge, full suite and deploy are a separate step after review. The server needs database objects first (`geom_valid`, `lbda_climate`, coastline and river tables; list in `whgm_wo03_results.md`). Local dev server runs `--reload`. Detail: `logs/session_log_2026120{1,2}.md`.
 
 **Regionality (interim stop 2026-11-14).** Done on `regionality`, `registry` and `geda`, now inside `v1`. Goal: serve datasets without global coverage through a
 source registry. **Done:** `documentation/EDOPS_source_registry.yaml` (ten sources with LBDA, WO-07; the YAML is the only copy) read by
@@ -199,6 +202,7 @@ cut from `v1`) and are merged back into `v1` when accepted ("merge `X` back into
   moved); the server then pulls as usual. Not done, discussed as optional hardening: GitHub branch protection on `main`, and
   deploying from a tag or a `release` branch so an accidental pull cannot ship unfinished work.
 - Commit, merge and push are separate asks. Tags: `v0.3`, `v0.4` (cutover marker), `v0.4.1` and `v0.4.2` (releases).
+- `whgmodal` (cut from `v1` 2026-12-01; local only, not merged back or pushed as of 2026-12-02).
 - Branches as of 2026-11-20: `main` (v0.4.2 and later `main` commits; untouched by v1 work), `v1` (trunk; holds the whole Dashboard phase since 2026-11-18, and is what the v1 alpha runs), `dashboard` (Dashboard phase; behind `v1` by the `lbda` merge until `v1` is merged into it; on origin), `lbda` (reg WO-07 and WO-08; merged back into `v1` 2026-11-20; local, not pushed), `regionality`, `registry`, `geda` (history; all on origin) and
   the `claude/…` remote seed-docs branch. Retired (everything real in them is in `main`): the earlier `dashboard`, `mapfix`, `mapfix2`,
   `042`, the `whg-profile` branches. Older cleanup list: `logs/branch_cleanup_20261025.txt`.
