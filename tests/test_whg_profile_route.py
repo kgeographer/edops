@@ -175,3 +175,11 @@ def test_sources_that_did_not_contribute_are_left_out(monkeypatch):
 def test_a_coast_statement_credits_natural_earth():
     used = _sources(lat=31.2001, lon=29.9187, name="Alexandria")                 # a coastal basin
     assert "natural_earth_10m" in used
+
+
+def test_the_signature_link_points_at_the_site_the_setting_names(monkeypatch):
+    rec = STORED["tbilisi"]
+    p = dict(lat=rec["lat"], lon=rec["lon"], level=6, name="Tbilisi")
+    assert _get(**p).json()["links"]["signature"].startswith("https://edops.computingplace.org/api/signature?scope=basin")
+    monkeypatch.setattr(settings, "EDOPS_PUBLIC_URL", "https://edopsv1a.computingplace.org")
+    assert _get(**p).json()["links"]["signature"].startswith("https://edopsv1a.computingplace.org/api/signature?scope=basin")

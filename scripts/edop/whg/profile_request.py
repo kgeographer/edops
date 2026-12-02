@@ -126,7 +126,8 @@ def sources_for(rec, links):
 def to_route_response(rec, level, moved, name, explain=False):
     """The lean response (wo10_profiles.to_response) plus what a caller of the route needs: the level served, the point's
     move, each unit with the scope it speaks for, and (explain) the generator's working."""
-    out = P.to_response(rec)
+    from app.settings import settings
+    out = P.to_response(rec, settings.EDOPS_PUBLIC_URL)
     out.update(place=name, name_given=bool(name), level_requested=level, level_served=6, sources=sources_for(rec, out['links']))
     if level == 8:
         out['level_note'] = 'Level 8 request: this is the profile of the Level 6 parent basin (hybas_id), an interim arrangement.'

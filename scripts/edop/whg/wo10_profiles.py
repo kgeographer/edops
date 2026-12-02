@@ -150,7 +150,7 @@ def build_record(name, F, U, generated):
     return rec
 
 
-def to_response(rec):
+def to_response(rec, site=None):
     """The proposed /whgmodal response for a place, from its stored record: what a consumer needs and nothing of the generator's
     own working (template lines, slot values, unit traces, fill notes: these would come with ?explain=1). The credit for
     river names (OpenStreetMap, ODbL) is a sentence in the About section's text. Links are absolute."""
@@ -172,7 +172,7 @@ def to_response(rec):
                                                     units=dict(precip_mm='millimetres per month', temp_c='degrees Celsius, monthly mean'),
                                                     note='Monthly climatology of the basin that contains the place, not of the point.',
                                                     precip_mm=m['precip_mm'], temp_c=m['temp_c']),
-                links=dict(ecoregions=eco, wikipedia=by_id.get('S9.2'), signature=SITE + by_id['signature']))
+                links=dict(ecoregions=eco, wikipedia=by_id.get('S9.2'), signature=(site or SITE) + by_id['signature']))
 
 
 def write_records(records, directory=PROFILES_DIR, response_directory=None):
