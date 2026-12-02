@@ -14,6 +14,10 @@ from scripts.shared.http_agent import user_agent
 
 RIVERS_CSV = W.ROOT / 'output' / 'edop' / 'whg' / 'wo07_rivers.csv'
 LABELS_CSV = W.ROOT / 'output' / 'edop' / 'whg' / 'wo07_river_labels.csv'
+# Stopgap (retire with the request-time lookup, WO-02 item 4): the ten sample places' rows and the labels they name, tracked.
+SAMPLE_DIR = W.ROOT / 'app' / 'static' / 'profiles' / 'river_stopgap'
+SAMPLE_RIVERS_CSV = SAMPLE_DIR / 'rivers.csv'
+SAMPLE_LABELS_CSV = SAMPLE_DIR / 'labels.csv'
 
 CLASSES = (4, 5, 6)       # minimum size of the nearest river tried: ord_flow at or below 4 (100 m3/s), 5 (10 m3/s) or 6 (1 m3/s)
 STEP = 2                  # "much larger": this many discharge classes (a factor of 10 each) above the largest in the own basin
@@ -166,6 +170,11 @@ def load_table(path=RIVERS_CSV):
     return {r['key']: r for r in t.drop_duplicates('key', keep='last').to_dict('records')}
 
 
+def sample_table():
+    """{key: row dict} of the ten sample places, from the tracked stopgap file (the route's rivers; see SAMPLE_DIR)."""
+    return load_table(SAMPLE_RIVERS_CSV)
+
+
 def _val(row, k):
     v = row.get(k)
     return None if v is None or (isinstance(v, float) and np.isnan(v)) else v
@@ -188,8 +197,9 @@ def agrees(ne_name, label):
 
 def labels():
     """{wikidata id: English label} from the one-time lookup (fetch_labels); empty if it has not been run."""
-    if not _LABELS and LABELS_CSV.exists():
-        t = pd.read_csv(LABELS_CSV).fillna('')
+    path = LABELS_CSV if LABELS_CSV.exists() else SAMPLE_LABELS_CSV
+    if not _LABELS and path.exists():
+        t = pd.read_csv(path).fillna('')
         _LABELS.update({q: l for q, l in zip(t['qid'], t['label_en']) if l})
     return _LABELS
 

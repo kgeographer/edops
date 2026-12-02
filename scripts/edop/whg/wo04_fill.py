@@ -272,19 +272,24 @@ def val(F, key):
     return missing.row_value(F.get('rows'), key, sigval(F['pub'], key))
 
 
-def build_facts(lat, lon, conn, pairs, flow, ring=None, rivers=None):
+def build_facts(lat, lon, conn, pairs, flow, ring=None, rivers=None, fetch=None):
     """Everything the units read, for one point. pairs and flow are the saved WO-03 ring and flow tables; ring is
-    wo06_rings.load_table() ({core hybas_id: rows}), needed only once the template carries the ring comparison lines."""
-    pub, ar = fetch_point(lat, lon)
+    wo06_rings.load_table() ({core hybas_id: rows}), needed only once the template carries the ring comparison lines.
+    fetch(lat, lon) -> (signature, areas payload) replaces the two calls to the local app (default: fetch_point); a route
+    that moves a point itself reports it as signature['point_moved'], which sets snap_m."""
+    fetch = fetch or fetch_point
+    pub, ar = fetch(lat, lon)
     snap = None
     if pub is None and has('S8.3'):   # a point just outside the basin data is moved to the nearest basin (WO-08 B5)
         from scripts.edop.whg import wo08_units
         snap = wo08_units.snap_point(conn, lat, lon)
         if snap:
-            pub, ar = fetch_point(snap[2], snap[3])
+            pub, ar = fetch(snap[2], snap[3])
             if ar is None or int(ar['scope']['hybas_id']) != snap[0]:
                 pub, ar, snap = None, None, None
     F = dict(lat=lat, lon=lon, pub=pub, areas=ar, hid=None, snap_m=None if snap is None else snap[1])
+    if snap is None and pub is not None and pub.get('point_moved'):
+        F['snap_m'] = pub['point_moved']['distance_m']
     if rivers is not None:
         from scripts.edop.whg import wo07_rivers
         F['river'] = rivers.get(wo07_rivers.key(lat, lon))
