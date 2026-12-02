@@ -165,4 +165,4 @@ curl "https://edops.computingplace.org/api/signature?scope=area&geom_wkt=POLYGON
 ---
 
 *EDOPS is part of the [Computing Place](https://computingplace.org) research initiative.*
-*Contact: karl.geog@gmail.com*
+*Questions and bug reports: [GitHub issues](https://github.com/kgeographer/edops/issues)*

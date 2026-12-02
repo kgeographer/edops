@@ -13,13 +13,15 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from scripts.shared.http_agent import user_agent
+
 # Output paths
 OUTPUT_DIR = Path("output/corpus")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Wikipedia API setup
 wiki = wikipediaapi.Wikipedia(
-    user_agent="EDOP-Corpus/1.0 (karl.geog@gmail.com)",
+    user_agent=user_agent("EDOP-Corpus/1.0"),
     language='en'
 )
 

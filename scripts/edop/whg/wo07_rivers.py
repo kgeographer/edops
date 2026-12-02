@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.edop.whg import wo04_fill as W
+from scripts.shared.http_agent import user_agent
 
 RIVERS_CSV = W.ROOT / 'output' / 'edop' / 'whg' / 'wo07_rivers.csv'
 LABELS_CSV = W.ROOT / 'output' / 'edop' / 'whg' / 'wo07_river_labels.csv'
@@ -288,7 +289,7 @@ def fill_river_units(F, ok, no):
 # ---- proper river names: Wikidata labels for the Natural Earth lines' wikidataid ---------------------------------------
 
 WD_API = 'https://www.wikidata.org/w/api.php'
-WD_AGENT = 'EDOPS-research/0.4 (https://edops.computingplace.org; karl.geog@gmail.com) river-label lookup'
+WD_AGENT = user_agent('EDOPS-research/0.4', 'river-label lookup')
 
 
 def ne_ids():

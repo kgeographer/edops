@@ -133,7 +133,7 @@ NOTES_SECTION = """## Notes for application developers
 ---
 
 *EDOPS is part of the [Computing Place](https://computingplace.org) research initiative.*
-*Contact: karl.geog@gmail.com*
+*Questions and bug reports: [GitHub issues](https://github.com/kgeographer/edops/issues)*
 """
 
 

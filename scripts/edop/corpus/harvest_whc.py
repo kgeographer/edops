@@ -18,6 +18,7 @@ from urllib.parse import unquote
 
 import psycopg
 from dotenv import load_dotenv
+from scripts.shared.http_agent import user_agent
 
 load_dotenv()
 
@@ -32,7 +33,7 @@ with open(MAPPING_FILE) as f:
 
 # Wikipedia API setup
 wiki = wikipediaapi.Wikipedia(
-    user_agent="EDOP-Corpus/1.0 (karl.geog@gmail.com)",
+    user_agent=user_agent("EDOP-Corpus/1.0"),
     language='en'
 )
 

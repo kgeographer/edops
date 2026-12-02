@@ -1,12 +1,13 @@
 import wikipediaapi
 import pandas as pd
+from scripts.shared.http_agent import user_agent
 from collections import Counter
 import re
 from urllib.parse import unquote
 
 # 1. Setup the API
 wiki = wikipediaapi.Wikipedia(
-  user_agent="WorldHeritageAudit/1.0 (karl.geog@gmail.com)",
+  user_agent=user_agent("WorldHeritageAudit/1.0"),
   language='en'
 )
 
