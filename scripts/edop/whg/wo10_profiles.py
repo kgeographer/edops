@@ -136,7 +136,7 @@ def build_record(name, F, U, generated):
         filled = W.tidy(_PLACEHOLDER.sub('', W.fmt(frame, vals)))
         if filled.strip():      # a section with nothing true to say has no heading either
             sections.append(dict(id=sec, title=W.fmt(sec + '.title', {}), filled=filled, runs=_runs(filled, links),
-                                 template=_segments(text[frame], U, vals)))
+                                 template=_segments(text[W.resolve_key(frame)], U, vals)))
     rec['sections'] = sections
     rec['monthly'] = _monthly(F)
     rec['buttons_title'] = W.fmt('S9.title', {})

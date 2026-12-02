@@ -47,7 +47,8 @@ def test_a_sample_place_matches_its_stored_profile(slug, stopgap_only):
     assert body["hybas_id"] == rec["hybas_id"] and body["level_served"] == 6
     assert {s["id"]: s["text"] for s in body["sections"]} == {s["id"]: s["filled"] for s in rec["sections"]}
     assert {u["id"]: u["text"] for u in body["units"]} == {k: v["text"] for k, v in rec["units"].items() if v["ok"] and v["text"]}
-    assert body["template_version"] == rec["template_version"] and body["generated"]
+    # the text must match; the version may have advanced by lines that add wording without changing any existing line (v24)
+    assert body["template_version"] >= rec["template_version"] and body["generated"]
 
 
 def test_a_place_in_no_basin_is_a_404_with_a_reason():
@@ -75,13 +76,21 @@ def test_a_point_just_off_the_coast_is_moved_and_says_so():
     assert any(u["id"] == "S8.3" and "moved" in u["text"] for u in r.json()["units"])
 
 
-def test_without_a_name_the_text_carries_a_marked_placeholder():
+def test_without_a_name_the_text_is_name_free():
     rec = STORED["tbilisi"]
     plain = _get(lat=rec["lat"], lon=rec["lon"], level=6).json()
     named = _get(lat=rec["lat"], lon=rec["lon"], level=6, name="Tbilisi").json()
-    assert plain["name_given"] is False and named["name_given"] is True
-    assert "[place name]" in plain["sections"][0]["text"] and "[place name]" not in named["sections"][0]["text"]
-    assert "Tbilisi" in named["sections"][0]["text"]
+    assert plain["name_given"] is False and plain["place"] is None and named["name_given"] is True and named["place"] == "Tbilisi"
+    first = plain["sections"][0]["text"]
+    assert first.startswith("This place sits at about") and named["sections"][0]["text"].startswith("Tbilisi sits at about")
+    texts = [s["text"] for s in plain["sections"]] + [u["text"] for u in plain["units"]]
+    assert not any("[place name]" in t or "{" in t for t in texts)
+
+
+def test_a_name_free_river_sentence_says_the_place(stopgap_only):
+    rec = STORED["timbuktu"]       # a sample place with a river sentence
+    units = {u["id"]: u["text"] for u in _get(lat=rec["lat"], lon=rec["lon"], level=6).json()["units"]}
+    assert "S3.1" in units and ("The place " in units["S3.1"] or "from the place" in units["S3.1"]) and "Timbuktu" not in units["S3.1"]
 
 
 def test_explain_adds_the_working_and_only_then():

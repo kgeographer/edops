@@ -6,7 +6,7 @@ This file is the product of the WO-04 to WO-07 work: the wording of the Environm
 
 **Every change is recorded.** Whoever edits this file (Karl, Opus or Claude Code) raises `Version:` by one and adds a line to Changes: `- vN | date | who | what and why`. The generator will not run if the newest line in Changes does not match `Version:`. Each generated file states the version, the last commit of this file, and whether it has been edited since.
 
-Version: 23
+Version: 24
 
 ## Changes
 
@@ -15,6 +15,7 @@ Version: 23
 - v3 | 2026-11-05 | CC | Two lines added, no other wording changed: `S3.2.undetermined` (empty, like endorheic; the sixth class of the Analysis tab's rule, a basin whose upstream area is under 500 km², where the rule makes no comparison) and `label.upstream` (readable names in the S8.2 lists, from the variable catalog; an upstream measure reads "Karst area (upstream)").
 - v4 | 2026-11-07 | CC | Water wording checked against the Analysis rule's classes over 306 sample basins (WO-05 item 2, `wo05_results.md`). New `S3.2.headwater`, used for the uniform and local classes when no other basin drains into this one (area ratio 1.05 or less; 118 of 181 such basins): "uniform" had said "1.0 times the size ... with much the same climate", which compares a basin with itself. `S3.2.local` rewritten: it had said "most of the water passing here falls locally", but 43 of 46 sample basins in the class have an upstream catchment over twice the local basin, and the class is the rule's residual. New `S3.2.coastal_large`, used when a coastal-terminal basin has an area ratio over 2: the rule tests only distance to the sea, so "little water arrives from upstream" is not safe there; `S3.2.coastal` unchanged otherwise. `S3.5.sea` and `S3.5.inland` reworded ("beyond its outlet") because "downstream of the basin" repeated the subject. Exogenous, endorheic and undetermined unchanged. Needs the script rule for the headwater and coastal_large switches (wo04_fill.py).
 - v5 | 2026-11-07 | CC | Ring comparison wording (WO-06), from Opus's draft in `wo06_basin-rings-comparisons.md` with these changes: `S6.2` (one line) is replaced by `S6.2.in_none`, `S6.2.in_one`, `S6.2.in_some`, `S6.2.out_one`, `S6.2.out_some` (new: a basin can drain into more than one of the basins around it, through a chain) and `S6.2.out_none`; new `S2.3.extreme`, `S2.3.count`, `S5.2.extreme`, `S5.2.count`, `S6.3.all`, `S6.4` (states the count of measures outside the neighbours' range, and is silent when there are none), `S6.5`; `cmp.<measure>.top|bottom|more|less` for every measure the sentences use (the full list is in the Comparisons part below; relief, slope, forest, karst and the soil shares have only top and bottom, since they appear only in S6.5). Precipitation has its own frames (`S2.3.extreme.precip`, `S2.3.count.precip`, `S6.3.all.precip`: "receives the least precipitation"), so that "dry", "wet", "arid" and "humid" are used for aridity only; extremes over the same set of basins and frame are joined into one sentence. Small numbers are written as words (one to ten) by the script. No existing wording changed, but the ring keys switch the new rules on: a template without them still regenerates as v4.
+- v24 | 2026-12-02 | Opus | Name-free variants for the public profile route (whgm WO-02/03), Karl's decision: nine new `.noname` keys beside the lines that use `{name}` (`S1.frame`, `S1.frame.nogist`, `S3.1.on`, `S3.1.named`, `S3.1.unnamed_on`, `S3.1.unnamed`, `S6.frame`, `S8.frame`, `S8.frame.noyears`). The generator is to use a `.noname` key when no name comes with the request (wired in WO-03); with a name, nothing changes. Setting opens "This place"; later sections say "the place"; Surroundings opens "The basin is one of…". No existing line changed. v23 kept as `profile_templates_v23.md`.
 - v23 | 2026-11-10 | CC | WO-10a, from Opus's reading of the Chaco Canyon page. An extremes sentence and a counts sentence about the same basins counted them two ways ("Of the eight basins that meet here, it receives the least precipitation and is the most arid. Its basin is warmer than four of the seven basins around it."). New `S2.3.extreme.counts` and `S5.2.extreme.counts` fold the counts into the extremes sentence: "Of the eight basins that meet here, it receives the least precipitation and is the most arid; of the other seven, it is warmer than four." They are used only when the counts are about the same set as the extremes; otherwise the two sentences stay as before. Wording is Opus's fold with "of the other seven" put first, so one or several counts read the same way.
 - v22 | 2026-11-10 | CC | WO-10a. `nobasin.text` is plain language: it had read "No basin contains this point (structured response `no_basin`; nearest basin: see WO-03 Q6). Every basin-keyed unit is empty.", which is developer wording and appears on the sample page and in the response for a place outside any basin (Tristan da Cunha). Karl's idea of the sentence: "This place lies outside any basin"; "in the data" and the profile are added so the reader knows what is missing.
 - v21 | 2026-11-10 | CC | WO-10a. `S5.1c` and `S5.both_none` name the land cover map ("in the GLC2000 land cover map, the commonest class other than cultivated land is …"): cropland and pasture are the BasinATLAS land-use extents and the cover class is GLC2000, so the figures can add up to more than 100% (Chaco Canyon 126%, Santa Fe 104%) and the sentence must not read as one partition of the basin. `{S8.2}` leaves `S8.frame` and `S8.frame.noyears`: it explained percentiles the page does not show, with catalog variable names; the unit is still filled and kept in the stored record, and its keys are unchanged. New `S6.2.out_chain` ("It drains into one of them, and its water then passes through {n} more.") for a basin with one direct downstream neighbour and others beyond it (Kaifeng: one, then a second three steps down); "flows on through two of them" had left the reader to wonder how water flows through two basins. `S6.2.out_some` stays for the other cases of more than one.
@@ -53,7 +54,9 @@ Slots are unit ids. `{S1.2c}`, `{S3.2}`, `{S5.1a}` and `{S5.1b}` are built from 
 Setting speaks about the place. `{S1.1b}` is the elevation at the point; `{S1.5a}` and `{S1.5b}` are the lowest and highest elevation in the basin that contains it; `{S1.2a}` is the ecoregion at the point.
 
 S1.frame: {name} sits at about {S1.1b} m above sea level, in a basin that runs from about {S1.5a} m to {S1.5b} m. It lies in the {S1.2a} ecoregion, {S1.2b}. {S1.2c} {S1.4}
+S1.frame.noname: This place sits at about {S1.1b} m above sea level, in a basin that runs from about {S1.5a} m to {S1.5b} m. It lies in the {S1.2a} ecoregion, {S1.2b}. {S1.2c} {S1.4}
 S1.frame.nogist: {name} sits at about {S1.1b} m above sea level, in a basin that runs from about {S1.5a} m to {S1.5b} m. It lies in the {S1.2a} ecoregion. {S1.2c} {S1.4}
+S1.frame.nogist.noname: This place sits at about {S1.1b} m above sea level, in a basin that runs from about {S1.5a} m to {S1.5b} m. It lies in the {S1.2a} ecoregion. {S1.2c} {S1.4}
 
 The other sections speak about the basin and say so.
 
@@ -69,9 +72,12 @@ S2.4: Its aridity index of {ai} falls in the UNEP {class} class.
 S4.frame: Across the basin, the land is {S4.1a}, with topsoil that averages {S4.1b}. The underlying rock is mostly {S4.2}. {S4.3}
 S5.frame: Around 2000, {S5.1a} and {S5.1b}; {S5.1c}. {S5.2}
 S6.frame: {name}'s basin is one of {S6.1a} that meet here. {S6.2} {S6.2c} {S6.3} {S6.5}
+S6.frame.noname: The basin is one of {S6.1a} that meet here. {S6.2} {S6.2c} {S6.3} {S6.5}
 S7.frame: {S7.2}
 S8.frame: The elevation and ecoregion under Setting are for {name} itself. The other figures describe the basin of about {S8.1a} km² that contains it, from global datasets of about {S8.1b}. {S8.3} {S8.point} {S8.osm}
+S8.frame.noname: The elevation and ecoregion under Setting are for the place itself. The other figures describe the basin of about {S8.1a} km² that contains it, from global datasets of about {S8.1b}. {S8.3} {S8.point} {S8.osm}
 S8.frame.noyears: The elevation and ecoregion under Setting are for {name} itself. The other figures describe the basin of about {S8.1a} km² that contains it, from global datasets. {S8.3} {S8.point} {S8.osm}
+S8.frame.noyears.noname: The elevation and ecoregion under Setting are for the place itself. The other figures describe the basin of about {S8.1a} km² that contains it, from global datasets. {S8.3} {S8.point} {S8.osm}
 S9.frame: {S9.1} [Ecoregion on OneEarth: {S9.4}] [Ecoregion on Wikipedia: {S9.2}] [Data as JSON: always]
 S9.frame.nowiki: {S9.1} [Ecoregion on OneEarth: {S9.4}] [Data as JSON: always]
 S5.frame.both_none: Around 2000, {S5.both_none}. {S5.2}
@@ -107,9 +113,13 @@ S3.2.endorheic:
 S3.2.undetermined:
 S3.2b.wetter: wetter
 S3.1.on: {name} is on the {river}.
+S3.1.on.noname: The place is on the {river}.
 S3.1.named: {name} is about {d} km from the {river}.
+S3.1.named.noname: The place is about {d} km from the {river}.
 S3.1.unnamed_on: {name} is on a river.
+S3.1.unnamed_on.noname: The place is on a river.
 S3.1.unnamed: A river runs about {d} km from {name}.
+S3.1.unnamed.noname: A river runs about {d} km from the place.
 S3.3.named: A much larger river, the {river}, runs about {d} km away.
 S3.3.unnamed: A much larger river runs about {d} km away.
 S3.3.same: That river is much larger than any river within the basin.

@@ -4,6 +4,7 @@ Fills every 'yes' unit of modal_dummy_annotated.md from real data for a point; l
 'no' unit as a visible placeholder naming what is missing. Read-only: GETs on the local server, SELECTs
 on the local database, and the saved WO-03 ring and flow tables. Used by notebooks/edop/whg/wo04c_fill.ipynb.
 """
+import contextlib
 import contextvars
 import csv
 import json
@@ -90,11 +91,19 @@ def check_keys(text):
         from scripts.edop.whg import wo07_classes
         required |= wo07_classes.class_keys()
         known |= wo07_classes.class_keys()
+    # Name-free variants (v24): `<key>.noname` stands beside the line `<key>` and replaces it when a profile has no name, so it
+    # needs that line and must not use {name}.
+    noname = {k for k in text if k.endswith(NONAME)}
+    orphan = sorted(k for k in noname if k[:-len(NONAME)] not in text)
+    names = sorted(k for k in noname if '{name}' in text[k])
+    known |= noname - set(orphan)
     unknown, missing = sorted(set(text) - known), sorted(required - set(text))
-    if unknown or missing:
+    if unknown or missing or orphan or names:
         raise ValueError(f'{TEMPLATES_PATH.name}: ' + '; '.join(
             ([f'keys the generator does not recognise (misspelt, or not supported yet): {", ".join(unknown)}'] if unknown else [])
-            + ([f'required keys missing: {", ".join(missing)}'] if missing else [])))
+            + ([f'required keys missing: {", ".join(missing)}'] if missing else [])
+            + ([f'name-free lines with no line to stand beside: {", ".join(orphan)}'] if orphan else [])
+            + ([f'name-free lines that use {{name}}: {", ".join(names)}'] if names else [])))
 
 
 def templates():
@@ -160,8 +169,29 @@ def _take():
     return out
 
 
+NONAME = '.noname'
+_NAMELESS = contextvars.ContextVar('wo04_nameless', default=False)
+
+
+@contextlib.contextmanager
+def nameless(on=True):
+    """Inside the block a profile has no name: fmt and resolve_key use `<key>.noname` where the template has one."""
+    token = _NAMELESS.set(bool(on))
+    try:
+        yield
+    finally:
+        _NAMELESS.reset(token)
+
+
+def resolve_key(key):
+    """The template key to use for `key`: its `.noname` variant when there is no name and the template has one."""
+    return key + NONAME if _NAMELESS.get() and (key + NONAME) in templates()['text'] else key
+
+
 def fmt(key, vals):
-    """Fill template `key` from profile_templates.md; a slot the code does not supply stops the run."""
+    """Fill template `key` from profile_templates.md (its `.noname` variant when there is no name); a slot the code does not
+    supply stops the run."""
+    key = resolve_key(key)
     tpl = templates()['text'].get(key)
     if tpl is None:
         raise KeyError(f'{TEMPLATES_PATH.name} has no line "{key}:"')

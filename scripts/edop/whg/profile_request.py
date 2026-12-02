@@ -20,7 +20,7 @@ from scripts.edop.whg import wo07_rivers as RV
 from scripts.edop.whg import wo10_profiles as P
 from scripts.edop.whgmodal import flow_now, ring_now
 
-NAME_PLACEHOLDER = '[place name]'   # in the text where a {name} slot has no name to fill it (until a name-free wording exists)
+NAME_PLACEHOLDER = '[place name]'   # only if a {name} slot has no name-free variant in the template (v24 has one for each such line)
 NEIGHBOUR_UNITS = {'S2.3', 'S5.2', 'S6.2', 'S6.3', 'S6.5', 'S6.ring'}   # units drawn from the basins that touch the basin
 
 
@@ -67,16 +67,18 @@ def build_profile(conn, lat, lon, level=6, name=None):
     F = W.build_facts(pl, po, conn, pairs, flow, ring=ring, rivers=rivers, fetch=fetch_in_process)
     if level == 8 and moved:
         F['snap_m'] = moved['distance_m']
-    U = W.fill_units(F)
     generated = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
-    return P.build_record(name or NAME_PLACEHOLDER, F, U, generated), moved
+    with W.nameless(name is None):          # no name: the template's name-free lines (v24) are used where it has them
+        U = W.fill_units(F)
+        rec = P.build_record(name or NAME_PLACEHOLDER, F, U, generated)
+    return rec, moved
 
 
 def to_route_response(rec, level, moved, name, explain=False):
     """The lean response (wo10_profiles.to_response) plus what a caller of the route needs: the level served, the point's
     move, each unit with the scope it speaks for, and (explain) the generator's working."""
     out = P.to_response(rec)
-    out.update(name_given=bool(name), level_requested=level, level_served=6)
+    out.update(place=name, name_given=bool(name), level_requested=level, level_served=6)
     if level == 8:
         out['level_note'] = 'Level 8 request: this is the profile of the Level 6 parent basin (hybas_id), an interim arrangement.'
     if moved:

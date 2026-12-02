@@ -123,7 +123,7 @@ Environmental profile of a place: rule-generated text in sections, each unit lab
 | `level` | int | no | `6` | Basin hierarchy level of the request: 6 or 8. A Level 8 request gets the profile of its Level 6 parent basin (an interim arrangement), and the response says so. |
 | `lat` | float (-90 to 90) | no | — | Latitude of the place, decimal degrees, in [-90, 90]. Required (with lon). |
 | `lon` | float (-180 to 180) | no | — | Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat). |
-| `name` | str | no | — | The place's name, used in the profile text. Without it the text carries the marked placeholder [place name]. |
+| `name` | str | no | — | The place's name, used in the profile text. Without it the text is name-free ("This place sits at about…"). |
 | `explain` | bool | no | `false` | If true, add the generator's working to the response: the template lines chosen, each unit's trace, fill notes and provenance. |
 
 **Response**

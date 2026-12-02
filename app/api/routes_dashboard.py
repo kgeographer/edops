@@ -43,7 +43,7 @@ def _by_basin(stamp: int) -> dict:
 def get_profile(level: int = Query(6, description="Basin hierarchy level of the request: 6 or 8. A Level 8 request gets the profile of its Level 6 parent basin (an interim arrangement), and the response says so."),
                 lat: Optional[float] = Query(None, ge=-90, le=90, description="Latitude of the place, decimal degrees, in [-90, 90]. Required (with lon)."),
                 lon: Optional[float] = Query(None, ge=-180, le=180, description="Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat)."),
-                name: Optional[str] = Query(None, max_length=200, description="The place's name, used in the profile text. Without it the text carries the marked placeholder [place name]."),
+                name: Optional[str] = Query(None, max_length=200, description="The place's name, used in the profile text. Without it the text is name-free (\"This place sits at about…\")."),
                 explain: bool = Query(False, description="If true, add the generator's working to the response: the template lines chosen, each unit's trace, fill notes and provenance."),
                 hybas_id: Optional[int] = Query(None, include_in_schema=False)):
     """Environmental profile of a place: rule-generated text in sections, each unit labelled with the scale it speaks for.
