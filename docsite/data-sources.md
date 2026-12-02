@@ -137,7 +137,7 @@ Licence: CC BY 4.0. The deposit on Zenodo is by the authors, Edward R. Cook and 
 [Dataset](https://doi.org/10.25921/7xm8-jn36) ·
 [Article](https://doi.org/10.1002/jqs.1303)
 
-*Status: returned in Band T by the Dashboard's signature and by the buffer and area scopes of `/api/signature`. Not yet returned by `scope=basin`.*
+*Status: returned in Band T by the Dashboard's signature and by all three scopes of `/api/signature`. On `scope=basin` it is a compact series (the weighted mean with the 10th and 90th percentiles for each year, no histogram), as GEDA is.*
 
 Gridded summer (June–August) drought, the Palmer Modified Drought Index (PMDI), on a 0.5° grid for the
 contiguous United States, version 3, years 0 to 2025 CE (Cook et al. 2010; extended and distributed by

@@ -110,3 +110,12 @@ def test_the_stored_record_mode_is_unchanged_and_hybas_id_is_not_public():
     assert r.status_code == 200 and r.json() == rec
     params = [p["name"] for p in client.get("/openapi.json").json()["paths"]["/api/profile"]["get"]["parameters"]]
     assert "hybas_id" not in params and {"lat", "lon", "level", "name", "explain"} <= set(params)
+
+
+@pytest.mark.parametrize("path,extra", [("/api/profile", {}), ("/api/signature", {"scope": "basin"})])
+def test_a_no_basin_404_carries_a_sources_block(path, extra):
+    r = client.get(path, params=dict(lat=0.0, lon=-30.0, level=6, src="ui_aux", **extra))
+    body = r.json()
+    assert r.status_code == 404 and body["reason"] == "no_basin_nearby" and body["nearest_basin_km"] > 5
+    assert [u["id"] for u in body["sources"]["used"]] == ["basinatlas_v1"] and body["sources"]["not_applied"] == []
+    assert body["sources"]["used"][0]["citation"] and body["sources"]["used"][0]["licence"]

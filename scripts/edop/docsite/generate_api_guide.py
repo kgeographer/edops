@@ -117,8 +117,10 @@ curl "https://edops.computingplace.org/api/profile?lat=41.72&lon=44.79&name=Tbil
 NOTES_SECTION = """## Notes for application developers
 
 - **CORS:** Cross-origin requests are allowed — call the API directly from browser JavaScript.
-- **No basin found:** If the coordinate falls outside all known sub-basins (open
-  ocean, ice sheet), the API returns HTTP 404.
+- **No basin found:** A coordinate in no basin but within 5 km of one (the sea just off a
+  coast) is moved to the nearest basin, and the response says so (`point_moved`). A coordinate
+  farther than 5 km from every basin (open ocean, ice sheet) returns HTTP 404 with a `reason`,
+  the distance to the nearest basin (`nearest_basin_km`) and a `sources` block.
 - **Profiles:** `/profile` returns rule-generated text about a place, generated when asked,
   so allow for a delay of a few seconds. Each statement is labelled with the scale it speaks for
   (the point, its basin, or the basins that touch it). A Level 8 request gets the profile of

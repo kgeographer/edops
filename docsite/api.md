@@ -78,6 +78,11 @@ for GEDA (Eurasia, 1000-2020 CE): {"status": "ok" | "low_coverage", "n_cells", "
 or {"status": "not_applied", "reason": "outside_footprint" | "outside_span" |
 "below_coverage_floor"} when the place, the span or the share of the basin that GEDA's cells
 cover is outside what GEDA can give (the response's "sources" block records the same).
+Band T also holds an "lbda_pmdi" block for LBDA (contiguous US, June-August PMDI, 0-2025 CE; its own
+index, not comparable with GEDA's scPDSI), of the same shape with "pmdi" in each series item and
+"instrumental": true for 1900 onward. Its coverage is judged year by year, so the span may be returned
+clipped; the "sources" entry for LBDA says which years were returned and names early years that cover
+clearly less of the basin. "n_cells" and "coverage" are those of the final year returned.
 flat=True: the same identity/geometry
 fields plus every variable as a top-level key (no signature_bands nesting); Band T appears at
 top-level key "temporal" instead.
@@ -89,7 +94,7 @@ a full worked example. flat, place_links are basin-only; ignored for buffer/area
 on these two scopes requires from_year == to_year (a single year, not a range) -- unlike
 scope=basin, Band T here explodes into one row per HYDE-epoch/LMR-year per member basin,
 so a real multi-year range is a genuine large-payload risk at this scope. Band T on these
-scopes includes GEDA rows (variable "geda_scpdsi") where GEDA applies.
+scopes includes GEDA rows (variable "geda_scpdsi") and LBDA rows (variable "lbda_pmdi") where they apply.
 
 All three scopes carry a top-level "meta": {"signature_version", "generated", "query"
 (the request echoed back), "scope", "data_sources"}. meta["scope"] is
@@ -174,8 +179,10 @@ curl "https://edops.computingplace.org/api/profile?lat=41.72&lon=44.79&name=Tbil
 ## Notes for application developers
 
 - **CORS:** Cross-origin requests are allowed — call the API directly from browser JavaScript.
-- **No basin found:** If the coordinate falls outside all known sub-basins (open
-  ocean, ice sheet), the API returns HTTP 404.
+- **No basin found:** A coordinate in no basin but within 5 km of one (the sea just off a
+  coast) is moved to the nearest basin, and the response says so (`point_moved`). A coordinate
+  farther than 5 km from every basin (open ocean, ice sheet) returns HTTP 404 with a `reason`,
+  the distance to the nearest basin (`nearest_basin_km`) and a `sources` block.
 - **Profiles:** `/profile` returns rule-generated text about a place, generated when asked,
   so allow for a delay of a few seconds. Each statement is labelled with the scale it speaks for
   (the point, its basin, or the basins that touch it). A Level 8 request gets the profile of

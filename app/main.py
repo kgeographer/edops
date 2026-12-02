@@ -22,6 +22,7 @@ from app.db.context import load_context_index
 from app.db.climate_classes import load_class_index
 from app.db.societies_scan import load_societies_scan_substrate
 from app import query_log, site_mode
+from scripts.edop.areas import source_registry
 from scripts.edop.areas.engine import NoBasinsError
 
 
@@ -114,10 +115,12 @@ site_mode.install(app)
 
 @app.exception_handler(NoBasinsError)
 async def _no_basin(request, exc):
-    """404 for every route: `detail` (a sentence) plus `reason` and, for a point, `nearest_basin_km`."""
+    """404 for every route: `detail` (a sentence) plus `reason`, for a point `nearest_basin_km`, and a `sources` block (the
+    answer rests on BasinATLAS, which has no basin there)."""
     body = {"detail": str(exc), "reason": exc.reason}
     if exc.nearest_basin_km is not None:
         body["nearest_basin_km"] = exc.nearest_basin_km
+    body["sources"] = source_registry.sources_block(used=["basinatlas_v1"])
     return JSONResponse(status_code=404, content=body)
 
 

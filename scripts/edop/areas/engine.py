@@ -2801,6 +2801,17 @@ def band_t_geda_for_point(lat, lon, level, from_year, to_year, conn, permitted=N
     return _band_t_geda(_band_t_query(lat, lon, 0, from_year, to_year, conn, wkt, None, permitted))
 
 
+def band_t_lbda_for_point(lat, lon, level, from_year, to_year, conn, permitted=None):
+    """LBDA's Band T result (rows, decision, note) for the basin containing a point, for the public basin route.
+
+    As band_t_geda_for_point: the engine's LBDA block on the same polygon as single_basin_signature, so the numbers match
+    /api/areas?scope=single_basin. Raises NoBasinsError when no basin covers the point."""
+    table    = _LEVEL_TABLE[level]
+    hybas_id = int(resolve_single_basin(lat, lon, level, conn)['hybas_id'].iloc[0])
+    wkt      = conn.execute(f"SELECT ST_AsText(geom) FROM {table} WHERE hybas_id = {hybas_id}").fetchone()[0]
+    return _band_t_lbda(_band_t_query(lat, lon, 0, from_year, to_year, conn, wkt, None, permitted))
+
+
 def single_basin_signature(
     lat, lon,
     conn,

@@ -28,7 +28,8 @@ from app.db.connection import db_connect
 from app.settings import settings
 from scripts.edop.areas import source_registry
 from scripts.edop.areas.engine import (
-    areal_signature, areal_signature_polygon, band_t_geda_for_point, CAVEAT_TEXTS, NoBasinsError, BandTTimeLimit, resolve_point,
+    areal_signature, areal_signature_polygon, band_t_geda_for_point, band_t_lbda_for_point, CAVEAT_TEXTS, NoBasinsError,
+    BandTTimeLimit, resolve_point,
 )
 from scripts.edop.areas.source_registry import Decision
 
@@ -69,6 +70,42 @@ def _geda_for_basin(lat: float, lon: float, level: int, from_year: int, to_year:
         "max": max(values),
         "series": series,
         "caveat": CAVEAT_TEXTS["geda_caveat"],
+    }
+    return block, d, res.note
+
+
+def _lbda_for_basin(lat: float, lon: float, level: int, from_year: int, to_year: int):
+    """LBDA for scope=basin Band T: (the `lbda_pmdi` block or None, the registry decision, an optional note).
+
+    As _geda_for_basin, on the engine's LBDA block (contiguous US, June-August PMDI, 0-2025 CE; not comparable with GEDA's
+    scPDSI). Coverage is judged year by year, so the span may come back clipped (the `sources` entry says so) and the note
+    names early years that cover clearly less of the basin. `coverage` and `n_cells` are those of the final year returned."""
+    conn = db_connect()
+    try:
+        res = band_t_lbda_for_point(lat, lon, level, from_year, to_year, conn)
+    finally:
+        conn.close()
+    d = res.decision
+    if not d.applied:
+        reported = d.reason in source_registry.REPORTED_REASONS
+        return ({"status": "not_applied", "reason": d.reason} if reported else None), d, res.note
+    series = []
+    for r in res.rows:
+        dist = (r["detail"] or {}).get("distribution") or {}
+        item = {"year": r["year"], "pmdi": round(r["representative_raw"], 4), "p10": dist.get("p10"), "p90": dist.get("p90")}
+        if "lbda_instrumental" in r["caveat"]:
+            item["instrumental"] = True
+        series.append(item)
+    values = [s["pmdi"] for s in series]
+    block = {
+        "status": "low_coverage" if any(r["status"] == "low_coverage" for r in res.rows) else "ok",
+        "n_cells": res.rows[-1]["n_units"],
+        "coverage": round(res.rows[-1]["coverage"], 3),
+        "mean": round(sum(values) / len(values), 4),
+        "min": min(values),
+        "max": max(values),
+        "series": series,
+        "caveat": CAVEAT_TEXTS["lbda_caveat"],
     }
     return block, d, res.note
 
@@ -293,6 +330,11 @@ def signature(
     or {"status": "not_applied", "reason": "outside_footprint" | "outside_span" |
     "below_coverage_floor"} when the place, the span or the share of the basin that GEDA's cells
     cover is outside what GEDA can give (the response's "sources" block records the same).
+    Band T also holds an "lbda_pmdi" block for LBDA (contiguous US, June-August PMDI, 0-2025 CE; its own
+    index, not comparable with GEDA's scPDSI), of the same shape with "pmdi" in each series item and
+    "instrumental": true for 1900 onward. Its coverage is judged year by year, so the span may be returned
+    clipped; the "sources" entry for LBDA says which years were returned and names early years that cover
+    clearly less of the basin. "n_cells" and "coverage" are those of the final year returned.
     flat=True: the same identity/geometry
     fields plus every variable as a top-level key (no signature_bands nesting); Band T appears at
     top-level key "temporal" instead.
@@ -304,7 +346,7 @@ def signature(
     on these two scopes requires from_year == to_year (a single year, not a range) -- unlike
     scope=basin, Band T here explodes into one row per HYDE-epoch/LMR-year per member basin,
     so a real multi-year range is a genuine large-payload risk at this scope. Band T on these
-    scopes includes GEDA rows (variable "geda_scpdsi") where GEDA applies.
+    scopes includes GEDA rows (variable "geda_scpdsi") and LBDA rows (variable "lbda_pmdi") where they apply.
 
     All three scopes carry a top-level "meta": {"signature_version", "generated", "query"
     (the request echoed back), "scope", "data_sources"}. meta["scope"] is
@@ -464,6 +506,10 @@ def signature(
         if geda_block is not None:
             band_t["geda_scpdsi"] = geda_block
 
+        lbda_block, lbda_decision, lbda_note = _lbda_for_basin(lat, lon, level, from_year, to_year)
+        if lbda_block is not None:
+            band_t["lbda_pmdi"] = lbda_block
+
         if flat:
             sig["temporal"] = band_t
         else:
@@ -525,11 +571,14 @@ def signature(
             source_registry.check("lmr_v2_1", span=(from_year, to_year)),
             source_registry.check("evolv2k_v4", span=(from_year, to_year)),
             geda_decision,
+            lbda_decision,
         ]
         if not n_epochs:
             notes["hyde_3_5"] = "no step inside the span"
         if geda_note:
             notes["geda"] = geda_note
+        if lbda_note:
+            notes["lbda_v3"] = lbda_note
     sig["sources"] = source_registry.sources_block(decisions, used=used, notes=notes)
 
     return sig
