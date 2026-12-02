@@ -21,6 +21,7 @@ class Settings:
         self.EDOPS_SITE_MODE = os.getenv("EDOPS_SITE_MODE", "")                     # "v1alpha": the eyes-only v1 alpha (see app/site_mode.py); empty: as before
         self.EDOPS_LIVE_V04_URL = os.getenv("EDOPS_LIVE_V04_URL", "https://edops.computingplace.org")   # where the alpha points for v0.4
         self.EDOPS_ALPHA_DATE = os.getenv("EDOPS_ALPHA_DATE", "November 2026")      # the date shown in the alpha banner
+        self.EDOPS_PROFILE_RIVERS = os.getenv("EDOPS_PROFILE_RIVERS", "on").strip().lower() not in ("off", "0", "false", "no")   # river sentences (S3.1, S3.3) in /api/profile; "off" switches them off without a code change
 
 
 settings = Settings()

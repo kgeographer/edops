@@ -1,6 +1,6 @@
 """whgm WO-02: the ten sample places through the request-time profile core (profile_request.build_profile) against the stored
-records in app/static/profiles: every section's filled text and every unit's text must match word for word. The saved river
-files under output/ are made unavailable, so only the tracked stopgap rows can supply river sentences. A place with no basin
+records in app/static/profiles: every section's filled text and every unit's text must match word for word (river sentences
+from the live lookup since WO-03). A place with no basin
 (Tristan da Cunha) must raise NoBasinsError, as the route's 404.
 
 Usage: python -m scripts.edop.whgmodal.whgm_wo02_sample_match
@@ -12,15 +12,12 @@ from fastapi.testclient import TestClient
 
 from scripts.edop.areas.engine import NoBasinsError
 from scripts.edop.whg import profile_request as PR
-from scripts.edop.whg import wo07_rivers as RV
 from scripts.shared.db_utils import db_connect
 
 DIR = Path(__file__).resolve().parents[3] / 'app' / 'static' / 'profiles'
 
 
 def main():
-    RV.RIVERS_CSV = DIR / 'no_such_rivers.csv'            # output/ river files unavailable: only the tracked stopgap is read
-    RV.LABELS_CSV = DIR / 'no_such_labels.csv'
     from app.main import app
     n_ok, L = 0, []
     with TestClient(app):                                    # runs the app's startup (indices, codebook), as the route will have

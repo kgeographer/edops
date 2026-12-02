@@ -1,10 +1,10 @@
 """
 test_whg_profile_route.py
 -------------------------
-GET /api/profile with lat and lon (WO-02 of the whgmodal phase): a profile generated at request time. For the ten sample places
-the text must match the stored records word for word, with the saved river files under output/ made unavailable (only the
-tracked stopgap rows can supply river sentences). Also: a Level 8 request gets its Level 6 parent, a moved point says so, open
-water is a 404 with a reason, the name placeholder, explain, the unit scopes, the stored-record mode the pages use (covered in
+GET /api/profile with lat and lon (WO-02, WO-03 of the whgmodal phase): a profile generated at request time. For the ten sample
+places the text must match the stored records word for word (river sentences from the live lookup). Also: a Level 8 request
+gets its Level 6 parent, a moved point says so, open water is a 404 with a reason, the name-free text, the river setting and
+a failing river lookup, explain, the unit scopes, the stored-record mode the pages use (covered in
 tests/dashboard/test_profile_endpoint.py) and the hidden hybas_id parameter. Needs the local database.
 """
 import json
@@ -14,6 +14,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.settings import settings
 from scripts.edop.whg import wo07_rivers as RV
 
 DIR = Path(__file__).resolve().parents[1] / "app" / "static" / "profiles"
@@ -22,31 +23,19 @@ WITH_BASIN = sorted(s for s, r in STORED.items() if not r["no_basin"])
 client = TestClient(app)
 
 
-@pytest.fixture
-def stopgap_only(monkeypatch):
-    """The saved river files under output/ are unavailable: only the tracked stopgap can give river sentences."""
-    monkeypatch.setattr(RV, "RIVERS_CSV", DIR / "no_such_rivers.csv")
-    monkeypatch.setattr(RV, "LABELS_CSV", DIR / "no_such_labels.csv")
-    saved = dict(RV._LABELS)
-    RV._LABELS.clear()
-    yield
-    RV._LABELS.clear()
-    RV._LABELS.update(saved)
-
-
 def _get(**p):
     return client.get("/api/profile", params=dict(p, src="ui_aux"))
 
 
 @pytest.mark.parametrize("slug", WITH_BASIN)
-def test_a_sample_place_matches_its_stored_profile(slug, stopgap_only):
+def test_a_sample_place_matches_its_stored_profile(slug):
     rec = STORED[slug]
     r = _get(lat=rec["lat"], lon=rec["lon"], level=6, name=rec["place"])
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["hybas_id"] == rec["hybas_id"] and body["level_served"] == 6
     assert {s["id"]: s["text"] for s in body["sections"]} == {s["id"]: s["filled"] for s in rec["sections"]}
-    assert {u["id"]: u["text"] for u in body["units"]} == {k: v["text"] for k, v in rec["units"].items() if v["ok"] and v["text"]}
+    assert {u["id"]: u["text"] for u in body["units"]} == {k: v["text"].replace("{name}", rec["place"]) for k, v in rec["units"].items() if v["ok"] and v["text"]}
     # the text must match; the version may have advanced by lines that add wording without changing any existing line (v24)
     assert body["template_version"] >= rec["template_version"] and body["generated"]
 
@@ -87,7 +76,7 @@ def test_without_a_name_the_text_is_name_free():
     assert not any("[place name]" in t or "{" in t for t in texts)
 
 
-def test_a_name_free_river_sentence_says_the_place(stopgap_only):
+def test_a_name_free_river_sentence_says_the_place():
     rec = STORED["timbuktu"]       # a sample place with a river sentence
     units = {u["id"]: u["text"] for u in _get(lat=rec["lat"], lon=rec["lon"], level=6).json()["units"]}
     assert "S3.1" in units and ("The place " in units["S3.1"] or "from the place" in units["S3.1"]) and "Timbuktu" not in units["S3.1"]
@@ -128,3 +117,33 @@ def test_a_no_basin_404_carries_a_sources_block(path, extra):
     assert r.status_code == 404 and body["reason"] == "no_basin_nearby" and body["nearest_basin_km"] > 5
     assert [u["id"] for u in body["sources"]["used"]] == ["basinatlas_v1"] and body["sources"]["not_applied"] == []
     assert body["sources"]["used"][0]["citation"] and body["sources"]["used"][0]["licence"]
+
+
+COLOGNE = dict(lat=50.9375, lon=6.9603)      # on the Rhine: a named river that passes the OpenStreetMap check
+
+
+def _units(**p):
+    r = _get(level=6, **p)
+    assert r.status_code == 200, r.text
+    return {u["id"]: u["text"] for u in r.json()["units"]}
+
+
+def test_a_riverside_place_outside_the_samples_has_a_river_sentence_and_the_credit():
+    units = _units(**COLOGNE, name="Cologne")
+    assert units["S3.1"] == "Cologne is on the Rhine." and "OpenStreetMap" in units["S8.osm"]
+    assert not any("{" in t for t in units.values())          # a unit that opens with the place has its name filled in
+    assert _units(**COLOGNE)["S3.1"] == "The place is on the Rhine."
+
+
+def test_the_river_setting_switches_river_sentences_off(monkeypatch):
+    monkeypatch.setattr(settings, "EDOPS_PROFILE_RIVERS", False)
+    units = _units(**COLOGNE, name="Cologne")
+    assert not {"S3.1", "S3.3", "S8.osm"} & set(units) and "S1.2a" in units
+
+
+def test_a_failing_river_lookup_leaves_the_profile_without_river_sentences(monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("no such table: gaz.rivers")
+    monkeypatch.setattr(RV, "point_row", boom)
+    units = _units(**COLOGNE, name="Cologne")
+    assert not {"S3.1", "S3.3", "S8.osm"} & set(units) and "S1.2a" in units

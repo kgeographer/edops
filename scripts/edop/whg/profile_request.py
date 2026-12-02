@@ -3,12 +3,14 @@
 No saved tables and no call to the local app: the signature and the single-basin values are fetched in-process (the route
 functions themselves, so their output is what the HTTP calls gave), the neighbours, ring values and flow are built from the
 database (scripts/edop/whgmodal/ring_now.py, flow_now.py), and the generator (wo04_fill, wo10_profiles) runs unchanged. River
-sentences come from the tracked stopgap rows of the ten sample places (wo07_rivers.sample_table); other places have none.
+sentences (S3.1, S3.3) come from a lookup made now for the resolved point (wo07_rivers.point_row); the setting
+EDOPS_PROFILE_RIVERS ("off") switches them off. With no `name` the template's name-free lines are used.
 
 A Level 08 request gets the profile of its Level 06 parent basin (an interim arrangement). A point within SNAP_M of a basin is
 moved to it and the response says so (`point_moved`); a point farther from every basin raises NoBasinsError (a 404 with a reason).
 """
 import json
+import logging
 import time
 
 import pandas as pd
@@ -19,6 +21,25 @@ from scripts.edop.whg import wo04_fill as W
 from scripts.edop.whg import wo07_rivers as RV
 from scripts.edop.whg import wo10_profiles as P
 from scripts.edop.whgmodal import flow_now, ring_now
+
+log = logging.getLogger(__name__)
+
+
+class _LiveRivers:
+    """What build_facts takes as `rivers`: the river row of one point, looked up now. A lookup that fails (a missing table, a
+    timeout) is logged and gives no row, so the profile still comes back, without river sentences."""
+
+    def __init__(self, conn, lat, lon):
+        self.conn, self.lat, self.lon = conn, lat, lon
+
+    def get(self, _key):
+        try:
+            return RV.point_row(self.conn, self.lat, self.lon)
+        except Exception:
+            log.exception('river lookup failed at %s,%s; the profile has no river sentences', self.lat, self.lon)
+            self.conn.rollback()
+            return None
+
 
 NAME_PLACEHOLDER = '[place name]'   # only if a {name} slot has no name-free variant in the template (v24 has one for each such line)
 NEIGHBOUR_UNITS = {'S2.3', 'S5.2', 'S6.2', 'S6.3', 'S6.5', 'S6.ring'}   # units drawn from the basins that touch the basin
@@ -63,7 +84,9 @@ def build_profile(conn, lat, lon, level=6, name=None):
     l6 = resolve_point(pl, po, 6, conn)
     row = conn.execute('SELECT hybas_id FROM public.basin06 WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1',
                        (l6[1], l6[0])).fetchone()
-    pairs, flow, ring, rivers = request_tables(conn, row[0], RV.sample_table())
+    from app.settings import settings
+    pairs, flow, ring, _ = request_tables(conn, row[0])
+    rivers = _LiveRivers(conn, rl, ro) if settings.EDOPS_PROFILE_RIVERS else None
     F = W.build_facts(pl, po, conn, pairs, flow, ring=ring, rivers=rivers, fetch=fetch_in_process)
     if level == 8 and moved:
         F['snap_m'] = moved['distance_m']
@@ -83,8 +106,8 @@ def to_route_response(rec, level, moved, name, explain=False):
         out['level_note'] = 'Level 8 request: this is the profile of the Level 6 parent basin (hybas_id), an interim arrangement.'
     if moved:
         out['point_moved'] = moved
-    out['units'] = [dict(id=uid, scope='neighbours' if uid in NEIGHBOUR_UNITS else u['scope'], text=u['text'])
-                    for uid, u in rec['units'].items() if u['ok'] and u['text']]
+    out['units'] = [dict(id=uid, scope='neighbours' if uid in NEIGHBOUR_UNITS else u['scope'], text=u['text'].replace('{name}', rec['place']))
+                    for uid, u in rec['units'].items() if u['ok'] and u['text']]     # a unit that opens with the place keeps {name} until here
     if explain:
         out['explain'] = dict(provenance=rec['provenance'], notes=rec['notes'],
                               template={s['id']: s['template'] for s in rec['sections']},

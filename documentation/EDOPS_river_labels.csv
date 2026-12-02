@@ -1,0 +1,978 @@
+qid,label_en,description_en,missing
+Q1010448,Burdekin River,"river in Queensland, Australia",False
+Q1016767,Burnett River,"river in central Queensland, Australia",False
+Q1016839,Burnside River,"watercourse in Nunavut, Canada",False
+Q1032656,Rapel River,"river in O'Higgins, Chile",False
+Q1034421,Cape Fear River,"river in North Carolina, United States",False
+Q10362010,Indaiá River,"river in Minas Gerais, Brazil",False
+Q10362057,Itiquira River,"river in Mato Grosso, Brazil; tributary of Piquirí River",False
+Q1038418,Jinsha River,"river in the People's Republic of China, the upper course of the Yangtze",False
+Q1043774,Mei River,"tributary of Han river in Meizhou, Guangdong, China",False
+Q104437,Yukon River,"river in the Yukon Territory, Canada and Alaska, United States of America",False
+Q1045185,Jialing River,"tributary of Yangtze in Sichuan, China",False
+Q1046685,Gan River,"river in Jiangxi, China",False
+Q1048219,Waikato River,longest river in New Zealand,False
+Q1052530,Cedar River,"river in Minnesota and Iowa, United States",False
+Q1054325,St. Clair River,river in North America on the boundary of Michigan and Ontario,False
+Q1057961,Ceyhan River,"river in Adana, south-central Turkey",False
+Q1059228,Kwilu River,river,False
+Q1060631,Chambal River,river in India,False
+Q1061515,Ishikari River,river in Japan,False
+Q1063190,Yuan River,"river in Hunan, China",False
+Q1065046,Macquarie River,"river in Tasmania, Australia",False
+Q1065265,Vym,"river in Komi, Russia",False
+Q1068297,,river in the United States,False
+Q1071554,Chi River,river in Thailand,False
+Q1074381,Chinko River,river in the Central African Republic,False
+Q1074898,Chara,"river in eastern Siberia, Russia",False
+Q1074914,Uchur River,river in Russia,False
+Q1075393,Dadu River,"river in Sichuan province, southern China",False
+Q1076530,Sió,artificial channel in central Hungary,False
+Q10856094,Namhan River,river in South Korea,False
+Q1089460,Chumar River,river in the People's Republic of China,False
+Q10944123,Ziqu River,river in People's Republic of China,False
+Q10965,Ebro,river in Spain,False
+Q10990705,Olifants River,river in Western Cape Province of South Africa,False
+Q1099551,Severnaya Sosva,"river in Khanty-Mansi AO, Russia",False
+Q11047093,Lúrio River,river of northeastern Mozambique,False
+Q1106820,Wami River,river in East-Tanzania,False
+Q1111329,Oloy River,river in Russia,False
+Q1112393,Bahr el Zeraf,river in South Sudan,False
+Q1113020,Colville River,river in Alaska,False
+Q11143225,Quan River,river in People's Republic of China,False
+Q1120933,Kibali,river,False
+Q1129218,Balsas River,river in Mexico,False
+Q1129810,Sebou River,river in Morocco,False
+Q1130713,Kem River,"river in Karelia, Russia ending in the White Sea",False
+Q1131444,Copper River,river in Alaska,False
+Q1131514,Coppermine River,river in Canada,False
+Q1131680,Xar Moron River,river in the People's Republic of China,False
+Q1136502,Minnesota River,"river in Minnesota, United States",False
+Q1137387,,"river in Perth, Western Australia",False
+Q1138427,Selemdzha River,river in Russia,False
+Q1139404,Msta,"river in Tver and Novgorod Oblasts, Russia",False
+Q1139466,Cree River,"watercourse in Saskatchewan, Canada",False
+Q1139679,Usumacinta River,river in México and Guatemala,False
+Q1142842,Omolon,"river in Magadan Oblast, Chukotka, and Yakutia, Russia",False
+Q1143331,Cuito River,river in Angola,False
+Q1143718,Cumberland River,"river in Kentucky and Tennessee, United States",False
+Q1143852,Lek,river in the Netherlands,False
+Q1146608,Moulouya River,river in Morocco,False
+Q1146770,Cuyuni River,river in Guyana,False
+Q1147118,Sheksna,"river in Vologda Oblast, Russia",False
+Q1147392,Fox River,"tributary of Green Bay in eastern Wisconsin, United States",False
+Q1149171,Kola,"river in Murmansk Oblast, Russia",False
+Q1151727,Yongding River,river in the People's Republic of China,False
+Q1152951,Nederrijn,Dutch part of the river Rhine,False
+Q115456,Shilka,"river in Zabaykalsky Krai, Russia",False
+Q1154778,Fen River,"river in Shanxi, China",False
+Q1161204,Río San Juan,"River in Nicaragua, connecting Lake Nicaragua with the Caribbean Sea",False
+Q1161673,Salinas River,"river in California, United States",False
+Q1162365,Salado River,river in Argentina,False
+Q1162389,Guárico River,river,False
+Q1164945,Nipigon River,"river in Thunder Bay District, Ontario, Canada",False
+Q1165761,Branco River,principal affluent of the Rio Negro,False
+Q1167772,Saint Paul River,river in western Africa,False
+Q117526,Juruá River,river in Brazil & Peru,False
+Q117615,Mamoré River,river in Bolivia & Brazil,False
+Q118251,Madeira River,river in Bolivia and Brazil,False
+Q1183037,Taquari River,"river in Mato Grosso do Sul, Brazil",False
+Q118771,Rio Negro,tributary of the Amazon river,False
+Q118850,Chao Phraya River,largest river in Thailand,False
+Q1191116,Voronya,"river in Murmansk Oblast, Russia",False
+Q1192771,Tuo River,river in the People's Republic of China,False
+Q1193523,Luan River,river in the People's Republic of China,False
+Q1194112,Mae Klong,river in central Thailand,False
+Q1199792,Yobe River,river in Niger and Nigeria,False
+Q1208580,Yi River,river in the People's Republic of China,False
+Q12282935,Keele River,"left tributary of the Mackenzie River in the Northwest Territories, Canada",False
+Q1229,Don,"Russian river, fifth-longest river in Europe",False
+Q1231996,Dja River,river,False
+Q123317,Macintyre River,"river in Queesland, Australia",False
+Q1239783,Severn River,"river in Northwestern Ontario, Canada",False
+Q1241570,Donjek River,"river in Yukon, Canada",False
+Q1241991,Albany River,"river in Ontario, Canada",False
+Q124653,Tobol,river in Kazakhstan and Russia,False
+Q1250532,Sanaga,river in Cameroon,False
+Q1252126,Ráckeve-Soroksár Danube,river in Hungary,False
+Q1256528,Black Volta,"river in Burkina Faso, Ivory Coast, and Ghana",False
+Q1259188,White Volta,headstream of the Volta River,False
+Q1261515,Iriri River,river in Brazil,False
+Q126153,Rivière Arnaud,"watercourse in Quebec, Canada",False
+Q1264793,Dulgalakh River,river in Russia,False
+Q1266978,Ozhogina River,"river in Yakutia, Russia",False
+Q126822,Olt River,river in Romania,False
+Q12722938,Borcea branch,branch of the Danube in Romania,False
+Q127892,Paraná River,river in South America,False
+Q128102,Irtysh,"river in Mongolia, China, Kazakhstan and Russia",False
+Q128350,Lukuga River,It is an outlet river of lake Tanganyika in the Democratic Republic of the Congo,False
+Q1288223,Mangoky River,river in Madagascar,False
+Q1288341,Miranda River,"river in Mato Grosso do Sul, Brazil",False
+Q1293972,Luza,"river in Kirov and Vologda Oblasts and Komi, Russia",False
+Q1295629,Suda,"river in Vologda Oblast, Russia",False
+Q130892,South Platte River,river in Colorado and Nebraska in the United States,False
+Q131071,Willamette River,major river in northwest Oregon,False
+Q131210,Dniester,river in Eastern Europe,False
+Q131574,Vltava,river in Czechia,False
+Q131792,Orinoco River,river in South America,False
+Q13203321,Bolshoy Yugan,"river in Khanty-Mansi Autonomous Okrug, Russia",False
+Q1321316,Lachlan River,"tributary to the Murrumbidgee River in New South Wales, Australia",False
+Q1321671,Luangwa River,river in Zambia,False
+Q1326653,Corumbá River,"river in Goiás, Brazil",False
+Q132726,Yamuna,river in India,False
+Q1329599,Kokemäenjoki,river of Finland,False
+Q1333747,Holston River,"river in Tennessee, United States",False
+Q1334522,Betwa River,river in India,False
+Q133476,Kamchatka River,"river in Kamchatka, Russia",False
+Q13359982,Daly River,"river in the Northern Territory, Australia",False
+Q1338024,Klarälven,river in Sweden and Norway,False
+Q1341908,Tuloma,"river in Murmansk Oblast, Russia",False
+Q134350,Tisza,river in Europe,False
+Q1344617,Chilia branch,branch of Danube,False
+Q1345896,Mohawk River,"river in New York state, United States",False
+Q1346148,Motagua River,river in Guatemala,False
+Q1347142,Tyung,"river in Yakutia, Russia",False
+Q134750,St. Lawrence River,"major river in eastern Canada and the United States, flowing into the Gulf of St. Lawrence",False
+Q1349924,Ventuari River,river in Venezuelo,False
+Q135477,Chari River,river in central Africa,False
+Q1356561,Pecos River,river in New Mexico and Texas in the United States,False
+Q1361278,Humboldt River,"river in northern Nevada, United States",False
+Q1363972,Atrato River,river in Colombia,False
+Q1364584,River Ness,"river in Highland, Scotland, UK, flows into the mouth of the Beauly Firth at Inverness",False
+Q1367638,Kansas River,"river in northeastern Kansas, United States",False
+Q1369002,Maroni,"river in South America, forming the border between Suriname and French Guiana",False
+Q1369180,Sulina branch,branch of Danube,False
+Q13696,Adige,river in northern Italy,False
+Q13712,Tiber,river in Italy,False
+Q138491,Jubba River,river in Somalia,False
+Q1393885,Hāwea River,river in New Zealand,False
+Q1399312,Feather River,"the principal tributary of the Sacramento River in California, United States",False
+Q1400022,Winnipeg River,"river in Ontario and Manitoba, Canada",False
+Q1410160,Skellefte River,river in Sweden,False
+Q1413605,Great Kei River,river in South Africa,False
+Q1416521,Xiliao River,river in the People's Republic of China,False
+Q1418174,Son River,river in India,False
+Q1419084,Parnaíba River,"river in Maranhão & Piauí, Brazil",False
+Q141915,Shebelle River,river in the Horn of Africa,False
+Q1419861,Tsiribihina River,river in Madagascar,False
+Q1421409,Fitzroy River,"river in Queensland, Australia",False
+Q1421418,Fitzroy River,"river in Kimberley region of Western Australia, Australia",False
+Q142148,São Francisco River,"river in Minas Gerais, Bahia, Pernambuco, Sergipe & Alagoas, Brazil",False
+Q142604,Beni River,river in Bolivia,False
+Q14290,Vaupés River,tributary of the Rio Negro in South America.,False
+Q14294,Tagus,longest river in the Iberian Peninsula,False
+Q14299,Douro,river in Spain and Portugal,False
+Q14305,Guadiana,river in the Iberian peninsula,False
+Q14309,Guadalquivir,river in Spain,False
+Q1430986,Sefid Rud,river in Iran,False
+Q1431174,Unzha,"river in Vologda Oblast, Russia",False
+Q1431323,Kennebec River,"river in Maine, United States",False
+Q1436100,Aripuanã River,"river in Mato Grosso & Amazonas, Brazil",False
+Q14366,Ticino,river in Switzerland and Italy,False
+Q14369,Inn,"river in Switzerland, Austria and Germany, a right tributary of the Danube",False
+Q14372,Doubs,river in Switzerland and France,False
+Q143762,Delaware River,major river on the East coast of the United States of America,False
+Q14383,Sava,river in Southeast Europe,False
+Q14506269,Rivière Bell,"watercourse in Eeyou Istchee Baie-James, Quebec, Canada",False
+Q14554,Minho River,river in Spain,False
+Q1455933,Mun River,river in Thailand,False
+Q1465920,Bolshoy Anyuy,"river in Chukotka and Yakutia, Russia",False
+Q1468689,Coco River,major river in Nicaragua and Honduras forming much of the border and emptying into the Caribbean Sea at Cape Gracias a Dios,False
+Q1469,Loire,longest river in France,False
+Q14707960,Haw River,"river in North Carolina, United States",False
+Q1470945,Limay River,river in Argentina,False
+Q1471,Seine,river in France,False
+Q1472009,Neuquén River,river in Argentina,False
+Q1472376,Karkheh River,river in Iran,False
+Q1474782,Uda,"river in Khabarovsk Krai, Russia",False
+Q14764,Esla,"river tributary to Douro, in the provinces of León and Zamora, Castile and León, Spain",False
+Q1478566,Santa Cruz River,river in Argentina,False
+Q1479580,Sartang River,river in Russia,False
+Q1480564,Tambo River,left headwater of the Ucayali River in Peru,False
+Q1490262,Whangaehu River,"river in the Manawatū-Whanganui Region, New Zealand",False
+Q14922567,Hurunui River,river in New Zealand,False
+Q1497,Mississippi River,primary river of the largest drainage basin in the United States,False
+Q1506343,Motala ström,river in Sweden,False
+Q1507416,Saint Croix River,"river in Wisconsin and Minnesota, United States",False
+Q1510326,Waihou River,"river in Waikato, New Zealand",False
+Q1511505,Little Yenisey,river in Russia and Mongolia,False
+Q1511554,Lempa River,river in Central America,False
+Q1514693,Malagarasi River,river,False
+Q1515792,Wu River,tributary of the Yangtze in China,False
+Q1518007,Mahaweli River,river in Sri Lanka,False
+Q151858,Luapula River,river in central Africa,False
+Q1519602,Grande River,right tributary of the Marmoré River in Bolivia,False
+Q1520212,Ōreti River,river in New Zealand,False
+Q1520726,Yadkin River,"river in North Carolina, United States",False
+Q15243,Volkhov,"river in Novgorod and Leningrad Oblasts, Russia",False
+Q15262256,Ngaruroro River,river in New Zealand,False
+Q15265425,river Pardo,"river in Minas Gerais & São Paulo, Brazil; tributary of the river Grande",False
+Q15277375,Little Yenisey,river in Russia and Mongolia,False
+Q1529669,White River,river in Yukon and Alaska,False
+Q1533889,Gods River,"river in Manitoba, Canada",False
+Q1535066,South Nahanni River,"river in the Northwest Territories, Canada",False
+Q1535123,Waimakariri River,river in New Zealand,False
+Q1535828,Sassandra River,river in Ivory Coast,False
+Q1536880,Kondoma,"river in Kemerovo Oblast, Russia",False
+Q1538813,Ulan Moron,"river in Qinghai Province, China, a major affluent of the Yangtze",False
+Q1540063,Victoria River,"river in the Northern Territory, Australia",False
+Q1542610,James River,river in North Dakota and South Dakota in the United States,False
+Q1542855,Grand River,"river in Ontario, Canada",False
+Q1544156,Deseado River,river in Argentina,False
+Q1544834,Kentucky River,"river in Kentucky, United States",False
+Q1546166,Grey River / Māwheranui,river in New Zealand,False
+Q1546553,Koyukuk River,river in Alaska,False
+Q1547693,Groundhog River,"river in Ontario, Canada",False
+Q1548669,Great Bear River,"river in the Northwest Territories, Canada",False
+Q1548748,Bolshoy Yenisei,"river in Tuva, Russia",False
+Q1553790,Miramichi River,river in Canada,False
+Q1557811,Gwayi River,river in Zimbabwe,False
+Q1559088,Mackenzie River,"tributary of the Fitzroy River in Queensland, Australia",False
+Q156032,Red River,major river in the southern United States,False
+Q156054,Tocantins River,river in Brazil,False
+Q156237,Western Bug,major European river,False
+Q156557,Kura River,river in South Caucasus,False
+Q1569192,Sagavanirktok River,river in Alaska,False
+Q1569231,Nanpan River,river in the People's Republic of China,False
+Q157042,Pripyat River,river in Belarus and Ukraine,False
+Q1584933,Roanoke River,"river in Virginia and North Carolina, United States",False
+Q15890775,Nemor River,river in People's Republic of China,False
+Q15907862,Wuding River,tributary of the Yellow River,False
+Q1595409,Muskingum River,"river in Ohio, United States",False
+Q15954437,Matsang Tsangpo,"river in Gê'gyai County, Ngari, Tibet, China",False
+Q160636,Rio Grande,"river originating in Colorado, flowing south through New Mexico, and forming part of the US-Mexico border along Texas until emptying into the Gulf of Mexico",False
+Q160819,Gambia River,river in West Africa,False
+Q1610446,Lobaye River,river in the Central African Republic,False
+Q1619907,Osage River,"river in Missouri, United States",False
+Q162737,Angara,"river in Irkutsk Oblast and Krasnoyarsk Krai, south-east Siberia, Russia",False
+Q1630635,Popigay River,river in Russia,False
+Q1632022,South Esk River,"river in Tasmania, Australia",False
+Q1633955,Lerma River,river in Mexico,False
+Q1637839,Kouilou-Niari River,river in the Republic of the Congo,False
+Q1644,Elbe,major river in Central Europe,False
+Q1644776,Culuene River,"river in Mato Grosso, Brazil",False
+Q1648,Ems,river in northwestern Europe in Germany and the Netherlands,False
+Q164993,Kabompo River,river in Zambia,False
+Q1650,Weser,river in north-western Germany,False
+Q1650057,Ivindo River,river in Gabon,False
+Q1653,Danube,second-longest river in Europe,False
+Q16566821,Ituri,"river in Kasai-Oriental, DR Congo",False
+Q1660903,Inangahua River,river in New Zealand,False
+Q1661830,Indravati River,river in India,False
+Q1667,Moselle,river in Western Europe,False
+Q1668781,Sfântu Gheorghe branch,branch of Danube,False
+Q1669474,Rivière Nottaway,"watercourse in Quebec, Canada",False
+Q166966,Shatt al-Arab,"river in Southwest Asia, formed by the confluence of the Euphrates and the Tigris in the town of al-Qurnah in the Basra Governorate of southern Iraq",False
+Q16699,Záncara,river in Spain,False
+Q1670,Main,right tributary of Rhine river in Germany,False
+Q167118,Stewart River,"river in the Yukon, Canada",False
+Q1675657,Ivanhoe River,"river in Cochrane and Sudbury Districts, Ontario, Canada",False
+Q1677915,St. Johns River,"river in Florida, United States",False
+Q16821611,Mogalakwena River,river in South Africa,False
+Q1699782,John Day River,"river in eastern Oregon, United States",False
+Q171009,Drava,"river in Italy, Austria, Slovenia, Croatia and Hungary",False
+Q171436,Uele River,river in the Democratic Republic of the Congo,False
+Q171440,Mbomou River,river,False
+Q1714941,Jänisjoki,river in Russia and Finland,False
+Q171649,Ubangi River,largest tributary of the Congo River in the region of Central Africa,False
+Q171675,Sutlej,"river in China, India and Pakistan",False
+Q171840,Japurá River,river in South America,False
+Q171847,Araguaia River,river in the Tocantins River Basin in Brazil,False
+Q1718641,Karamea River,river in New Zealand,False
+Q172089,Oka,"river in Russia, tributary of Volga",False
+Q1724008,Purari River,river in Papua New Guinea,False
+Q1725372,Tongariro River,river in New Zealand,False
+Q1726738,Chixoy River,river in Guatemala,False
+Q173017,Limpopo River,river in southern Africa,False
+Q1739672,Pearl River,river in the Louisiana and Mississippi in the United States,False
+Q175117,Moskva River,"river in Russia, Moscow region",False
+Q1753415,Kunges River,"river in China, a main component of the Ili",False
+Q1755015,North Platte River,"major tributary of the Platte River in Wyoming, Colorado, and Nebraska in the United States",False
+Q1757394,Doce River,"river in Minas Gerais & Espírito Santo, Brazil",False
+Q1760800,Pit River,"river in California, United States",False
+Q1768704,Rangitīkei River,river in New Zealand,False
+Q177452,Tone River,river in Japan,False
+Q1778017,Kobuk River,watercourse in the United States of America,False
+Q1778840,Oum Er-Rbia River,river in Morocco,False
+Q1781219,Rokel River,river in Sierra Leone,False
+Q1781851,Alsek River,"river in Yukon Territory, British Columbia, and Alaska",False
+Q1783725,Pahang River,river in Malaysia,False
+Q178396,Mana River,river in Russia,False
+Q1784612,Selennyakh River,"river in Sakha Republic, Russia",False
+Q179251,Morava,river in Central Europe,False
+Q179444,Potomac River,river in the mid-Atlantic United States,False
+Q179751,Aras River,"river located in and along the countries of Turkey, Armenia, Azerbaijan, and Iran",False
+Q1804765,Tel River,river in India,False
+Q180558,Bafing River,river in Guinea and Mali,False
+Q1808438,Chulyshman,"river in Altai Republic, Russia",False
+Q1809877,Richelieu River,"river flowing from Lake Champlain to St. Lawrence River in Quebec, Canada",False
+Q1813795,White River,"river in Arkansas and Missouri, United States",False
+Q181475,Orange River,major river of southern Africa,False
+Q181482,Darling River,"river in New South Wales, Australia",False
+Q18211213,Vina,river in Cameroon,False
+Q182343,Niagara River,watercourse on the boundary of Canada and the United States,False
+Q182445,Prut,river in Eastern Europe,False
+Q18278,Uruguay River,river in South America,False
+Q182942,Cuando River,river in south-central Africa,False
+Q183078,Murray River,river in Australia,False
+Q18451,Ariège,"river in southern France, right tributary of the Garonne",False
+Q1848950,Rogue River,"river in Oregon, United States",False
+Q1851423,Yapacaní River,river in Bolivia,False
+Q18520774,Qezel Uzan,river in Iran,False
+Q185839,Markha,"river in Yakutia, Russia, tributary of Vilyuy",False
+Q1861088,Great Ruaha River,river in Tanzania,False
+Q186541,Kasai River,tributary of the Congo River,False
+Q186901,Drina,"river, which forms a large portion of the border between Bosnia and Herzegovina and Serbia",False
+Q1871142,Lutto,river in Finland and Russia,False
+Q1877489,Penna River,river of southern India,False
+Q1877507,Lungwebungu River,river in Zambia,False
+Q188773,Okavango River,river in southwestern Africa,False
+Q188940,Southern Bug,river in Ukraine,False
+Q1889886,Yaqui River,"river in Sonora, Mexico",False
+Q1892251,Marais des Cygnes River,"river in Kansas and Missouri, United States",False
+Q1893265,Pánuco River,river in Mexico,False
+Q1898456,Pelly River,"watercourse in Yukon, Canada",False
+Q191238,Donets,"river in Ukraine and Russia, tributary of the Don River",False
+Q191314,Godavari River,river in India,False
+Q191524,Ishim,river in Kazakhstan and Russia,False
+Q191829,Magdalena River,river in Colombia,False
+Q191832,Aldan,"river in Yakutia, Russia",False
+Q192157,Belaya,"river in Bashkiria and Tatarstan, Russia",False
+Q1922260,Black River,river in China and northwestern Vietnam,False
+Q192415,Volta River,river system in West Africa,False
+Q192495,Vyatka,"river in Udmurtia, Kirov Oblast, and Tatarstan, Russia",False
+Q192567,Ili River,river in Kazakhstan and China,False
+Q192820,River Shannon,longest river in Ireland,False
+Q193499,Krishna River,third longest river in central−southern India,False
+Q193737,Tennessee River,river in the southeastern United States,False
+Q1939518,Mitchell River,"river in Queensland, Australia",False
+Q1940419,Whanganui River,major river in the North Island of New Zealand,False
+Q1942546,Mōhaka River,river in New Zealand,False
+Q1943153,Mōkau River,river in New Zealand,False
+Q1950101,Motueka River,river in New Zealand,False
+Q196183,Wabash River,tributary of the Ohio River in the United States,False
+Q19682,River Severn,river in the United Kingdom,False
+Q19686,River Thames,river in southern England,False
+Q1968809,Rivière Eastmain,"watercourse in Quebec, Canada",False
+Q1970278,Rio Conchos,river in Mexico,False
+Q19714,River Trent,major river of England,False
+Q197189,Zhang River,river in the People's Republic of China,False
+Q2001150,Ouham River,river in Central African Republic,False
+Q200174,Marañón River,river in Peru,False
+Q200952,Ucayali River,river in Peru,False
+Q201520,Geba River,river in West Africa,False
+Q2015702,Manas River,river in India,False
+Q201823,Warta,river in Poland,False
+Q202796,Desna,river in Ukraine and Russia,False
+Q2028742,Ord River,river in Kimberley region of Western Australia,False
+Q2033279,Waitaki River,river in New Zealand,False
+Q204040,Mur,river in Central Europe,False
+Q204127,Struma,river in Bulgaria and Greece,False
+Q204347,Maritsa,river in the Balkans,False
+Q204806,Benue River,tributary of the Niger River in Cameroon and Nigeria,False
+Q205428,Semliki River,river,False
+Q2056662,Pātea River,river in New Zealand,False
+Q2061230,Pee Dee River,"river in North and South Carolina, United States",False
+Q2064454,Ramu,major river in Papua New Guinea,False
+Q206694,Onon River,river in Mongolia and Russia,False
+Q206850,Red River,river in southwest China and northern Vietnam,False
+Q207136,Þjórsá,river in Iceland,False
+Q207493,Mureș River,river in Eastern Europe,False
+Q2076850,Shatt al-Hayy,river in Iraq,False
+Q207777,Ussuri,river in Russia and China,False
+Q207903,Neris,river in Lithuania and Belarus,False
+Q208174,Dordogne,river in Southwestern France,False
+Q209031,Narva,river between Estonia and Russia,False
+Q2091859,Piako River,river in New Zealand,False
+Q2092438,Sokoto River,river in Nigeria and Niger,False
+Q2092571,Stikine River,"river in British Columbia, Canada, and Alaska, USA",False
+Q209530,Vaal River,river in South Africa,False
+Q209540,Scioto River,river in Ohio,False
+Q2096856,Pongola River,river in South Africa,False
+Q209891,Sura,"river in Russia, tributary of Volga",False
+Q210220,Zeya,"river in Amur Oblast, Russia",False
+Q210326,Songhua River,river in China and North Korea,False
+Q211089,Great Menderes River,river in Turkey,False
+Q211328,Great Morava,river in Serbia,False
+Q2116568,Pungwe River,river in Mozambique,False
+Q2116752,Cheyenne River,river in western South Dakota and northeastern Wyoming,False
+Q2117684,Pukaki River,river in New Zealand,False
+Q2117755,Marico River,river in Botswana,False
+Q2121241,Santa River,river in Peru,False
+Q2121586,Qin He,"tributary of the lower Yellow River (Huang He) in southeast Shanxi province, China",False
+Q2128582,Rainy River,river on the Minnesota-Ontario border in Canada and the United States,False
+Q2128994,Rakaia River,river in New Zealand,False
+Q213067,Svir,"river in Leningrad Oblast, Russia",False
+Q2130963,Rangitaiki River,river in New Zealand,False
+Q2130977,Rangitata River,river in New Zealand,False
+Q213576,Huai River,major river in Northern China,False
+Q213782,Putumayo River,tributary of the Amazon in South America,False
+Q213967,Yonne,river in France,False
+Q213975,Drin,"river in Albania, Kosovo, and North Macedonia",False
+Q21429219,Cuanza,river in Angola,False
+Q2143805,Thompson River,"river in British Columbia, Canada",False
+Q214535,Glomma,river in Norway,False
+Q214748,Göta älv,"river in Sweden; with the Klarälven, the longest river system in the Nordic countries",False
+Q214768,Chulym,"river in Russia, tributary of Ob",False
+Q214779,Kemijoki,"river of Lapland region, Finland",False
+Q214874,Jhelum River,river in India and Pakistan,False
+Q2155503,River Oich,"river in Highland, Scotland, UK, flows into Loch Ness at Fort Augustus",False
+Q2155722,Rivière George,"watercourse in Quebec, Canada",False
+Q215653,Tarn,river in southern France,False
+Q216171,Waal,river in the Netherlands,False
+Q216188,Tom,"river in Khakassia, Kemerovo Oblast, and Tomsk Oblast, Russia",False
+Q216239,Kaveri,river in southern India,False
+Q216627,Dalälven,river in Sweden,False
+Q216875,Chenab River,major river of India and Pakistan,False
+Q216941,Xi River,"river in Guangdong, China",False
+Q2173757,Parbati River,river in India,False
+Q217466,Sakarya River,river in Turkey,False
+Q217818,IJssel,branch of the Rhine in the Netherlands,False
+Q21791781,,river in Bolivia,False
+Q217954,Tsna,"river in Tambov and Ryazan Oblasts, Russia, tributary of Moksha",False
+Q21806680,,river in Bolivia,False
+Q21806688,,river in Bolivia,False
+Q21827666,,watercourse in Argentina,False
+Q21842561,Chico River,river in Argentina,False
+Q21847787,,watercourse in Argentina,False
+Q220503,Assiniboine River,"river in Saskatchewan and Manitoba, Canada",False
+Q22074156,Contas River,river in Brazil,False
+Q2207501,Trombetas River,"river in Pará, Brazil",False
+Q220839,Luvua River,river in the Democratic Republic of the Congo,False
+Q2216,Athabasca River,Canadian river in Alberta province,False
+Q2220,Peace River,"river in Alberta and British Columbia, Canada",False
+Q2223479,Santee River,"river in South Carolina, United States",False
+Q2226,Slave River,river in Alberta and Northwest Territories,False
+Q2228176,Sekong River,"river in Vietnam, Laos and Cambodia",False
+Q2237,North Saskatchewan River,river in Alberta and Saskatchewan,False
+Q22388151,Alima,river in Republic of the Congo,False
+Q2242,South Saskatchewan River,river in Alberta and Saskatchewan,False
+Q2244,Beaver River,river that flows through Alberta into Lac Île-à-la-Crosse in Saskatchewan,False
+Q2249,Liard River,left tributary of the Mackenzie River in Canada,False
+Q22507743,Fraser River,tributary of the Labrador Sea in Canada,False
+Q2251,Columbia River,"river in North America; flows from British Columbia, through Washington, and along the Washington-Oregon border to the Pacific Ocean",False
+Q22555212,Koukourou,river in the Central African Republic,False
+Q22590875,,stream in Democratic Republic of the Congo,False
+Q22600931,Lukeni,watercourse in Democratic Republic of the Congo,False
+Q2276894,Shangani River,river in Zimbabwe,False
+Q2279579,Shire River,river in southern Malawi and central Mozambique,False
+Q2291822,Skeena River,"river in British Columbia, Canada",False
+Q2297877,Tombigbee River,"river in Alabama and Mississippi, United States",False
+Q2299655,Suwannee River,"396km (246mi) river in Florida and Georgia, USA",False
+Q2302661,Río Grande de Santiago,river in Mexico,False
+Q2305285,Kovzha,"river in Vologda Oblast, Russia, flows into Beloe",False
+Q2307145,Taieri River,river in New Zealand,False
+Q2313261,Sprague River,"river in Oregon, United States",False
+Q23145,Segre,French-Spanish-Andorran river,False
+Q23199585,Bandama Blanc,watercourse in the Ivory Coast,False
+Q23208733,Bagoé River,river in Mali,False
+Q23208854,Baoulé,watercourse in the Ivory Coast,False
+Q2324718,Taritatu,"river in Papua Province, Indonesia",False
+Q2331044,Stanislaus River,"river in California, United States",False
+Q2338605,Kaduna River,river in Nigeria,False
+Q2339502,Yurungkax He,river in People's Republic of China,False
+Q234004,Narmada,5th longest river of India,False
+Q2341287,Ying River,river in People's Republic of China,False
+Q23550,Velikaya,"river in Pskov Oblast, Russia, flows into Lake Peipus",False
+Q2363673,Rio Mendoza,river in Argentina,False
+Q23672111,Lom,"watercourse in East, Cameroon",False
+Q237099,Orkhon River,river in Mongolia,False
+Q237901,Tarim River,river in the People's Republic of China,False
+Q2380766,Qiemo River,river in People's Republic of China,False
+Q239883,Sangha,river in the Congo Basin and tributary of the Congo River in Central Africa,False
+Q2412334,Meade River,tributary of the Beaufort Sea in Alaska,False
+Q2416760,Thelon River,"river in the Northwest Territories and Nunavut, Canada",False
+Q2423275,Ibicuí River,river in Brazil,False
+Q2452912,Maputo River,"river in South Africa, Eswatini, and Mozambique",False
+Q2459279,Tugaloo River,river in the United States of America,False
+Q2459408,Tukituki River,river in New Zealand,False
+Q2465863,Onilahy River,river in Madagascar,False
+Q2485103,Waiau Uwha River,"river in Canterbury, New Zealand",False
+Q2500257,Gurupí River,river in Brazil,False
+Q2509519,Qianjiang River,"river in Guangxi, China",False
+Q251648,Great Whale River,"watercourse in Quebec, Canada",False
+Q252472,Oti River,river in West-Central Africa,False
+Q25272040,,"stream in Comayagua Department, Honduras",False
+Q2540733,Wairau River,"river in the South Island, New Zealand",False
+Q2551387,Taimura River,river in Russia,False
+Q2556345,Weir River,"river in Queensland, Australia",False
+Q2565430,Dulce River,In the Argentine province of Santiago del Estero,False
+Q2565753,Jamanxim River,river in Brazil,False
+Q2566437,Whakatāne River,river in New Zealand,False
+Q2568291,Río Grande de Matagalpa,"river flowing from the Matagalpa highlands through Matagalpa and Boaco departments and the North and South Caribbean Coast autonomous regions to the Caribbean Sea, Nicaragua",False
+Q257785,Kızılırmak River,"river in Turkey, tributary of the Black Sea",False
+Q2591927,Kadeï,river in Cameroon,False
+Q2599627,Yarlung,river in Tibet,False
+Q26068,Vitim,"river in eastern Siberia, Russia",False
+Q26076,Irrawaddy River,river in Myanmar and China,False
+Q2611819,Carcarañá River,river in Argentina,False
+Q2618598,Una River,"river in Pernambuco, Brazil",False
+Q2619442,Tumnin,"river in Khabarovsk Krai, Russia",False
+Q26271,Purus River,South American river,False
+Q26301,Ider River,river in Mongolia,False
+Q2634342,Benito River,river in Equatorial Guinea and Gabon,False
+Q2635327,Tshuapa River,river in Democratic Republic of the Congo,False
+Q26358,Olyokma,"river in Siberia, Russia",False
+Q26361,Podkamennaya Tunguska,"river in Krasnoyarsk Krai and Irkutsk Oblast, Russia",False
+Q26374,Kotuy,"river in Krasnoyarsk Krai, Russia",False
+Q26390,Anadyr,"river in Chukotka, Russia",False
+Q2639171,Brahmani River,"river in Odisha, India",False
+Q2641599,Toxkan He,river in Kyrgyzstan and China,False
+Q26422,Salween River,major river in Southeast Asia,False
+Q26428,Nizhnyaya Tunguska,"river in Siberia, Russia",False
+Q26433,Vilyuy,"river in Yakutia, Russia",False
+Q26439,Argun River,river in Asia,False
+Q2645279,Litani,river in France,False
+Q2656862,Taoer River,river in People's Republic of China,False
+Q2669549,Yu River,"river in Guangxi, China",False
+Q2670262,Jari River,"River in Pará, Brazil",False
+Q26799,Olenyok,"river in Yakutia, Russia",False
+Q268532,Flathead River,"river in Sanders, Lake, and Flathead counties in Montana, United States",False
+Q269710,Fraser River,"river in British Columbia, Canada",False
+Q27035,Grijalva River,river in México and Guatemala,False
+Q270467,Bermejo,river of Argentina and Bolivia,False
+Q270499,Pend Oreille River,"river, tributary of the Columbia",False
+Q270627,Colorado River,river in Argentina,False
+Q270717,Babine River,"watercourse in British Columbia, Canada",False
+Q271025,Nechako River,"watercourse in British Columbia, Canada",False
+Q271044,Mahanadi,"river in Odisha, India",False
+Q271112,Ångermanälven,river in Sweden,False
+Q27149993,Batevito River,"river in Sonora, Mexico",False
+Q2717631,Ivaí River,tributary of Rio Paraná in Brazil,False
+Q272074,Snake River,major tributary of the Columbia River in the northwestern United States,False
+Q2722701,Banas River,river in India,False
+Q273456,Omo River,river in Ethiopia,False
+Q2736616,Asahan River,"river in North Sumatra, Indonesia",False
+Q2738652,Fimi River,river in Democratic Republic of the Congo,False
+Q2742774,Jequitinhonha River,river in Brazil,False
+Q2745932,Wind River,"river in Hot Springs, Fremont, and Teton counties in Wyoming, United States",False
+Q2750140,Kagera River,river in East Africa,False
+Q2752709,Kabalebo River,river in Suriname,False
+Q27538,Susquehanna River,river in the northeastern United States,False
+Q27803707,,canal in Mexico,False
+Q280696,Finlay River,"watercourse in British Columbia, Canada",False
+Q2829107,Akobo River,river in South Sudan,False
+Q283622,Atrek River,river in Iran and Turkmenistan,False
+Q2839193,Tercero River,river in Argentina,False
+Q284495,Teslin River,watercourse in British Columbia and Yukon in Canada,False
+Q28457542,Río Verde,"river in Oaxaca, Mexico",False
+Q284603,Porcupine River,river in Canada and in Alaska,False
+Q285137,Dong River,"river in Guangdong, China",False
+Q286703,English River,"tributary of Winnipeg River in Ontario, Canada",False
+Q2883844,Sous River,river in Morocco,False
+Q288695,Oka,"river in Irkutsk Oblast, Russia",False
+Q2892300,Bayou Lafourche,"river in southeastern Louisiana, United States",False
+Q289460,Bani River,river in Mali,False
+Q291233,Churchill River,"river in Newfoundland and Labrador, Canada",False
+Q293988,Save River,river,False
+Q2981909,Jutai River,"river in Amazonas, Brazil",False
+Q2992976,Congaree River,"river in South Carolina, United States",False
+Q30066076,Kotto River,,False
+Q3011855,Lucala River,"right tributary of Angola's largest river, the Cuanza River",False
+Q3045328,Kelkit Brook,"river in Erzincan, eastern Turkey",False
+Q3047,Saskatchewan River,river in Canada,False
+Q3048862,Eel River,"river in northern California, United States",False
+Q3087412,Santiago River,tributary of the Marañón River in Ecuador and Peru,False
+Q3130973,Rio das Mortes,"river in Mato Grosso, Brazil",False
+Q3132188,Rio Chico (Santa Cruz),river in Argentina,False
+Q3132789,Wainganga River,"river in central India, major tributary of Godavari river",False
+Q3134829,Ngounie River,river in Gabon,False
+Q31379,La Grande River,"tributary of East shore of James Bay, in administrative region of Nord-du-Québec, in Quebec, in Canada",False
+Q3140,Hudson River,"river in New York State, United States",False
+Q317899,Ravi River,river in India and Pakistan,False
+Q3179125,Pibor River,river in South Sudan and Ethiopia,False
+Q317951,Mazowe River,river,False
+Q3181444,Simav Brook,"river in Balıkesir, northwestern Turkey",False
+Q3182712,Kaladan River,river in India and in Myanmar,False
+Q319590,Beas River,river in north India,False
+Q320649,Cunene River,river in Southern Africa,False
+Q3236437,Tumbes River,river in Peru and Ecuador,False
+Q3258735,Lokoro River,river in Democratic Republic of the Congo,False
+Q328396,Mahakam River,"river in East Kalimantan, Indonesia",False
+Q3285958,Maningory River,river in Madagascar,False
+Q3292,Nelson River,"river in Manitoba, Canada, flowing from Lake Winnipeg to Hudson Bay",False
+Q331162,Tana River,river of Kenya,False
+Q3312383,Gamtoos River,"river in the Eastern Cape Province, South Africa",False
+Q331455,Casiquiare canal,river in Venezuela,False
+Q3318,Churchill River,tributary of Hudson Bay in Canada,False
+Q3320633,Mongala River,river in Democratic Republic of the Congo,False
+Q3331364,Myittha River,watercourse in Myanmar,False
+Q3334104,Derung-Nmai River,river in Myanmar,False
+Q3344120,North Fork Kuskokwim River,right headwater of Kuskokwim River in Alaska,False
+Q335575,Sacramento River,"river in Northern and Central California, United States",False
+Q338316,Pisco River,river in Peru,False
+Q3392,Nile,major river in northeastern Africa,False
+Q3411,Mackenzie River,largest river system in Canada,False
+Q3432297,Rio Amapari,river in Brazil,False
+Q3458705,Mira River,river in Ecuador and Colombia,False
+Q34589,Euphrates,river in Asia,False
+Q3503,Congo River,river in central Africa,False
+Q3511574,Indragiri River,"river in West Sumatra and Riau, Indonesia",False
+Q3523794,Kollidam River,river in India,False
+Q35311383,Rungwa River,,False
+Q35411574,Luwegu River,,False
+Q3542,Niger River,river in West Africa,False
+Q35591,Tigris,river flowing from Turkey through Iraq and Syria,False
+Q3569,Senegal River,river in West Africa,False
+Q3633526,Mania River,river in Madagascar,False
+Q3642203,Gourits River,"river in the Western Cape, South Africa",False
+Q3643149,Gamka River,river in South Africa,False
+Q3647352,Cojedes River,river in Venezuela,False
+Q370750,Savannah River,river in the southeastern United States,False
+Q3718531,Kukhtuy,river in Russia,False
+Q372490,Buna,river in Albania and Montenegro,False
+Q374772,Yellowstone River,"tributary of the Missouri River in North Dakota, Montana, and Wyoming in the United States",False
+Q37620,Scheldt,"river in France, Belgium and the Netherlands",False
+Q3773325,Talkheh River,river in Iran,False
+Q3783,Amazon River,river in South America,False
+Q379648,Connecticut River,river in the New England region of the United States,False
+Q380249,Adycha River,river in Russia,False
+Q385342,Desaguadero River,river in Argentina,False
+Q386331,Grande River,river in south central Brazil,False
+Q390232,Ghaghara River,perennial trans-boundary river originating on the Tibetan Plateau near Lake Mansarovar,False
+Q391411,Gatineau River,"river in western Quebec, Canada",False
+Q392161,Saguenay River,"river in Quebec, Canada",False
+Q393769,Tanana River,left tributary of Yukon River in Alaska,False
+Q40059,Jordan River,river in West Asia which flows to the Dead Sea,False
+Q403053,Ahuriri River,river,False
+Q40855,Dnieper,river in Eastern Europe,False
+Q41179,Mekong River,major river in Southeast Asia,False
+Q4140059,Notwane River,river in Botswana,False
+Q41983,Marne,river in France,False
+Q41986,Meuse,river in western Europe,False
+Q421658,Aksu River,river in China and Kyrgyzstan,False
+Q425,Betsiboka River,river in central-north Madagascar,False
+Q426516,Indalsälven,river in Sweden,False
+Q427437,Rivière Rupert,"watercourse in Quebec, Canada",False
+Q4277155,Malaya Ob,"large anabranch of Ob, Russia",False
+Q430799,Mukhavets River,river in Belarus,False
+Q43106,Zambezi River,fourth-longest river in Africa,False
+Q434188,Altamaha River,"river in Georgia, United States",False
+Q43990,Caniapiscau River,"tributary of river Koksoak, flowing in unorganized territory of Rivière-Koksoak, in administrative region of Nord-du-Québec, in Québec, in Canada",False
+Q44163,Koksoak River,"river Koksoak is a river of Nunavik (in watershed of Ungava Bay), flowing in unorganized territory of Rivière-Koksoak, in administrative region of Nord-du-Québec, in Quebec, in Canada",False
+Q45403,Brahmaputra River,"river in China, India, and Bangladesh",False
+Q46841,Lena River,"river in Eastern Siberia, Russia",False
+Q4699515,Ajajú River,river in Colombia,False
+Q470542,Amgun River,river in Russia,False
+Q472816,Juruena River,"river in Mato Grosso & Amazonas, Brazil",False
+Q474602,Gallegos River,river in Argentina,False
+Q476317,Tugela River,river in South Africa,False
+Q476721,Vishera,"river in Perm Krai, Russia",False
+Q4786963,Gongola River,river in Nigeria,False
+Q4786970,Hadejia River,river in Nigeria,False
+Q4787012,Ogun River,river in Nigeria,False
+Q4788899,Kangen River,river in South Sudan,False
+Q4814791,White Nile,river in Africa and tributary of the Nile River,False
+Q483159,Syr Darya,"river in Kyrgyzstan, Uzbekistan, Tajikistan, Kazakhstan",False
+Q4873719,Bavispe River,"river in Sonora, Mexico",False
+Q48955716,Verkhnyaya Taymyra,"river in Krasnoyarsk Krai, Russia",False
+Q490358,Exploits River,"river in Newfoundland, Canada",False
+Q4915,Ohio River,river in the midwestern United States,False
+Q491660,Anderson River,"watercourse in the Northwest Territories, Canada",False
+Q492787,Des Moines River,river in the central United States,False
+Q49544,Xingu River,tributary river of the Amazon River in South America,False
+Q496173,Rivière Péribonka,"watercourse in Quebec, Canada",False
+Q496274,Rivière Manicouagan,"watercourse in Quebec, Canada",False
+Q499797,Trinity River,"river in northern California, United States",False
+Q501027,Zeravshan,river in Uzbekistan and Tajikistan,False
+Q501253,Hai River,river in the People's Republic of China,False
+Q506955,Pangani River,river in northeastern Tanzania,False
+Q5077,Garonne,river in southwest France and northern Spain,False
+Q508582,Courantyne River,river in South America,False
+Q5089,Ganges,major river in India,False
+Q509983,Caledon River,river in Lesotho and South Africa,False
+Q5102010,Chirripó Duchi River,river in Costa Rica,False
+Q511067,Vasyugan,"river in Tomsk Oblast, Russia",False
+Q5138059,Coari River,"river in Amazonas, Brazil",False
+Q514864,Fuerte River,river in Mexico,False
+Q5167806,Cooper River,tidal river of South Carolina,False
+Q517787,Merrimack River,"river in New Hampshire and Massachusetts, United States",False
+Q5179786,Cowpasture River,river in Virginia in the United States,False
+Q5214284,Dan River,left tributary of Han River in China,False
+Q524612,Paatsjoki,"river that flows in Finland, Norway and Russia",False
+Q527521,Palyavaam,"river in Chukotka, Russia",False
+Q5299143,Dos Bois River,"river in Goiás, Brazil; tributary of Paranaíba River",False
+Q5299851,Double Mountain Fork Brazos River,right headwater of Brazos River in Texas,False
+Q532543,Katherine River,"river in the Northern Territory, Australia",False
+Q5366081,Daling River,river in China,False
+Q540956,Aruwimi River,river in the Democratic Republic of the Congo,False
+Q5413,Yangtze River,longest river in Asia and third-longest in the world,False
+Q5419,Missouri River,major river in central United States,False
+Q542539,Mahi River,river in India,False
+Q545808,Cagayan River,longest and largest river in the Philippines,False
+Q546793,Molopo River,river in Southern Africa,False
+Q548,Vistula,river in East-Central Europe,False
+Q552,Oder,river in Central Europe flowing from the Czech Republic and along the Poland–Germany border,False
+Q55498,Yalu River,river on the border between North Korea and China,False
+Q55499,Tumen River,"river in China, Russia and North Korea",False
+Q55500,Han River,river in South Korea,False
+Q55501,Nakdong River,river in South Korea,False
+Q558643,Alabama River,"river in Alabama, United States",False
+Q559283,Yarkand River,river in the People's Republic of China,False
+Q559661,Liao River,river in China,False
+Q5622,Neman,river in eastern Europe,False
+Q575695,Digul River,"river in South Papua, Indonesia",False
+Q5763368,Ocoña River,river in Peru,False
+Q576337,Vorma,river in Norway,False
+Q582321,Mearim River,"river in Maranhão, Brazil",False
+Q583044,Papaloapan River,river in Mexico,False
+Q583285,Uda,"river in Irkutsk Oblast and Krasnoyarsk Krai, Russia",False
+Q583565,River Derwent,"river in south east Tasmania, Australia",False
+Q584,Rhine,river in Western Europe to the North Sea,False
+Q586733,Yom River,river in Thailand,False
+Q588242,Tura,"river in Sverdlovsk and Tyumen Oblasts, Russia",False
+Q589583,Cả River,river in Laos and Vietnam,False
+Q589911,Essequibo River,major river in northern South America,False
+Q590533,Caroní River,river in Venezuela,False
+Q592383,Ping River,river in northern Thailand,False
+Q5925353,Huan River,river in People's Republic of China,False
+Q59446,Moose River,river in northeastern Ontario flowing to James Bay,False
+Q59464,Mattagami River,"watercourse in Ontario, Canada",False
+Q59480,Missinaibi River,"river in northeastern Ontario, Canada",False
+Q595037,Ouémé River,river in Benin,False
+Q596106,Sabine River,"river in Texas and Louisiana, United States",False
+Q596120,Mogami River,river in Japan,False
+Q597753,Canadian River,river in the United States,False
+Q5991460,Igan River,river in Malaysia,False
+Q60065,Susitna River,"river in Alaska, United States of America",False
+Q60067,Kuskokwim River,river in Alaska,False
+Q601853,Salmon River,"river in Idaho, United States",False
+Q602,Rhône,river in Switzerland and France,False
+Q607546,Saint John River,"river in New Brunswick and Quebec, Canada and Maine, USA",False
+Q607976,Paranapanema River,river in Brazil,False
+Q6095187,Ituxi River,"river in Amazonas, Brazil",False
+Q609560,Mataura River,river in New Zealand,False
+Q609625,Palar River,river in India,False
+Q60974,Ottawa River,"major river in Ontario and Quebec, Canada",False
+Q611388,Huallaga River,river in Peru,False
+Q6115723,Soto La Marina River,river in Mexico,False
+Q612112,Penzhina,"river in Kamchakta, Russia",False
+Q613522,Clutha River / Mata-Au,river in the South Island of New Zealand,False
+Q615328,Hongshui River,"river in Guangxi, China",False
+Q615662,Komoé River,river in West Africa,False
+Q6176576,Jejuí Guazú River,river in Paraguay,False
+Q617750,Aparima River,river in New Zealand,False
+Q618313,Manawatū River,river in New Zealand,False
+Q621609,Wambuul Macquarie River,"river in New South Wales, Australia",False
+Q624223,Lufira River,river in DR Congo,False
+Q625404,Konqi He,river in the People's Republic of China,False
+Q626,Volga,river in Russia; the longest river in Europe,False
+Q635292,Baoulé,"river in Mali, tributary of Bakoye",False
+Q635545,Suriname River,river in Suriname,False
+Q6380446,Kayan River,river in Indonesia,False
+Q638127,Arctic Red River,"watercourse in the Northwest Territories, Canada",False
+Q638735,Wairoa River,"river in Hawke's Bay Region, New Zealand",False
+Q638776,Wairoa River,"river in Northland, New Zealand",False
+Q639478,Javaés River,"river in Tocantins, Brazil",False
+Q640366,Haliacmon,"river in Macedonia, Greece",False
+Q641020,Kherlen River,river in Asia,False
+Q643,Po,longest river in Italy,False
+Q643780,Monongahela River,"river in Pennsylvania and West Virginia, United States",False
+Q645,Neva,river in Russia connecting Lake Ladoga and the Baltic Sea,False
+Q645191,Logone River,river in Central Africa,False
+Q647052,Khopyor,"river in Penza Oblast, Russia",False
+Q651195,Naryn River,"river in Kyrgyzstan, a tributary of the Syr Darya",False
+Q651903,Baram River,river in Malaysia,False
+Q65383,Vychegda,"river in Komi and Arkhangelsk Oblast, Russia",False
+Q655251,Meta River,tributary of the Orinoco in the Llanos of central Colombia,False
+Q655754,Platte River,"river in Nebraska, United States",False
+Q659546,Vienne,"river in France, tributary of the Loire",False
+Q664874,Clark Fork,river in Idaho and Montana in the United States,False
+Q671890,Tvertsa,"river in Tver Oblast, Russia",False
+Q6735274,Maicuru River,"river in Pará, Brazil",False
+Q673908,Republican River,river in Kansas and Nebraska in the United States,False
+Q6748803,Manganui River,"river in Northland, New Zealand",False
+Q675028,Dora Baltea,"river in Italy, Po tributary",False
+Q6809923,Buh He,river in People's Republic of China,False
+Q686021,Allegheny River,"river in western Pennsylvania and New York, United States",False
+Q6862,Amur River,"major river in eastern Russia and northeastern China, with tributaries also in Mongolia",False
+Q6886521,Moawhango River,river in New Zealand,False
+Q691791,French River,"watercourse in Parry Sound District, Ontario, Canada",False
+Q695602,Blackwood River,"river and catchment in Western Australia, Australia",False
+Q695947,Ingoda,"river in Zabaykalsky Krai, Russia",False
+Q6961571,Namekagon River,"river in Wisconsin, United States",False
+Q707056,Tapti River,river in India,False
+Q7080633,Ōhau River,"river in Manawatū-Whanganui Region, New Zealand",False
+Q7093828,Ōngaaruhe River,river in New Zealand,False
+Q7099902,Orari River,river in New Zealand,False
+Q713020,Ou River,river in the People's Republic of China,False
+Q715143,Poronay,"river in Sakhalin, Russia",False
+Q715361,Sungacha,river in Russia and China,False
+Q715373,Muling River,river in the People's Republic of China,False
+Q7161998,Seruyan River,"river in Central Kalimantan, Indonesia",False
+Q7190395,Piauí River,river in Sergipe,False
+Q719436,Kazan River,"watercourse in Nunavut, Canada",False
+Q71996,Harricana River,"tributary of James Bay (Ontario), crossing administrative region of Abitibi-Témiscamingue and Nord-du-Québec, in Quebec, in Canada.",False
+Q72075,Thlewiaza River,"watercourse in Nunavut, Canada",False
+Q72079,Ekwan River,"watercourse in Ontario, Canada",False
+Q7237856,Prairie Dog Town Fork Red River,"river in Texas and Oklahoma, United States",False
+Q723864,Katun,"left headwater of Ob in Altai Krai and Altai Republic, Russia",False
+Q726693,Ialomița River,river in Romania,False
+Q72673,Hayes River,"river in Manitoba, Canada",False
+Q726986,Mamberamo River,"river in Papua Province, Indonesia",False
+Q729269,Min River,"tributary of Yangtze river in Sichuan, China",False
+Q7322288,Ribeira River,"river in Paraíba, Brazil",False
+Q732790,Kwango River,"river in Angola and the Democratic Republic of the Congo, tributary of the Kasai",False
+Q7348,Indus River,river in Asia,False
+Q7350,Panama Canal,large canal in Panama,False
+Q7355,Yellow River,major river in China,False
+Q7365612,Rong River,"river in Liuzhou, Guangxi, China",False
+Q736575,Oulujoki,river of Finland,False
+Q7375688,Ruakituri River,river in New Zealand,False
+Q738357,Copiapó River,river in Chile,False
+Q738986,Seym,river in Russia and Ukraine,False
+Q739751,Fly River,river in Papua New Guinea and Indonesia,False
+Q7414617,Rio Sabinas,river in Mexico,False
+Q7418705,Sankh River,river in India,False
+Q7419702,Santa Maria River,river in Panama,False
+Q743160,Roper River,"river in Northern Territory, Australia",False
+Q745263,Teles Pires River,"river in Mato Grosso & Pará, Brazil",False
+Q746779,Ruvuma River,river in the African Great Lakes region,False
+Q748195,Ruzizi River,river in Central Africa,False
+Q750021,Ogooué River,river in Gabon,False
+Q750945,Tuscarawas River,"river in Ohio, United States",False
+Q751347,San Joaquin River,"river in California, United States",False
+Q752674,Tapajós River,"river in Pará, Brazil",False
+Q753765,Lomami River,river in the Democratic Republic of the Congo,False
+Q753897,Atbarah River,river in Africa,False
+Q754718,Durance,major river in southeastern France,False
+Q756091,Chusovaya,"river in Perm Krai, Chelyabinsk and Sverdlovsk Oblasts, Russia",False
+Q75745,Selenga,river in Mongolia and Russia,False
+Q7590407,St. Marys River,"river in Nova Scotia, Canada",False
+Q7666170,Sengge Zangbo,"river in Ngari, Tibet, China",False
+Q769856,Bahr Aouk River,river,False
+Q773033,Jing River,river in the People's Republic of China,False
+Q776071,Yaque del Norte River,river in the Dominican Republic,False
+Q776155,Paranaíba River,river in Brazil,False
+Q776873,Kaskaskia River,"river in Illinois, United States",False
+Q777999,Chambeshi River,river in Zambia,False
+Q7821148,Tongtian River,"river in China, the upper course of the Yangtze River",False
+Q782845,Awash River,major river in Ethiopia,False
+Q783916,Moma River,river in Russia,False
+Q7853674,Turakina River,river in New Zealand,False
+Q7856891,Tūtaekurī River,"river in Hawke's Bay, New Zealand",False
+Q78707,Yenisei,river in Asia; the 5th-longest in the world,False
+Q7885257,Unini River,"river in Amazonas, Brazil",False
+Q78861,Yana,"river in Yakutia, Russia",False
+Q78879,Kolyma,"river in Magadan Oblast and Yakutia, Russia",False
+Q78898,Onega,"river in Arkhangelsk Oblast, Russia",False
+Q789056,Bakoy River,river,False
+Q789969,Bandama River,river in Ivory Coast,False
+Q79082,Kama,"river in Russia, tributary to the Volga",False
+Q79106,Mezen,"river in Arkhangelsk Oblast and Komi, Russia",False
+Q791642,Awatere River,"large river flowing through Marlborough, New Zealand",False
+Q7960628,Waitoa River,river in New Zealand,False
+Q798339,Back River,river in the Northwest Territories and Nunavut in Canada,False
+Q80240,Ural,river in Russia and Kazakhstan,False
+Q80350,Winisk River,"river in Kenora District, Ontario, Canada",False
+Q8055142,Cuilco River,river in Guatemala and Mexico,False
+Q8075313,Zuo River,river in People's Republic of China,False
+Q809666,Barwon River,"river located in the Orana region of New South Wales, Australia",False
+Q813008,Bear River,"river in southwestern Wyoming, southeastern Idaho, and northern Utah in the United States",False
+Q814633,Bei River,"river in Guangdong, China, forming the northern tributary of the Pearl River",False
+Q81507,Nadym,"river in Yamalo-Nenets and Khanty-Mansi AOs, Russia",False
+Q81528,Pur,"river in Yamalo-Nenets Autonomous Okrug, Russia",False
+Q81555,Taz,"river in Krasnoyarsk Krai and Yamalo-Nenets AO, Russia",False
+Q81626,Pyasina,"river in Krasnoyarsk Krai, Russia",False
+Q8168,Pechora,river in Northern Russia,False
+Q817337,Río Negro,river in Argentina,False
+Q8175,Usa,"river in Komi Republic, Russia, tributary of Pechora",False
+Q8187,Northern Dvina,"river in Arkhangelsk and Vologda Oblasts, Russia",False
+Q819448,Vuoksa,river in Russia and Finland,False
+Q8197,Daugava,"river in Latvia, Belarus and Russia",False
+Q8212,Pinega,"river in Arkhangelsk Oblast, Russia",False
+Q82175,Khatanga,"river in Krasnoyarsk Krai, Russia",False
+Q82187,Anabar,"river in Yakutia, Russia",False
+Q821911,Sobat River,river in South Sudan,False
+Q82207,Indigirka,"river in Yakutia, Russia",False
+Q82228,Alazeya,"river in Yakutia, Russia",False
+Q82308,Kuban,"river in Russia, in the North Caucasus region",False
+Q827505,Volga–Don Canal,"canal in Volgograd and Rostov Oblasts, Russia",False
+Q82812,Sukhona,"river in Vologda Oblast, Russia",False
+Q831383,Maya,"river in Yakutia, Russia",False
+Q831884,Xiang River,"river in Hunan, China feeding Dongting Lake",False
+Q8319,Arkansas River,"major tributary of the Mississippi River, United States",False
+Q8321,Illinois River,Illinois tributary of the Mississippi River in the United States,False
+Q834000,Te Awa Kairangi / Hutt River,river in New Zealand,False
+Q834880,Chattooga River,tributary of Tugaloo River in the United States,False
+Q836812,Lualaba River,river in the eastern Democratic Republic of Congo,False
+Q836930,Buller River,river in New Zealand,False
+Q837201,Vakh,"river in Khanty-Mansi Autonomous Okrug, Russia",False
+Q837208,Muonio River,"river in northern Finland and Sweden, tributary of the Tornio river",False
+Q838143,Gila River,river in Arizona and New Mexico in the United States,False
+Q841359,Kapuas River,"river in West Kalimantan, Indonesia",False
+Q841550,Ofanto,river in Italy,False
+Q843308,Tekezé River,river in Ethiopia,False
+Q845520,Kalix River,river of Northern Sweden,False
+Q846063,Kafue River,river in Zambia,False
+Q847641,Wei River,river in west-central China's Gansu and Shaanxi provinces,False
+Q847844,Liu River,"river in Guangxi, China",False
+Q848308,Sepik,river in Papua New Guinea and Indonesia,False
+Q8493,Amu Darya,major river in Central Asia,False
+Q849480,Napo River,tributary of the Amazon in Ecuador and Peru,False
+Q849494,Gandaki River,"river in Nepal and India, tributary of Ganges",False
+Q849539,Tietê River,"river in São Paulo, Brazil",False
+Q849693,Madre de Dios River,river in Peru and Bolivia,False
+Q8505,Hari River,"river in Afghanistan, Iran and Turkmenistan",False
+Q8510,Helmand River,river in Afghanistan and Iran,False
+Q851368,Oconee River,"river in Georgia, United States",False
+Q853315,Apure River,river in Venezuela,False
+Q853332,Cauca River,river in Colombia,False
+Q8542,Panj River,tributary of the Amu Darya,False
+Q854999,Bhima River,river in India,False
+Q8550,Pamir River,river in Tajikistan and Afghanistan,False
+Q856509,Xunjiang,river of the Pearl River system in China,False
+Q859548,Río Negro,river in Uruguay,False
+Q859686,Bighorn River,"river in Wyoming and Montana, United States",False
+Q859909,Rivière Natashquan,"watercourse in Quebec, Canada",False
+Q859934,Biya,"right headwater of Ob in Altai Republic, Russia",False
+Q860113,Bikin,"river in Primorsky Krai, Russia",False
+Q863681,Kawarau River,river in New Zealand,False
+Q8642,Kankakee River,tributary of the Illinois River,False
+Q8665483,Black River,river in Missouri and Arkansas in the United States,False
+Q866875,Nen River,river in the People's Republic of China,False
+Q868103,Coatzacoalcos River,river in Mexico,False
+Q870069,Chindwin River,river in Myanmar,False
+Q875573,Han River,"longest tributary of the Yangtze River, China",False
+Q876857,Yalong River,tributary of Yangtze in Sichuan province in southwestern China,False
+Q882739,Blue Nile,river originating at Lake Tana in Ethiopia that is a tributary of the Nile River,False
+Q899,Suez Canal,artificial sea-level waterway in Egypt,False
+Q899815,Sankuru River,river in the Democratic Republic of the Congo,False
+Q903306,Brazos River,"river in Texas, United States",False
+Q9071838,Ivinhema River,"river in Mato Grosso do Sul, Brazil",False
+Q907883,Teesta River,river that flows from the eastern Himalayas to the Bay of Bengal,False
+Q909073,Caledonian Canal,"canal in Scotland, UK",False
+Q909457,Kureyka,"river in Krasnoyarsk Krai, Russia",False
+Q913193,Murat River,river in Turkey,False
+Q916349,Guaporé River,river of Brazil & Bolivia,False
+Q918867,Kanawha River,"tributary of Ohio River in West Virginia, United States",False
+Q920267,Kheta,"river in Krasnoyarsk Krai, Russia",False
+Q921081,Tekapo River,river in New Zealand,False
+Q921949,Broad River,"river in North and South Carolina, United States",False
+Q9299577,Nhamundá River,"river in Amazonas & Para, Brazil",False
+Q930543,Waiau Toa / Clarence River,river in New Zealand,False
+Q932253,Jiulong Jiang,watercourse,False
+Q933176,San Juan River,river in the Argentine province of San Juan,False
+Q93360,Bío Bío River,river in Chile,False
+Q934455,Ebola River,river in Democratic Republic of the Congo,False
+Q936023,Rufiji River,river in Tanzania,False
+Q936688,Mincio,river in Northern Italy,False
+Q939958,Tonle Sap River,river in Cambodia,False
+Q940091,Pomahaka River,river in New Zealand,False
+Q941329,Javary River,river in Brazil and Peru,False
+Q946653,Mbam River,river in Cameroon,False
+Q947477,Madison River,"river in Montana and Wyoming, United States",False
+Q949183,Tungabhadra River,river in India,False
+Q952046,Mzingwane River,river in Zimbabwe,False
+Q952429,Green River,"river in Wyoming, Utah, and Colorado, in the United States, that is a tributary of the Colorado River",False
+Q952823,New River,"river in Virginia, West Virginia, and North Carolina in the United States",False
+Q955354,Chubut River,river in Argentina,False
+Q968640,Klamath River,"river in northern California and Oregon, United States",False
+Q971590,Tamar River,"estuary in Tasmania, Australia",False
+Q973,Ob,second-longest river in Russia,False
+Q973135,Nam Ou,river in Laos,False
+Q974630,Bytantay,"river in Yakutia, Russia",False
+Q976458,Min River,"river in Fujian province, China",False
+Q978496,Wisconsin River,"river in Wisconsin, United States",False
+Q979518,Barito River,"river in South Kalimantan, Indonesia",False
+Q1265,Colorado River,major river in the western United States and Mexico,False
