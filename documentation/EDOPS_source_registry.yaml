@@ -1,4 +1,4 @@
-# EDOPS source registry: one entry per data source the signature draws on. The engine reads this file
+# EDOPS source registry: one entry per data source the signature or the profile draws on. The engine reads this file
 # (scripts/edop/areas/source_registry.py); it is the only copy. Design record:
 # docs/edop/_v1/regionality/reg_wo03_results.md. The registry is what the code consults to decide whether and how
 # to query a source for a request, so each entry has two blocks.
@@ -352,3 +352,119 @@ sources:
       licence_url: https://open-meteo.com/en/terms
       licence_note: "Checked 2026-11-12. Free API: under 10,000 calls a day, 5,000 an hour, 600 a minute. The terms page does not mention the Elevation API by name, so whether it is covered is unconfirmed; the underlying Copernicus GLO-90 licence was not checked. Used only when OpenTopoData fails."
       notes: "Not a dataset we hold."
+
+  # ---- Sources of the profile route (/api/profile): not signature bands. They are credited in that route's `sources` block when
+  # they contributed to the profile (scripts/edop/whg/profile_request.py), and are listed here so that block can name them.
+
+  - id: resolve_ecoregions_2017
+    selects:
+      kind: field
+      status: served
+      table: 'gaz."Ecoregions2017"'                # 847 polygons; geom_valid is the repaired copy of geom
+      footprint: {type: global}
+      time: {step: null, years_covered: null}
+      variables: []                                # ecoregion names and shares used in profile text
+    describes:
+      name: RESOLVE Ecoregions 2017
+      version: "2017"
+      grain: "ecoregion polygons"
+      citation: "Dinerstein, E. et al. 2017, BioScience 67(6), 534-545"
+      doi: 10.1093/biosci/bix014
+      licence: "CC BY 4.0"
+      licence_note: "The shapefile's LICENSE field reads CC-BY 4.0. 69 polygons are invalid in the release; EDOPS holds a repaired copy (area, bounding box and parts unchanged)."
+      notes: "The ecoregion polygons and names. One Earth's bioregion layers sit above them and are a separate source."
+
+  - id: hydrorivers_v1
+    selects:
+      kind: field
+      status: served
+      table: gaz.rivers                            # river reaches with a discharge class
+      footprint: {type: global}
+      time: {step: null, years_covered: null}
+      variables: []                                # nearest and much larger river distances in profile text
+    describes:
+      name: HydroRIVERS
+      version: "1.0"
+      grain: "river reaches"
+      citation: "Lehner, B. and Grill, G. 2013, Hydrological Processes 27(15), 2171-2186"
+      doi: 10.1002/hyp.9740
+      licence: "HydroSHEDS licence agreement (use with attribution)"
+      licence_url: https://hydrosheds.org/terms-of-use
+      licence_note: "Terms not checked in detail."
+
+  - id: natural_earth_10m
+    selects:
+      kind: field
+      status: served
+      table: [gaz.ne_coastline_10m, gaz.ne_rivers_10m]
+      footprint: {type: global}
+      time: {step: null, years_covered: null}
+      variables: []                                # coast statements, and the lines used to name rivers
+    describes:
+      name: Natural Earth (1:10m coastline and river lines)
+      version: null
+      grain: "1:10 million"
+      citation: "Made with Natural Earth (naturalearthdata.com)"
+      licence: "public domain"
+      licence_url: https://www.naturalearthdata.com/about/terms-of-use/
+
+  - id: openstreetmap
+    selects:
+      kind: field
+      status: served
+      table: gaz.osm_river_lines                   # lines of the rivers whose names may be shown (a check on the name)
+      footprint: {type: global}
+      time: {step: null, years_covered: null}
+      variables: []
+    describes:
+      name: OpenStreetMap
+      version: null
+      citation: "© OpenStreetMap contributors"
+      licence: "ODbL 1.0"
+      licence_url: https://www.openstreetmap.org/copyright
+      licence_note: "A river name is shown only where the OpenStreetMap line of that river passes close to the reach. The extract date is not recorded."
+
+  - id: wikidata
+    selects:
+      kind: field
+      status: served
+      table: null                                  # documentation/EDOPS_river_labels.csv
+      footprint: {type: global}
+      time: {step: null, years_covered: null}
+      variables: []                                # English river labels
+    describes:
+      name: Wikidata
+      version: null
+      citation: "Wikidata contributors"
+      licence: "CC0 1.0"
+      licence_url: https://www.wikidata.org/wiki/Wikidata:Licensing
+
+  - id: oneearth
+    selects:
+      kind: link
+      status: served
+      table: null                                  # the oneearth_slug column of gaz."Ecoregions2017"
+      footprint: {type: global}
+      time: {step: null, years_covered: null}
+      variables: []                                # ecoregion page links
+    describes:
+      name: One Earth ecoregion pages
+      citation: "One Earth (oneearth.org)"
+      licence: null
+      licence_url: https://www.oneearth.org
+      licence_note: "Linked only; no content is reproduced. Terms not checked."
+
+  - id: wikipedia
+    selects:
+      kind: link
+      status: served
+      table: public.eco_wikitext                   # the article address of each ecoregion
+      footprint: {type: global}
+      time: {step: null, years_covered: null}
+      variables: []                                # ecoregion article links
+    describes:
+      name: Wikipedia
+      citation: "Wikipedia contributors"
+      licence: "CC BY-SA 4.0 (the linked articles)"
+      licence_url: https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+      licence_note: "Linked only; no article text is reproduced in the profile."

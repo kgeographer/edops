@@ -147,3 +147,31 @@ def test_a_failing_river_lookup_leaves_the_profile_without_river_sentences(monke
     monkeypatch.setattr(RV, "point_row", boom)
     units = _units(**COLOGNE, name="Cologne")
     assert not {"S3.1", "S3.3", "S8.osm"} & set(units) and "S1.2a" in units
+
+
+def _sources(**p):
+    body = client.get("/api/profile", params=dict(level=6, src="ui_aux", **p)).json()
+    assert body["sources"]["not_applied"] == []
+    return {s["id"]: s for s in body["sources"]["used"]}
+
+
+def test_the_200_lists_every_source_it_drew_on_with_citation_and_licence():
+    used = _sources(**COLOGNE, name="Cologne")
+    assert {"basinatlas_v1", "resolve_ecoregions_2017", "hydrorivers_v1", "natural_earth_10m", "openstreetmap", "wikidata", "oneearth"} <= set(used)
+    assert used["openstreetmap"]["licence"] == "ODbL 1.0" and "OpenStreetMap contributors" in used["openstreetmap"]["citation"]
+    assert all(s["name"] and (s["citation"] or s["licence"]) for s in used.values())
+    assert {"opentopodata_mapzen", "open_meteo_elevation"} & set(used)          # the elevation service that answered
+    assert used["oneearth"]["note"] == "linked only"
+
+
+def test_sources_that_did_not_contribute_are_left_out(monkeypatch):
+    monkeypatch.setattr(settings, "EDOPS_PROFILE_RIVERS", False)
+    rec = STORED["santa-fe"]                                                    # inland: its basin does not touch the sea
+    used = _sources(lat=rec["lat"], lon=rec["lon"], name="Santa Fe")            # and rivers off
+    assert not {"hydrorivers_v1", "openstreetmap", "wikidata", "natural_earth_10m"} & set(used)
+    assert {"basinatlas_v1", "resolve_ecoregions_2017"} <= set(used)
+
+
+def test_a_coast_statement_credits_natural_earth():
+    used = _sources(lat=31.2001, lon=29.9187, name="Alexandria")                 # a coastal basin
+    assert "natural_earth_10m" in used

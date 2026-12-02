@@ -16,6 +16,7 @@ import time
 import pandas as pd
 from fastapi.encoders import jsonable_encoder
 
+from scripts.edop.areas import source_registry
 from scripts.edop.areas.engine import NoBasinsError, resolve_point
 from scripts.edop.whg import wo04_fill as W
 from scripts.edop.whg import wo07_rivers as RV
@@ -94,14 +95,39 @@ def build_profile(conn, lat, lon, level=6, name=None):
     with W.nameless(name is None):          # no name: the template's name-free lines (v24) are used where it has them
         U = W.fill_units(F)
         rec = P.build_record(name or NAME_PLACEHOLDER, F, U, generated)
+    rec['elev_source'] = (F.get('pub') or {}).get('elev_source')     # which elevation service answered, for `sources`
     return rec, moved
+
+
+ELEVATION_IDS = {'opentopodata': 'opentopodata_mapzen', 'open-meteo': 'open_meteo_elevation'}   # as /api/signature credits them
+
+
+def sources_for(rec, links):
+    """The profile's `sources` block: each source that contributed to this response (registry ids), BasinATLAS always."""
+    ok = lambda *uids: any(rec['units'].get(u, {}).get('ok') for u in uids)
+    named = ok('S8.osm')                                     # a river name is shown
+    used = ['basinatlas_v1']
+    elevation = ELEVATION_IDS.get(rec.get('elev_source'))
+    if elevation:
+        used.append(elevation)
+    for source_id, contributed in (('resolve_ecoregions_2017', ok('S1.2a', 'S1.4')),
+                                   ('hydrorivers_v1', ok('S3.1', 'S3.3')),
+                                   ('natural_earth_10m', named or ok('S7.2', 'S7.3')),
+                                   ('openstreetmap', named),
+                                   ('wikidata', named),
+                                   ('oneearth', bool(links.get('ecoregions'))),
+                                   ('wikipedia', bool(links.get('wikipedia')))):
+        if contributed:
+            used.append(source_id)
+    notes = {i: 'linked only' for i in ('oneearth', 'wikipedia') if i in used}
+    return source_registry.sources_block(used=used, notes=notes)
 
 
 def to_route_response(rec, level, moved, name, explain=False):
     """The lean response (wo10_profiles.to_response) plus what a caller of the route needs: the level served, the point's
     move, each unit with the scope it speaks for, and (explain) the generator's working."""
     out = P.to_response(rec)
-    out.update(place=name, name_given=bool(name), level_requested=level, level_served=6)
+    out.update(place=name, name_given=bool(name), level_requested=level, level_served=6, sources=sources_for(rec, out['links']))
     if level == 8:
         out['level_note'] = 'Level 8 request: this is the profile of the Level 6 parent basin (hybas_id), an interim arrangement.'
     if moved:

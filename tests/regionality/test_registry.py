@@ -13,7 +13,9 @@ CATALOG_PATH = ROOT / 'documentation' / 'EDOPS_variable_catalog_v0.4.tsv'
 
 # Every source the signature reads or credits (CLAUDE.md database section, engine and public routes).
 EXPECTED_IDS = {'lmr_v2_1', 'hyde_3_5', 'evolv2k_v4', 'geda', 'lbda_v3', 'cliopatria', 'basinatlas_v1', 'edops_derived',
-                'opentopodata_mapzen', 'open_meteo_elevation'}
+                'opentopodata_mapzen', 'open_meteo_elevation',
+                # the profile route's sources (whgmodal WO-03)
+                'resolve_ecoregions_2017', 'hydrorivers_v1', 'natural_earth_10m', 'openstreetmap', 'wikidata', 'oneearth', 'wikipedia'}
 # Catalog keys that more than one entry claims: the derived variable and the two services that can supply it.
 SHARED_KEYS = {'elevation_point'}
 

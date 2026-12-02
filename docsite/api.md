@@ -132,7 +132,8 @@ Environmental profile of a place: rule-generated text in sections, each unit lab
 "sections": the profile text by section, each with "text" and "runs" (the text in pieces; an ecoregion name carries its
 OneEarth page as "href"). "units": each statement with "scope": "point" (the place itself), "basin" (the basin that
 contains it) or "neighbours" (drawn from the basins that touch it). "monthly": the basin's monthly climatology for a chart.
-"links": ecoregions, Wikipedia and the signature of the basin. "hybas_id" and "level_served" say which basin the profile is
+"links": ecoregions, Wikipedia and the signature of the basin. "sources": {"used": [...], "not_applied": []}, each source
+that contributed to this profile with its name, version, citation and licence. "hybas_id" and "level_served" say which basin the profile is
 for (always Level 6 for now); "level_note" appears on a Level 8 request. "template_version" and "generated" identify the
 wording and the time. A point within 5 km of a basin but in none (the sea just off a coast) is moved to the nearest basin,
 and "point_moved" says by how far; the profile is of the moved point's basin. A point farther than 5 km from every basin
