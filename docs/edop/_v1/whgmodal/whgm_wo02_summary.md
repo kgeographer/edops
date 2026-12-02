@@ -1,0 +1,15 @@
+# whgm WO-02 summary: the public profile route
+
+2 Dec 2026. Spec `whgm_wo02_profile-route.md`; record `whgm_wo02_results.md`. Branch `whgmodal`; local only, nothing deployed or merged into `v1`.
+
+- **Done.** `GET /api/profile?lat&lon[&level][&name][&explain]` is public and generates a profile at request time for any point, with no saved tables and no local HTTP calls. Through the local server it takes a median 1.88 s, p90 1.99 s and max 2.30 s on the 50 WO-01 basins (Level 8: about 1.6 s; responses 7 KB median). The nine sample places with a basin match the stored profiles word for word, with the saved river files unavailable; Tristan da Cunha is a 404. The Dashboard and `/profiles` are unchanged (the `hybas_id` mode is as before and hidden from the public schema).
+- **Shape.** Lean response with `explain=true` for the working (Karl's choice): sections, units each labelled `point`, `basin` or `neighbours`, links, template version, generation time. A Level 8 request returns its Level 6 parent's profile and says so. A point within 5 km of a basin is moved and says so; farther is a 404 with `reason` and `sources`. Without `name` the text carries `[place name]`.
+- **Also done.** Every no-basin 404 carries a `sources` block. LBDA is served on `scope=basin` Band T as `lbda_pmdi` (numbers equal the engine's; clipped spans and the early-gap note in `sources`).
+- **Rivers, measured only.** A live lookup costs 0.07 s at the median and 0.21 s at p90, reproduces the ten saved rows and sentences (10 of 10), and needs `gaz.rivers` (7.7 GB), two small tables and the 977 labels on the server, plus registry and `sources` entries and a decision on the OpenStreetMap credit. Most places get no river sentence anyway (41 of 50 silent). Until a wiring WO, only the ten sample places have river sentences, from a tracked stopgap file to retire.
+- **The 13 to 15 s first request** was the dev server restarting under `--reload` after an edit (about 12 s); not the app.
+- **Deploy list.** Before the alpha can serve the route: `geom_valid` on `Ecoregions2017` (lock caution), `temporal.lbda_climate`, `gaz.ne_coastline_10m`, `gaz.osm_river_lines`, and a check that `temporal.geda_climate` and the lookup tables are present; then merge `whgmodal` into `v1`, pull, restart, purge the cache (details in the results).
+- **Public API changes for the release notes:** `/api/profile` new; `lbda_pmdi` and `lbda_v3` on `scope=basin` Band T; `sources` on the no-basin 404; the API guide's contact line now points to GitHub issues.
+- **For Opus:** the name-free wording (nine template lines; a hull may need "this area"); the profile 200 has no `sources` block and the river sources are not in the registry; how a locus (hull) is handled; the credit wording for rivers; a wiring WO for rivers.
+- **Not measured:** the server; the full suite (run at the merge into `v1`).
+
+**Gate.** Karl calls the route for a sample place, a place outside the samples, a Level 8 request, Pevensey Castle (moved), open sea (404 with `sources`), and Band T at Chaco Canyon on `scope=basin`.
