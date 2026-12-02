@@ -107,6 +107,11 @@ curl "https://edops.computingplace.org/api/signature?scope=buffer&lat=16.8167&lo
 curl "https://edops.computingplace.org/api/signature?scope=area&geom_wkt=POLYGON((7%2044,14%2044,14%2047,7%2047,7%2044))&bands=ABCDE"
 ```
 
+**Profile of a place — Tbilisi**
+```
+curl "https://edops.computingplace.org/api/profile?lat=41.72&lon=44.79&name=Tbilisi"
+```
+
 """
 
 NOTES_SECTION = """## Notes for application developers
@@ -114,6 +119,10 @@ NOTES_SECTION = """## Notes for application developers
 - **CORS:** Cross-origin requests are allowed — call the API directly from browser JavaScript.
 - **No basin found:** If the coordinate falls outside all known sub-basins (open
   ocean, ice sheet), the API returns HTTP 404.
+- **Profiles:** `/profile` returns rule-generated text about a place, generated when asked,
+  so allow for a delay of a few seconds. Each statement is labelled with the scale it speaks for
+  (the point, its basin, or the basins that touch it). A Level 8 request gets the profile of
+  its Level 6 parent basin, and says so. Pass `name` to have the place named in the text.
 - **Response modes:** By default, environmental variables are grouped under
   `signature_bands`. Pass `&flat=true` on `/signature` to receive all variable values
   as flat top-level keys instead.
@@ -239,6 +248,8 @@ def endpoint_params(fn):
     _, docstring_descriptions, _ = parse_docstring(fn.__doc__)
     out = []
     for name, p in sig.parameters.items():
+        if isinstance(p.default, Param) and getattr(p.default, "include_in_schema", True) is False:
+            continue    # hidden from the public schema (e.g. /profile's internal hybas_id)
         required, default = _required_and_default(p)
         type_str = format_annotation(p.annotation)
         rng = format_range(p)

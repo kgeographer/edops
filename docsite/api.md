@@ -109,6 +109,31 @@ Confirm the service is running.
 {"status": "ok"}
 ```
 
+### `GET /api/profile`
+
+Environmental profile of a place: rule-generated text in sections, each unit labelled with the scale it speaks for.
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `level` | int | no | `6` | Basin hierarchy level of the request: 6 or 8. A Level 8 request gets the profile of its Level 6 parent basin (an interim arrangement), and the response says so. |
+| `lat` | float (-90 to 90) | no | — | Latitude of the place, decimal degrees, in [-90, 90]. Required (with lon). |
+| `lon` | float (-180 to 180) | no | — | Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat). |
+| `name` | str | no | — | The place's name, used in the profile text. Without it the text carries the marked placeholder [place name]. |
+| `explain` | bool | no | `false` | If true, add the generator's working to the response: the template lines chosen, each unit's trace, fill notes and provenance. |
+
+**Response**
+
+```text
+"sections": the profile text by section, each with "text" and "runs" (the text in pieces; an ecoregion name carries its
+OneEarth page as "href"). "units": each statement with "scope": "point" (the place itself), "basin" (the basin that
+contains it) or "neighbours" (drawn from the basins that touch it). "monthly": the basin's monthly climatology for a chart.
+"links": ecoregions, Wikipedia and the signature of the basin. "hybas_id" and "level_served" say which basin the profile is
+for (always Level 6 for now); "level_note" appears on a Level 8 request. "template_version" and "generated" identify the
+wording and the time. A point within 5 km of a basin but in none (the sea just off a coast) is moved to the nearest basin,
+and "point_moved" says by how far; the profile is of the moved point's basin. A point farther than 5 km from every basin
+returns 404 with a "reason". "explain" appears only with explain=true.
+```
+
 ## Example requests
 
 **Bands A and B only — Athens**
@@ -141,11 +166,20 @@ curl "https://edops.computingplace.org/api/signature?scope=buffer&lat=16.8167&lo
 curl "https://edops.computingplace.org/api/signature?scope=area&geom_wkt=POLYGON((7%2044,14%2044,14%2047,7%2047,7%2044))&bands=ABCDE"
 ```
 
+**Profile of a place — Tbilisi**
+```
+curl "https://edops.computingplace.org/api/profile?lat=41.72&lon=44.79&name=Tbilisi"
+```
+
 ## Notes for application developers
 
 - **CORS:** Cross-origin requests are allowed — call the API directly from browser JavaScript.
 - **No basin found:** If the coordinate falls outside all known sub-basins (open
   ocean, ice sheet), the API returns HTTP 404.
+- **Profiles:** `/profile` returns rule-generated text about a place, generated when asked,
+  so allow for a delay of a few seconds. Each statement is labelled with the scale it speaks for
+  (the point, its basin, or the basins that touch it). A Level 8 request gets the profile of
+  its Level 6 parent basin, and says so. Pass `name` to have the place named in the text.
 - **Response modes:** By default, environmental variables are grouped under
   `signature_bands`. Pass `&flat=true` on `/signature` to receive all variable values
   as flat top-level keys instead.

@@ -3,7 +3,7 @@ test_public_api_surface.py
 --------------------------
 Locks the *public* API surface: the set of routes marked include_in_schema=True
 (the ones Swagger and the generated API Guide document) must stay exactly the
-two advertised endpoints, each with a summary. If a new route is added without
+three advertised endpoints, each with a summary. If a new route is added without
 include_in_schema=False, or an internal route is accidentally exposed, this
 fails and names the offender — so it can't reach a release unnoticed.
 
@@ -20,8 +20,10 @@ from app.main import app
 # "we are exposing /signature and /health" -- scope=buffer/area on /api/signature
 # cover the same ground publicly now; /area (named-polity) and /areas (scope
 # dispatcher) remain live but GUI/internal-only, per docsite/api.md's own note.
+# /profile made public with WO-02 of the whgmodal phase (2026-12-02): generated at request time for any point.
 EXPECTED_PUBLIC = {
     ("GET", "/api/health"),
+    ("GET", "/api/profile"),
     ("GET", "/api/signature"),
 }
 
@@ -38,7 +40,7 @@ def _public_operations():
     return ops
 
 
-def test_public_surface_is_exactly_the_advertised_two():
+def test_public_surface_is_exactly_the_advertised_three():
     actual = _public_operations()
     leaked = actual - EXPECTED_PUBLIC
     missing = EXPECTED_PUBLIC - actual

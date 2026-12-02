@@ -1,4 +1,6 @@
-"""/api/profile: the stored profile of a basin, keyed by (level, hybas_id); the Dashboard's Profile tab reads it."""
+"""/api/profile with hybas_id: the stored profile of a basin, keyed by (level, hybas_id); the Dashboard's Profile tab reads it.
+The route itself is public since WO-02 of the whgmodal phase (lat and lon: tests/test_whg_profile_route.py, which also checks
+that hybas_id stays out of the public schema)."""
 import json
 from pathlib import Path
 
@@ -43,11 +45,6 @@ def test_missing_or_bad_parameters_are_422():
     c = _client()
     assert c.get("/api/profile").status_code == 422
     assert c.get("/api/profile", params={"level": 6, "hybas_id": "x"}).status_code == 422
-
-
-def test_the_route_is_internal():
-    from app.main import app
-    assert "/api/profile" not in _client().get("/openapi.json").json()["paths"]
 
 
 def _tbilisi():
