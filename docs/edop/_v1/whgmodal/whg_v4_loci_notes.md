@@ -33,5 +33,6 @@ What arrives at EDOPS is one of three things: a point (a place with one geometry
 
 - Payload proposal: WHG repo, `developer/edops-whgmodal-payload-proposal.md`.
 - Karl's email of 20 Nov and Stephen's reply: `stephen_messages.txt`.
+- Draft reply to the payload proposal, with points collected for the next message: `whgmodal_reply-to-stephen_draft.md`.
 - Profile store design: `../dashboard/profile-store-design-fable.md`.
 - Correction to Karl's 20 Nov email: "a few days" for Level 8 was the as-built estimate; the set-wise build was estimated at about a day. Level 8 is a Stretch item.
