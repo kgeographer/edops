@@ -79,6 +79,7 @@ docs/cdop/*
 !docs/cdop/citykin/**
 !docs/design/
 docs/design/*
+!docs/design/deferred_items_register.md
 !docs/design/dashboard/
 docs/design/dashboard/*.pdf
 docs/design/dashboard/.DS_Store

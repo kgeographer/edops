@@ -69,7 +69,7 @@ Research framing: `documentation/EDOP_summary_v04.md`
 
 ## Current work
 
-**whgmodal (WO-01 to WO-03 done 2026-12-01 to 02 on branch `whgmodal`; awaiting Opus and Karl review).** On this branch `GET /api/profile` is public and generates a profile for any point at request time (about 1.7 s locally): name-free text without a `name`, live river sentences (`EDOPS_PROFILE_RIVERS`), a `sources` list, signature link host from `EDOPS_PUBLIC_URL`; LBDA is served on `scope=basin`; no-basin 404s carry `sources`. **Not merged into `v1`, not deployed, not pushed:** the merge, full suite and deploy are a separate step after review. The server needs database objects first (`geom_valid`, `lbda_climate`, coastline and river tables; list in `whgm_wo03_results.md`). Local dev server runs `--reload`. Detail: `logs/session_log_2026120{1,2}.md`.
+**Profile route for WHG (branch `whgmodal`; WO-01 to WO-03b done 2026-12-01 to 03; merged back into `v1` 2026-12-03).** `GET /api/profile` is public and generates a profile for any point at request time; WHG calls it beside `/api/signature` (there is no `/whgmodal` endpoint). Full suite 1084 passed, 60 skipped. **Not yet deployed:** next is the alpha update, checklist `logs/whgm_alpha_deploy.md` (server database objects first). Start with `whgm_wo03b_summary.md`; parked items are in the deferred register, "Profile route". Working rule for work orders: step through items, write summary and results, pause before committing; Karl decides merges and deploys.
 
 **Regionality (interim stop 2026-11-14).** Done on `regionality`, `registry` and `geda`, now inside `v1`. Goal: serve datasets without global coverage through a
 source registry. **Done:** `documentation/EDOPS_source_registry.yaml` (ten sources with LBDA, WO-07; the YAML is the only copy) read by
@@ -202,7 +202,7 @@ cut from `v1`) and are merged back into `v1` when accepted ("merge `X` back into
   moved); the server then pulls as usual. Not done, discussed as optional hardening: GitHub branch protection on `main`, and
   deploying from a tag or a `release` branch so an accidental pull cannot ship unfinished work.
 - Commit, merge and push are separate asks. Tags: `v0.3`, `v0.4` (cutover marker), `v0.4.1` and `v0.4.2` (releases).
-- `whgmodal` (cut from `v1` 2026-12-01; local only, not merged back or pushed as of 2026-12-02).
+- `whgmodal` (cut from `v1` 2026-12-01; pushed and merged back into `v1` 2026-12-03; check whether `v1` itself has been pushed).
 - Branches as of 2026-11-20: `main` (v0.4.2 and later `main` commits; untouched by v1 work), `v1` (trunk; holds the whole Dashboard phase since 2026-11-18, and is what the v1 alpha runs), `dashboard` (Dashboard phase; behind `v1` by the `lbda` merge until `v1` is merged into it; on origin), `lbda` (reg WO-07 and WO-08; merged back into `v1` 2026-11-20; local, not pushed), `regionality`, `registry`, `geda` (history; all on origin) and
   the `claude/…` remote seed-docs branch. Retired (everything real in them is in `main`): the earlier `dashboard`, `mapfix`, `mapfix2`,
   `042`, the `whg-profile` branches. Older cleanup list: `logs/branch_cleanup_20261025.txt`.
@@ -314,7 +314,7 @@ docs/edop/_v1/           #   V1 development (tracked): dashboard/ (the Dashboard
                           #   2026-11-14; `reg_`-prefixed files; scripts/notebooks/tests use a `regionality/` subfolder).
                           #   Work lives on `v1`.
 docs/design/dashboard/   #   Dashboard design material (tracked since 2026-10-31, text only): Sandbox cheat sheet, WO-01/WO-02 files, examples
-docs/design/             #   deferred_items_register.md, scenarios.md (gitignored)
+docs/design/             #   deferred_items_register.md (tracked since 2026-12-03); scenarios.md (gitignored)
 docs/design/demo/        #   sandbox_v3 line specs + demo design notes (gitignored)
 docs/edop/pageload_explorer.txt  # per-page pseudocode reference (gitignored) — Explorer done,
                           #   Sandbox/Workbench to follow; consult before re-deriving page behavior
