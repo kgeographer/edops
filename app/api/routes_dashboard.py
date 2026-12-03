@@ -50,6 +50,8 @@ def get_profile(level: int = Query(6, description="Basin hierarchy level of the 
                 response: Response = None):
     """Environmental profile of a place: rule-generated text in sections, each labelled with the scale it speaks for.
 
+    EDOPS describes the environment of the coordinates or area it receives; it does not determine which place they represent.
+
     Response
     --------
     "sections": the profile text by section, each with "text", "runs" (the text in pieces; an ecoregion name carries its

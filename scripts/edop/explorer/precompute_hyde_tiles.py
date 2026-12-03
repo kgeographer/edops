@@ -1,7 +1,7 @@
 """
 scripts/edop/explorer/precompute_hyde_tiles.py
 ----------------------------------------------
-Pre-compute XYZ tile pyramids (zoom 0–6) for HYDE 3.4 derived views.
+Pre-compute XYZ tile pyramids (zoom 0–6) for HYDE 3.5 derived views.
 
 Derived views per variable (cropland, grazing, pasture, rangeland):
   first_epoch  — first of 7 epoch bins where fraction > 0 (categorical, 1–7; 0=never)

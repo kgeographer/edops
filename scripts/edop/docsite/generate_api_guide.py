@@ -35,7 +35,7 @@ environmental signatures for a single coordinate (`scope=basin`), a radius aroun
 (`scope=buffer`), or an arbitrary polygon (`scope=area`). Signatures are derived from
 global datasets aggregated at the hydrological sub-basin level in
 [BasinATLAS](https://www.hydrosheds.org/products/hydroatlas), with optional historical
-enrichment from LMR v2.1 (paleoclimate), eVolv2k v4 (volcanic events), and HYDE 3.4
+enrichment from LMR v2.1 (paleoclimate), eVolv2k v4 (volcanic events), and HYDE 3.5
 (land use).
 
 **Base URL:** `https://edops.computingplace.org/api`<br>

@@ -67,7 +67,7 @@ Variable selection follows a "rich but bounded" strategy: include all variables 
 
 EDOPS relies on a set of open global environmental datasets. The most central of these is BasinATLAS (a layer of the broader HydroATLAS project), which provides physiographic, hydrological, climate, and anthropogenic variables from numerous modern supporting gridded datasets, aggregated at multiple basin scales. This is supplemented by three spatial-temporal datasets:
 
-- HYDE 3.4 (Klein, Goldewijk et al. 2017) for selected land use variables (10000 BCE–2023 CE),
+- HYDE 3.5 (Klein, Goldewijk et al. 2017) for selected land use variables (10000 BCE–2023 CE),
 
 - Last Millennium Reanalysis v2.1 (LMR; Tardif et al. 2019) for 1–2000 CE continuous historical climate anomalies (deviations from a 1000–1850 CE reference mean), and
 
@@ -113,7 +113,7 @@ Together, the upstream and downstream dimensions would frame a complete position
 
 Most global environmental datasets, including BasinATLAS, are contemporary and not ideally suited for historical analyses. For EDOPS, this temporal mismatch is addressed in two ways. First, the banding structure itself provides coarse temporal scoping: physiographic and hydro-climatic variables (Groups A and B) are largely stable over centuries to millennia and are defensible as historical baselines; Group D variables require exclusion or explicit qualification for pre-modern use. Second, and more directly, EDOPS integrates historical data from the three established datasets mentioned already:
 
-**HYDE 3.4** (Klein Goldewijk et al. 2017) variables sourced for the signature characterize cropland and grazing (pasture and rangeland) as fractional basin area at each HYDE epoch. Coverage spans 10,000 BCE–2023 CE at approximately 10 km (5 arcmin) resolution. HYDE's temporal resolution is irregular—millennial in the deep BCE, centennial to 1700 CE, decadal to 1950, annual thereafter—and this structure is disclosed in every Band T response rather than smoothed by interpolation: the API returns all overlapping HYDE epochs within the query window, making the resolution structure visible to the consumer.
+**HYDE 3.5** (Klein Goldewijk et al. 2017) variables sourced for the signature characterize cropland and grazing (pasture and rangeland) as fractional basin area at each HYDE epoch. Coverage spans 10,000 BCE–2023 CE at approximately 10 km (5 arcmin) resolution. HYDE's temporal resolution is irregular—millennial in the deep BCE, centennial to 1700 CE, decadal to 1950, annual thereafter—and this structure is disclosed in every Band T response rather than smoothed by interpolation: the API returns all overlapping HYDE epochs within the query window, making the resolution structure visible to the consumer.
 
 A key design feature distinguishes the HYDE implementation from a naive basin-average approach: within-basin cell heterogeneity is returned alongside basin totals. Standard deviation and p10/p90 percentiles of per-cell values are included when a basin contains more than one HYDE cell, enabling distinction between patchy land use (high spread, concentrated in a few cells) and uniform land use (low spread, evenly distributed). For example, Kaifeng (Northern Song, 216 cells, 15,347 km² basin) shows high cropland heterogeneity at 1000 CE, a signal consistent with a century of agricultural intensification spreading from established farming cores across previously uncultivated basin cells.
 

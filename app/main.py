@@ -58,7 +58,7 @@ app = FastAPI(
         "aggregate over a set of basins within a radius (scope=buffer) or an "
         "arbitrary polygon (scope=area), using BasinATLAS hydrology, climate, and "
         "terrain variables, with optional historical enrichment from LMR v2.1 "
-        "paleoclimate, HYDE 3.4 land-use history, and eVolv2k v4 volcanic forcing. \n\n"
+        "paleoclimate, HYDE 3.5 land-use history, and eVolv2k v4 volcanic forcing. \n\n"
         "[API Guide](/docs/api/) · "
         "[Sample basin signature response](/documentation/edops_schema_basin.json) · "
         "[Sample area signature response](/documentation/edops_schema_area.json)"

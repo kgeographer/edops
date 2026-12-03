@@ -19,7 +19,7 @@ Signatures can include variables from any requested combination of *persistence 
 | C | **Bioclimatic proxies**: temperature, precipitation, aridity, biome, ecoregion (contemporary baseline; Band T supersedes for period-specific queries). |
 | D | **Anthropocene markers**: population density, cropland, human footprint, GDP (present-day only — exclude for pre-modern analyses).                     |
 | E | **Coastality**: distance to marine outlet, endorheic flag, outlet type.                                                                                |
-| T | **Temporal**: LMR v2.1 paleoclimate · HYDE 3.4 land-use · eVolv2k v4 volcanic forcing.                                                                 |
+| T | **Temporal**: LMR v2.1 paleoclimate · HYDE 3.5 land-use · eVolv2k v4 volcanic forcing.                                                                 |
 
 ---
 
@@ -51,7 +51,7 @@ Signatures can include variables from any requested combination of *persistence 
 
 - **Backend**: Python 3.12 · FastAPI · PostgreSQL 17 + PostGIS · psycopg3
 - **Frontend**: MapLibre GL JS · PMTiles · Bootstrap 5 · Vanilla JS
-- **Data**: HydroATLAS / BasinATLAS · LMR v2.1 · HYDE 3.4 · eVolv2k v4 · OneEarth ecoregions
+- **Data**: HydroATLAS / BasinATLAS · LMR v2.1 · HYDE 3.5 · eVolv2k v4 · OneEarth ecoregions
 
 ---
 

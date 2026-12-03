@@ -8,7 +8,7 @@ environmental signatures for a single coordinate (`scope=basin`), a radius aroun
 (`scope=buffer`), or an arbitrary polygon (`scope=area`). Signatures are derived from
 global datasets aggregated at the hydrological sub-basin level in
 [BasinATLAS](https://www.hydrosheds.org/products/hydroatlas), with optional historical
-enrichment from LMR v2.1 (paleoclimate), eVolv2k v4 (volcanic events), and HYDE 3.4
+enrichment from LMR v2.1 (paleoclimate), eVolv2k v4 (volcanic events), and HYDE 3.5
 (land use).
 
 **Base URL:** `https://edops.computingplace.org/api`<br>
@@ -116,7 +116,7 @@ Confirm the service is running.
 
 ### `GET /api/profile`
 
-Environmental profile of a place: rule-generated text in sections, each labelled with the scale it speaks for.
+Environmental profile of a place: rule-generated text in sections, each labelled with the scale it speaks for. EDOPS describes the environment of the coordinates or area it receives; it does not determine which place they represent.
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

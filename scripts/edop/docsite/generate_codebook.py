@@ -37,7 +37,7 @@ BAND_INTROS = {
          "baseline.",
     "E": "Hydrological connectivity to the marine outlet.",
     "T": "Period-specific climate enrichment from LMR v2.1, volcanic event annotation from "
-         "eVolv2k v4, and land-use history from HYDE 3.4. Requires from_year and to_year.",
+         "eVolv2k v4, and land-use history from HYDE 3.5. Requires from_year and to_year.",
 }
 
 SU_LABELS = {"s": "local only", "s+u": "local + upstream", "point": "point value"}

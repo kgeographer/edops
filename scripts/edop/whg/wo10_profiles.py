@@ -151,8 +151,8 @@ def build_record(name, F, U, generated):
 
 
 def to_response(rec, site=None):
-    """The proposed /whgmodal response for a place, from its stored record: what a consumer needs and nothing of the generator's
-    own working (template lines, slot values, unit traces, fill notes: these would come with ?explain=1). The credit for
+    """The lean response for a place, from a record (written beside the stored samples, and the base of /api/profile's response):
+    what a consumer needs and nothing of the generator's own working (template lines, slot values, unit traces, fill notes: these would come with ?explain=1). The credit for
     river names (OpenStreetMap, ODbL) is a sentence in the About section's text. Links are absolute."""
     head = dict(place=rec['place'], lat=rec['lat'], lon=rec['lon'], hybas_id=rec['hybas_id'], generated=rec['generated'],
                 template_version=rec['template_version'])

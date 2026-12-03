@@ -308,8 +308,8 @@ docs/edop/areas/         #   Areas tracker (frozen ref) + findings (tracked)
 docs/edop/engine/        #   Work-order specs (tracked)
 docs/edop/surface/       #   Surface tracker + findings (tracked; frozen ref)
 docs/edop/demo/          #   Demo tracker + findings (tracked)
-docs/edop/_v1/           #   V1 development (tracked): dashboard/ (the Dashboard phase: brief, `dash_wo0N_*` specs, results and summaries; built on branch `dashboard`), whgmodal/ (WHG profile +
-                          #   /whgmodal endpoint, milestone reached; its WO-01..10a files stayed in docs/design/dashboard/
+docs/edop/_v1/           #   V1 development (tracked): dashboard/ (the Dashboard phase: brief, `dash_wo0N_*` specs, results and summaries; built on branch `dashboard`), whgmodal/ (the profile route,
+                          #   /api/profile, which WHG calls beside /api/signature; its WO-01..10a files stayed in docs/design/dashboard/
                           #   because code paths point there, see _INDEX.md), regionality/ (registry + GEDA, interim stop
                           #   2026-11-14; `reg_`-prefixed files; scripts/notebooks/tests use a `regionality/` subfolder).
                           #   Work lives on `v1`.

@@ -1,7 +1,7 @@
 """
 app/db/hyde.py
 --------------
-HYDE 3.4 land-use query functions for Band T enrichment.
+HYDE 3.5 land-use query functions for Band T enrichment.
 
 Returns per-epoch aggregations (cropland, grazing, pasture, rangeland) for a
 given location and year window.  One row per HYDE time step that falls within
@@ -11,7 +11,7 @@ Spatial method: polygon-interior (ST_Within on cell centroid).  Requires the
 functional GIST index idx_hyde_cells_centroid on ST_Centroid(geom).
 
 Resolution note (surfaced in every response):
-  HYDE 3.4 time steps are millennial before 1 CE, centennial to 1700 CE,
+  HYDE 3.5 time steps are millennial before 1 CE, centennial to 1700 CE,
   decadal to 1950, annual thereafter.  BCE queries typically return one epoch.
 """
 
@@ -130,7 +130,7 @@ def get_hyde_land_use(
     to_year: int,
     level: int = 8,
 ) -> dict[str, Any]:
-    """Return HYDE 3.4 land-use summary for a point location and year window.
+    """Return HYDE 3.5 land-use summary for a point location and year window.
 
     Resolves the containing basin from (lat, lon), then aggregates HYDE cells
     within that basin for each time step in [from_year, to_year].

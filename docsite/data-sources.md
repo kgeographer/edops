@@ -38,7 +38,7 @@ its climate, water, land and geology, and land cover figures, and the comparison
 basins. The basins themselves, their outlines and which basin drains into which, are those of
 [HydroBASINS](https://www.hydrosheds.org/products/hydrobasins), on which BasinATLAS is built.
 
-### HYDE 3.4
+### HYDE 3.5
 
 [Dataset](https://public.yoda.uu.nl/geo/UU01/F45D44.html) ·
 [Article (for v3.2; latest)](https://essd.copernicus.org/articles/9/927/2017/essd-9-927-2017.pdf)

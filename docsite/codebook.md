@@ -369,20 +369,20 @@ Computed via next_down DAG traversal
 
 ### Band T — Temporal
 
-Period-specific climate enrichment from LMR v2.1, volcanic event annotation from eVolv2k v4, and land-use history from HYDE 3.4. Requires from_year and to_year. 16 variables in the catalog (15 implemented, 1 planned).
+Period-specific climate enrichment from LMR v2.1, volcanic event annotation from eVolv2k v4, and land-use history from HYDE 3.5. Requires from_year and to_year. 16 variables in the catalog (15 implemented, 1 planned).
 
 #### Land Use Temporal
 
-**Cropland extent (HYDE 3.4)** (`hyde_cropland`) — implemented · HYDE 3.4 · km²/pct · local only<br>
+**Cropland extent (HYDE 3.5)** (`hyde_cropland`) — implemented · HYDE 3.5 · km²/pct · local only<br>
 Per-epoch list of {year_ce, cropland_km2, cropland_pct, basin_area_km2, n_cells}; resolution: millennial BCE, centennial 0–1700, decadal 1710–1950, annual 1951–2025; _note discloses temporal resolution
 
-**Grazing land extent (HYDE 3.4)** (`hyde_grazing`) — implemented · HYDE 3.4 · km²/pct · local only<br>
+**Grazing land extent (HYDE 3.5)** (`hyde_grazing`) — implemented · HYDE 3.5 · km²/pct · local only<br>
 Per-epoch list; grazing = pasture + rangeland; same resolution structure as hyde_cropland
 
-**Pasture extent (HYDE 3.4)** (`hyde_pasture`) — implemented · HYDE 3.4 · km²/pct · local only<br>
+**Pasture extent (HYDE 3.5)** (`hyde_pasture`) — implemented · HYDE 3.5 · km²/pct · local only<br>
 Per-epoch list; managed pasture subset of grazing land
 
-**Rangeland extent (HYDE 3.4)** (`hyde_rangeland`) — implemented · HYDE 3.4 · km²/pct · local only<br>
+**Rangeland extent (HYDE 3.5)** (`hyde_rangeland`) — implemented · HYDE 3.5 · km²/pct · local only<br>
 Per-epoch list; unmanaged/extensive grazing subset
 
 #### Temporal Climate

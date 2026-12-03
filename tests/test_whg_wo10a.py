@@ -1,4 +1,4 @@
-"""WO-10a: template v21 wording, the S6.2 chain rule, and the proposed /whgmodal response made from a stored record."""
+"""WO-10a: template v21 wording, the S6.2 chain rule, and the lean profile response made from a stored record."""
 import json
 
 import pytest

@@ -3,7 +3,7 @@
 edops_polity_maps.py — Parameterized polity-basin choropleth map generator
 
 Generates 1–3 time-slice maps for any polity in gaz.clio_polities, colored
-by a chosen EDOPS Band A–C variable or HYDE 3.4 land-use variable. With 2 or
+by a chosen EDOPS Band A–C variable or HYDE 3.5 land-use variable. With 2 or
 3 years, also produces a side-by-side comparison figure and a printed summary.
 
 Usage:
@@ -152,7 +152,7 @@ def get_basins_static(conn, polity_geom, col):
 def get_basins_hyde(conn, polity_geom, hyde_field, target_year):
     """
     For each basin intersecting polity_geom, compute area-weighted
-    land-use % from HYDE 3.4 at the nearest step <= target_year.
+    land-use % from HYDE 3.5 at the nearest step <= target_year.
 
     Uses the functional centroid index on hyde_cells for performance.
     Returns (GeoDataFrame, hyde_year_used).
@@ -300,7 +300,7 @@ def main():
         if kind == "static":
             basins, hyde_year = get_basins_static(conn, geom, col)
         else:
-            print(f"  Querying HYDE 3.4 (nearest step ≤ {yr})...")
+            print(f"  Querying HYDE 3.5 (nearest step ≤ {yr})...")
             basins, hyde_year = get_basins_hyde(conn, geom, hyde_field, yr)
             print(f"  HYDE step used: {hyde_year} CE")
 

@@ -1,7 +1,7 @@
 """
 scripts/edop/load_hyde_cells.py
 -------------------------------
-Load HYDE 3.4 land-use data into temporal.hyde_cells and temporal.hyde_times.
+Load HYDE 3.5 land-use data into temporal.hyde_cells and temporal.hyde_times.
 
 Run after creating the tables:
     psql -d cedop -f sql/edop/create_hyde_cells.sql
@@ -13,7 +13,7 @@ Variables loaded (all in km² per cell):
     pasture      ← pasture.nc
     rangeland    ← rangeland.nc
 
-Grid: 2,160 lat × 4,320 lon at 5-arcmin resolution (HYDE 3.4).
+Grid: 2,160 lat × 4,320 lon at 5-arcmin resolution (HYDE 3.5).
 Land cells: 2,215,829 (identical NaN mask across all 4 variables).
 Time steps: 128 (−10000 to 2025, irregular intervals).
 

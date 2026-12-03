@@ -12,7 +12,7 @@ variables, grouped into six bands, are drawn from four global datasets (see [Dat
 - **BasinATLAS v1.0** — physiography, hydrology, climate, land cover, and human-footprint
   attributes, aggregated to hydrological basins. The source of most of the signature.
 - **LMR v2.1** — the Last Millennium Reanalysis: annually resolved paleoclimate fields.
-- **HYDE 3.4** — modelled historical land use and population, back to the early Holocene.
+- **HYDE 3.5** — modelled historical land use and population, back to the early Holocene.
 - **eVolv2k v4** — a reconstruction of volcanic stratospheric sulfur injection, event by event.
 
 Values are reported for the hydrological basin containing the place you ask about, at either of two

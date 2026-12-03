@@ -139,7 +139,7 @@
             <optgroup label="Land use — BasinATLAS">
               <option value="cropland_pct">Cropland extent %</option>
             </optgroup>
-            <optgroup label="Land use — HYDE 3.4">
+            <optgroup label="Land use — HYDE 3.5">
               <option value="hyde_cropland">Cropland fraction</option>
               <option value="hyde_grazing">Grazing fraction</option>
             </optgroup>
@@ -1138,7 +1138,7 @@ async function applyHYDELayer(varKey) {
     tiles: [tileUrl],
     tileSize: 256,
     maxzoom: 6,
-    attribution: 'HYDE 3.4 (Klein Goldewijk et al. 2017)',
+    attribution: 'HYDE 3.5 (Klein Goldewijk et al. 2017)',
   });
   map.addLayer({
     id: 'hyde-layer', type: 'raster', source: 'hyde-raster',
@@ -1146,7 +1146,7 @@ async function applyHYDELayer(varKey) {
   }, 'period-fill');
 
   const noPolityNote = midYear == null ? ' · no polity selected, showing default' : '';
-  setProvenance(`HYDE 3.4 · ~5 arcmin · ${epoch.label}${noPolityNote}`);
+  setProvenance(`HYDE 3.5 · ~5 arcmin · ${epoch.label}${noPolityNote}`);
   statusEl.textContent = 'loading scale…';
 
   // Fetch actual p99 max for this var/epoch to anchor the legend

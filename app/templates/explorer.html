@@ -1314,7 +1314,7 @@
       tiles: [tileUrl],
       tileSize: 256,
       maxzoom: 6,
-      attribution: 'HYDE 3.4 (Klein Goldewijk et al. 2017)',
+      attribution: 'HYDE 3.5 (Klein Goldewijk et al. 2017)',
     });
     map.addLayer({
       id: 'hyde-layer',
@@ -1545,7 +1545,7 @@
       const viewLabel = hydeViewMode === 'first_epoch' ? 'First epoch' :
                         hydeViewMode === 'persistence' ? 'Persistence (7 epochs)' :
                         `Epoch ${hydeEpoch}: ${HYDE_EPOCH_LABELS[hydeEpoch]}`;
-      detail = `<span class="text-muted ms-2" style="font-size:0.75rem;">HYDE 3.4 · 5-arcmin native grid · ${escHtml(viewLabel)}</span>`;
+      detail = `<span class="text-muted ms-2" style="font-size:0.75rem;">HYDE 3.5 · 5-arcmin native grid · ${escHtml(viewLabel)}</span>`;
     } else if (v.t_subsystem === 'evolv2k') {
       const countStr = count != null ? ` · ${count} event${count !== 1 ? 's' : ''}` : '';
       detail = `<span class="text-muted ms-2" style="font-size:0.75rem;">eVolv2k v4 · ${evolv2kY0}–${evolv2kY1} CE${escHtml(countStr)}</span>`;
