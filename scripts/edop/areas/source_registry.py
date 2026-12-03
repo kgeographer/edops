@@ -7,6 +7,7 @@ own specification.
 
 Reasons for a source that does not apply:
   outside_span, outside_footprint, below_coverage_floor   reported in the response's `sources` block (not_applied)
+  timeout                                                 reported: the source's lookup passed its time limit (profile rivers)
   not_permitted, not_served                               never reported: the source is left out of both lists
 
 A source whose cells have data only from a cell-specific year on (`coverage_rule.per_year`, footprint `first_year_column`;
@@ -24,7 +25,7 @@ from psycopg import sql
 
 REGISTRY_PATH = Path(__file__).resolve().parents[3] / 'documentation' / 'EDOPS_source_registry.yaml'
 
-REPORTED_REASONS = ('outside_span', 'outside_footprint', 'below_coverage_floor')
+REPORTED_REASONS = ('outside_span', 'outside_footprint', 'below_coverage_floor', 'timeout')
 
 
 @dataclass(frozen=True)

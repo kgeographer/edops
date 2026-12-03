@@ -4,9 +4,9 @@
  "lat": 36.06,
  "lon": -107.96,
  "hybas_id": 7060618200,
- "generated": "2026-11-10",
- "template_version": 23,
- "provenance": "profile_templates.md v23 (last commit 4630b73; edited since: yes); script wo04_fill.py (last commit c1095c9; edited since: no); script wo06_rings.py (last commit 4630b73; edited since: yes); script wo07_rivers.py (last commit f153841; edited since: no); script wo07_classes.py (last commit 7090f1c; edited since: no); script wo08_units.py (last commit fe5b153; edited since: no)",
+ "generated": "2026-12-03",
+ "template_version": 25,
+ "provenance": "profile_templates.md v25 (last commit 6630dc5; edited since: no); script wo04_fill.py (last commit f8a272a; edited since: no); script wo06_rings.py (last commit 784f8b5; edited since: no); script wo07_rivers.py (last commit d323b24; edited since: no); script wo07_classes.py (last commit 7090f1c; edited since: no); script wo08_units.py (last commit 2334feb; edited since: no)",
  "no_basin": false,
  "sections": [
   {
@@ -548,10 +548,10 @@
   {
    "id": "S8",
    "title": "About these figures",
-   "filled": "The elevation and ecoregion under Setting are for Chaco Canyon itself. The other figures describe the basin of about 11,888 km² that contains it, from global datasets. Elevation and distances are measured from the place's point in WHG, which may be the centre of a town rather than its shore or riverbank.",
+   "filled": "The elevation and ecoregion under Setting are for Chaco Canyon itself. The other figures describe the basin of about 11,888 km² that contains it, from global datasets. Elevation and distances are measured from the point given.",
    "runs": [
     {
-     "t": "The elevation and ecoregion under Setting are for Chaco Canyon itself. The other figures describe the basin of about 11,888 km² that contains it, from global datasets. Elevation and distances are measured from the place's point in WHG, which may be the centre of a town rather than its shore or riverbank."
+     "t": "The elevation and ecoregion under Setting are for Chaco Canyon itself. The other figures describe the basin of about 11,888 km² that contains it, from global datasets. Elevation and distances are measured from the point given."
     }
    ],
    "template": [
@@ -583,7 +583,7 @@
      "type": "line",
      "unit": "S8.point",
      "key": "S8.point",
-     "raw": "Elevation and distances are measured from the place's point in WHG, which may be the centre of a town rather than its shore or riverbank.",
+     "raw": "Elevation and distances are measured from the point given.",
      "vals": {},
      "parts": []
     },
@@ -1293,14 +1293,14 @@
   "S8.point": {
    "scope": "point",
    "ok": true,
-   "text": "Elevation and distances are measured from the place's point in WHG, which may be the centre of a town rather than its shore or riverbank.",
+   "text": "Elevation and distances are measured from the point given.",
    "why": null,
    "na": false,
    "note": null,
    "lines": [
     {
      "key": "S8.point",
-     "raw": "Elevation and distances are measured from the place's point in WHG, which may be the centre of a town rather than its shore or riverbank.",
+     "raw": "Elevation and distances are measured from the point given.",
      "vals": {},
      "parts": []
     }

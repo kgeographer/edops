@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -22,8 +23,10 @@ from app.db.context import load_context_index
 from app.db.climate_classes import load_class_index
 from app.db.societies_scan import load_societies_scan_substrate
 from app import query_log, site_mode
+from app.settings import settings
 from scripts.edop.areas import source_registry
 from scripts.edop.areas.engine import NoBasinsError
+from scripts.edop.whg import wo07_rivers
 
 
 @asynccontextmanager
@@ -39,6 +42,8 @@ async def lifespan(app: FastAPI):
         conn.close()
     query_log.ensure_table()
     load_societies_scan_substrate()   # CITYKIN WO4 -- small (1,133-row) parquet, no DB conn needed
+    if settings.EDOPS_PROFILE_RIVERS:   # whgm WO-03b: the profile's small river tables
+        wo07_rivers.load_lookup_tables(logging.getLogger("app.main"))
     yield
 
 

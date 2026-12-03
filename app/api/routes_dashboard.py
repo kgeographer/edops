@@ -14,12 +14,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Response
 
 router = APIRouter(prefix="/api", tags=["api"])
 
 PROFILES_DIR = Path(__file__).resolve().parents[1] / "static" / "profiles"
 PLACE_MATCH_KM = 10   # a sample record describes its own place: the point asked about must be this close
+TIMEOUT_CACHE_S = 300   # cache lifetime of a profile whose river lookup timed out (nginx otherwise keeps a response 6 hours)
 
 
 def _km(lat1, lon1, lat2, lon2) -> float:
@@ -45,21 +46,27 @@ def get_profile(level: int = Query(6, description="Basin hierarchy level of the 
                 lon: Optional[float] = Query(None, ge=-180, le=180, description="Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat)."),
                 name: Optional[str] = Query(None, max_length=200, description="The place's name, used in the profile text. Without it the text is name-free (\"This place sits at about…\")."),
                 explain: bool = Query(False, description="If true, add \"units\" (each statement with its scope) and the generator's working: the template lines chosen, each unit's trace, fill notes and provenance."),
-                hybas_id: Optional[int] = Query(None, include_in_schema=False)):
+                hybas_id: Optional[int] = Query(None, include_in_schema=False),
+                response: Response = None):
     """Environmental profile of a place: rule-generated text in sections, each labelled with the scale it speaks for.
 
     Response
     --------
     "sections": the profile text by section, each with "text", "runs" (the text in pieces; an ecoregion name carries its
     OneEarth page as "href") and "scope", what the section mainly describes: "point" (the place itself), "basin" (the basin
-    that contains it), "neighbours" (the basins that touch it) or "note" (about the figures). "generated_text" (true),
-    "generated_by" ("edops-rules": rules wrote the text from data) and "citation". "monthly": the basin's monthly climatology for a chart.
-    "links": ecoregions, Wikipedia and the signature of the basin. "sources": {"used": [...], "not_applied": []}, each source
-    that contributed to this profile with its name, version, citation and licence. "hybas_id" and "level_served" say which basin the profile is
+    that contains it), "neighbours" (the basins that touch it) or "note" (about the figures). The scope is the section's main
+    subject: Setting also gives facts about the basin, and Climate and Land cover include comparisons with neighbouring basins.
+    "generated_text" (true) and "generated_by" ("edops-rules": rules wrote the text from data). "citation": how to cite the
+    profile, naming EDOPS with its version and address, the date the profile was generated and the version of its wording
+    templates; the sources' own citations are in "sources". "monthly": the basin's monthly climatology for a chart.
+    "links": ecoregions, Wikipedia and the signature of the basin. "sources": {"used": [...], "not_applied": [...]}, each source
+    that contributed to this profile with its name, version, citation and licence; if the river lookup passes its time limit,
+    the profile has no river sentences, HydroRIVERS is in "not_applied" with reason "timeout", and the response may be cached
+    for 5 minutes only. "hybas_id" and "level_served" say which basin the profile is
     for (always Level 6 for now); "level_note" appears on a Level 8 request. "template_version" and "generated" identify the
     wording and the time. A point within 5 km of a basin but in none (the sea just off a coast) is moved to the nearest basin,
     and "point_moved" says by how far; the profile is of the moved point's basin. A point farther than 5 km from every basin
-    returns 404 with a "reason". "units" (each statement with its own "scope") and "explain" appear only with explain=true.
+    returns 404 with a "reason". explain=true adds "units" (each statement with its own "scope") and "explain" (the generator's working).
     """
     if hybas_id is not None:        # the stored record of a basin (Dashboard Profile tab, /profiles)
         if (lat is None) != (lon is None):
@@ -84,4 +91,7 @@ def get_profile(level: int = Query(6, description="Basin hierarchy level of the 
         rec, moved = profile_request.build_profile(conn, lat, lon, level, name)
     finally:
         conn.close()
+    if rec.get('rivers_timed_out'):     # X-Accel-Expires is the one nginx obeys here: it is set to ignore Cache-Control
+        response.headers["X-Accel-Expires"] = str(TIMEOUT_CACHE_S)
+        response.headers["Cache-Control"] = f"max-age={TIMEOUT_CACHE_S}"
     return profile_request.to_route_response(rec, level, moved, name, explain)

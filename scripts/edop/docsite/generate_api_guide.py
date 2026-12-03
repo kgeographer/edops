@@ -250,6 +250,8 @@ def endpoint_params(fn):
     _, docstring_descriptions, _ = parse_docstring(fn.__doc__)
     out = []
     for name, p in sig.parameters.items():
+        if getattr(p.annotation, "__name__", "") in ("Request", "Response"):    # the framework's own objects, not query parameters
+            continue
         if isinstance(p.default, Param) and getattr(p.default, "include_in_schema", True) is False:
             continue    # hidden from the public schema (e.g. /profile's internal hybas_id)
         required, default = _required_and_default(p)

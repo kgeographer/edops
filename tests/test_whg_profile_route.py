@@ -8,6 +8,7 @@ a failing river lookup, explain, the unit scopes, the stored-record mode the pag
 tests/dashboard/test_profile_endpoint.py) and the hidden hybas_id parameter. Needs the local database.
 """
 import json
+import logging
 import time
 from pathlib import Path
 
@@ -103,6 +104,13 @@ def test_each_unit_carries_the_scope_it_speaks_for():
     assert {u["id"]: u["scope"] for u in tb}["S1.2c"] == "basin"
 
 
+def test_explain_gives_the_same_scope_for_a_unit_as_the_unit_list():
+    body = _get(level=6, explain="true", name="Cologne", **COLOGNE).json()
+    trace = body["explain"]["units"]
+    assert all(trace[u["id"]]["scope"] == u["scope"] for u in body["units"])
+    assert trace["S1.2c"]["scope"] == "basin" and trace["S8.osm"]["scope"] == "note" and trace["S6.2"]["scope"] == "neighbours"
+
+
 @pytest.mark.parametrize("slug", WITH_BASIN)
 def test_each_section_carries_its_scope(slug):
     rec = STORED[slug]
@@ -116,7 +124,17 @@ def test_the_default_response_has_no_units_and_says_the_text_is_generated():
     body = _get(lat=rec["lat"], lon=rec["lon"], level=6).json()
     assert "units" not in body and "explain" not in body
     assert body["generated_text"] is True and body["generated_by"] == "edops-rules"
-    assert body["generated"][:10] in body["citation"] and f"templates v{body['template_version']}" in body["citation"]
+    assert body["citation"] == (f"EDOPS: Environmental Dimensions of Place Service, {settings.EDOPS_VERSION_LABEL} ({body['generated'][:4]}). "
+                                f"Computing Place. {settings.EDOPS_PUBLIC_URL}. Environmental profile generated {body['generated'][:10]}, "
+                                f"templates v{body['template_version']}.")
+
+
+def test_the_citation_takes_the_version_label_and_site_address_from_settings(monkeypatch):
+    monkeypatch.setattr(settings, "EDOPS_VERSION_LABEL", "v9 test")
+    monkeypatch.setattr(settings, "EDOPS_PUBLIC_URL", "https://example.org")
+    rec = STORED["tbilisi"]
+    citation = _get(lat=rec["lat"], lon=rec["lon"], level=6).json()["citation"]
+    assert ", v9 test (" in citation and "Computing Place. https://example.org. " in citation
 
 
 def test_bad_input_is_a_plain_error():
@@ -174,9 +192,12 @@ def test_a_failing_river_lookup_leaves_the_profile_without_river_sentences(monke
 
 def test_a_river_lookup_past_its_time_limit_is_logged_and_not_credited(monkeypatch, caplog):
     monkeypatch.setattr(settings, "EDOPS_PROFILE_RIVERS_TIMEOUT_MS", 1)
-    body = _get(level=6, explain="true", name="Cologne", **COLOGNE).json()
+    r = _get(level=6, explain="true", name="Cologne", **COLOGNE)
+    body = r.json()
     assert not {"S3.1", "S3.3", "S8.osm"} & {u["id"] for u in body["units"]} and body["sections"]
     assert "hydrorivers_v1" not in {s["id"] for s in body["sources"]["used"]}
+    assert [(s["id"], s["reason"]) for s in body["sources"]["not_applied"]] == [("hydrorivers_v1", "timeout")]
+    assert r.headers["x-accel-expires"] == "300" and r.headers["cache-control"] == "max-age=300"
     assert "river lookup passed 1 ms" in caplog.text
 
 
@@ -193,6 +214,28 @@ def test_the_time_limit_stops_a_slow_statement_and_does_not_outlive_the_lookup(m
         t = time.monotonic()
         assert PR._LiveRivers(conn, 0, 0).get(None) is None and time.monotonic() - t < 2
         assert conn.execute("SHOW statement_timeout").fetchone()[0] == before
+
+
+def test_a_profile_with_its_rivers_looked_up_sets_no_short_cache_lifetime():
+    r = _get(level=6, name="Cologne", **COLOGNE)
+    assert r.json()["sources"]["not_applied"] == [] and "x-accel-expires" not in r.headers
+
+
+def test_the_river_tables_are_loaded_at_start_and_not_when_rivers_are_off(monkeypatch):
+    for on in (True, False):
+        monkeypatch.setattr(settings, "EDOPS_PROFILE_RIVERS", on)
+        RV._NE.clear(), RV._OSM.clear(), RV._LABELS.clear()
+        with TestClient(app):                # runs the app's start
+            assert [bool(RV._NE), bool(RV._OSM), bool(RV._LABELS)] == [on] * 3
+
+
+def test_a_river_table_that_cannot_be_read_at_start_is_logged_and_the_rest_load(monkeypatch, caplog):
+    def boom():
+        raise RuntimeError("no such table: gaz.ne_rivers_10m")
+    monkeypatch.setattr(RV, "_ne", boom)
+    RV._OSM.clear()
+    RV.load_lookup_tables(logging.getLogger("test"))
+    assert "could not load the Natural Earth river lines" in caplog.text and RV._OSM
 
 
 def _sources(**p):

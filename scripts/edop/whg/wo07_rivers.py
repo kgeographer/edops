@@ -197,16 +197,31 @@ def labels():
 _OSM = {}
 
 
-def osm_km(q, lon, lat):
-    """Distance in km from a point to the OpenStreetMap line of the river with Wikidata id q (gaz.osm_river_lines, wo08_osm_rivers);
-    None when OSM has no line for that id. The table is read once."""
+def _osm():
+    """{wikidata id: OpenStreetMap river line} from gaz.osm_river_lines, read once."""
     if not _OSM:
         from shapely import wkb
         from app.db.connection import db_connect
         with db_connect() as conn:
             _OSM.update({r[0]: wkb.loads(bytes(r[1])) for r in conn.execute('SELECT qid, ST_AsBinary(geom) FROM gaz.osm_river_lines')})
         _OSM.setdefault('', None)
-    g = _OSM.get(q)
+    return _OSM
+
+
+def load_lookup_tables(log):
+    """Read the small river tables now (the app does at start), so that no profile request pays for the first read, which the
+    lookup's time limit does not cover. A table that cannot be read is logged; the lookup will try it again when it needs it."""
+    for what, load in (('Natural Earth river lines', _ne), ('OpenStreetMap river lines', _osm), ('river labels', labels)):
+        try:
+            load()
+        except Exception:
+            log.exception('could not load the %s at start', what)
+
+
+def osm_km(q, lon, lat):
+    """Distance in km from a point to the OpenStreetMap line of the river with Wikidata id q (gaz.osm_river_lines, wo08_osm_rivers);
+    None when OSM has no line for that id. The table is read once."""
+    g = _osm().get(q)
     if g is None:
         return None
     from shapely.geometry import Point

@@ -1,8 +1,8 @@
 # Data sources
 
-EDOPS draws on two groups of external resources: datasets that contribute to the environmental
-signature itself, and the datasets and services the platform uses for search, mapping, and
-correspondence testing. Full academic citations for the signature datasets are in the repo's
+EDOPS draws on three groups of external resources: datasets that contribute to the environmental
+signature itself, sources that add to the environmental profile of a place, and the datasets and
+services the platform uses for search, mapping, and correspondence testing. Full academic citations for the signature datasets are in the repo's
 [detailed project summary](https://github.com/kgeographer/edops/blob/main/documentation/EDOP_summary_v04.md);
 this page maintains the complete, grouped list.
 
@@ -32,6 +32,11 @@ encode. Every attribute is an aggregate over a basin delineated by drainage topo
 describes the basin rather than any particular location inside it. Some attributes are stored as
 integers scaled by 10 or 100; where EDOPS displays these the scaling is given in the label, and the
 [Codebook](codebook.md) entry states it for every variable.
+
+**In the environmental profile.** BasinATLAS is also the main source of the profile (`/api/profile`):
+its climate, water, land and geology, and land cover figures, and the comparisons with neighbouring
+basins. The basins themselves, their outlines and which basin drains into which, are those of
+[HydroBASINS](https://www.hydrosheds.org/products/hydrobasins), on which BasinATLAS is built.
 
 ### HYDE 3.4
 
@@ -185,6 +190,34 @@ dataset's own DOI, which serves as its citation.
 **What to know.** Events are inferred from ice-core sulfate, primarily Greenland and Antarctica, so
 what is recorded is a deposition signal rather than the eruption itself. Small eruptions fall below
 detection, and the record thins going back in time.
+
+## Environmental profile data
+
+The profile of a place (`/api/profile`) is text written by rules from data. Beside BasinATLAS, it
+draws on the sources below. Each response's `sources` block lists those that contributed to it, with
+their citations and licences.
+
+**What to know.** Some statements are about the point given (its elevation and ecoregion, and
+distances from it), most are about the basin that contains it, and some compare that basin with its
+neighbours. A statement appears only where the data support it. Most places get no sentence about a
+river, and a river is named only when its name passes a check against a second source.
+
+- **[RESOLVE Ecoregions 2017](https://doi.org/10.1093/biosci/bix014)** (Dinerstein et al. 2017,
+  CC BY 4.0) — the ecoregion of the point, and the ecoregions that make up the basin.
+- **[HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers)** (Lehner and Grill 2013,
+  HydroSHEDS licence) — whether a river is near the place, its size and its distance.
+- **[Natural Earth](https://www.naturalearthdata.com)** (public domain) — river names, and the
+  coastline for statements about the coast.
+- **[OpenStreetMap](https://www.openstreetmap.org/copyright)** (© OpenStreetMap contributors,
+  ODbL 1.0) — the check on a river's name: its OpenStreetMap line must pass close by.
+- **[Wikidata](https://www.wikidata.org)** (CC0 1.0) — the English labels used as river names.
+- **[OpenTopoData](https://www.opentopodata.org)** (Mapzen terrain; its component datasets carry their
+  own [attributions](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)) — the
+  elevation of the point.
+- **[Open-Meteo](https://open-meteo.com)** (Copernicus GLO-90) — the elevation of the point when
+  OpenTopoData does not answer. The two can differ by a few metres.
+- **[One Earth](https://www.oneearth.org)** and **[Wikipedia](https://en.wikipedia.org)** — linked
+  pages about an ecoregion; none of their text is reproduced in the profile.
 
 ## Platform services
 

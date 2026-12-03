@@ -131,14 +131,19 @@ Environmental profile of a place: rule-generated text in sections, each labelled
 ```text
 "sections": the profile text by section, each with "text", "runs" (the text in pieces; an ecoregion name carries its
 OneEarth page as "href") and "scope", what the section mainly describes: "point" (the place itself), "basin" (the basin
-that contains it), "neighbours" (the basins that touch it) or "note" (about the figures). "generated_text" (true),
-"generated_by" ("edops-rules": rules wrote the text from data) and "citation". "monthly": the basin's monthly climatology for a chart.
-"links": ecoregions, Wikipedia and the signature of the basin. "sources": {"used": [...], "not_applied": []}, each source
-that contributed to this profile with its name, version, citation and licence. "hybas_id" and "level_served" say which basin the profile is
+that contains it), "neighbours" (the basins that touch it) or "note" (about the figures). The scope is the section's main
+subject: Setting also gives facts about the basin, and Climate and Land cover include comparisons with neighbouring basins.
+"generated_text" (true) and "generated_by" ("edops-rules": rules wrote the text from data). "citation": how to cite the
+profile, naming EDOPS with its version and address, the date the profile was generated and the version of its wording
+templates; the sources' own citations are in "sources". "monthly": the basin's monthly climatology for a chart.
+"links": ecoregions, Wikipedia and the signature of the basin. "sources": {"used": [...], "not_applied": [...]}, each source
+that contributed to this profile with its name, version, citation and licence; if the river lookup passes its time limit,
+the profile has no river sentences, HydroRIVERS is in "not_applied" with reason "timeout", and the response may be cached
+for 5 minutes only. "hybas_id" and "level_served" say which basin the profile is
 for (always Level 6 for now); "level_note" appears on a Level 8 request. "template_version" and "generated" identify the
 wording and the time. A point within 5 km of a basin but in none (the sea just off a coast) is moved to the nearest basin,
 and "point_moved" says by how far; the profile is of the moved point's basin. A point farther than 5 km from every basin
-returns 404 with a "reason". "units" (each statement with its own "scope") and "explain" appear only with explain=true.
+returns 404 with a "reason". explain=true adds "units" (each statement with its own "scope") and "explain" (the generator's working).
 ```
 
 ## Example requests
