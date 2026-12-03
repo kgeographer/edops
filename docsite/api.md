@@ -116,7 +116,7 @@ Confirm the service is running.
 
 ### `GET /api/profile`
 
-Environmental profile of a place: rule-generated text in sections, each unit labelled with the scale it speaks for.
+Environmental profile of a place: rule-generated text in sections, each labelled with the scale it speaks for.
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -124,20 +124,21 @@ Environmental profile of a place: rule-generated text in sections, each unit lab
 | `lat` | float (-90 to 90) | no | — | Latitude of the place, decimal degrees, in [-90, 90]. Required (with lon). |
 | `lon` | float (-180 to 180) | no | — | Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat). |
 | `name` | str | no | — | The place's name, used in the profile text. Without it the text is name-free ("This place sits at about…"). |
-| `explain` | bool | no | `false` | If true, add the generator's working to the response: the template lines chosen, each unit's trace, fill notes and provenance. |
+| `explain` | bool | no | `false` | If true, add "units" (each statement with its scope) and the generator's working: the template lines chosen, each unit's trace, fill notes and provenance. |
 
 **Response**
 
 ```text
-"sections": the profile text by section, each with "text" and "runs" (the text in pieces; an ecoregion name carries its
-OneEarth page as "href"). "units": each statement with "scope": "point" (the place itself), "basin" (the basin that
-contains it) or "neighbours" (drawn from the basins that touch it). "monthly": the basin's monthly climatology for a chart.
+"sections": the profile text by section, each with "text", "runs" (the text in pieces; an ecoregion name carries its
+OneEarth page as "href") and "scope", what the section mainly describes: "point" (the place itself), "basin" (the basin
+that contains it), "neighbours" (the basins that touch it) or "note" (about the figures). "generated_text" (true),
+"generated_by" ("edops-rules": rules wrote the text from data) and "citation". "monthly": the basin's monthly climatology for a chart.
 "links": ecoregions, Wikipedia and the signature of the basin. "sources": {"used": [...], "not_applied": []}, each source
 that contributed to this profile with its name, version, citation and licence. "hybas_id" and "level_served" say which basin the profile is
 for (always Level 6 for now); "level_note" appears on a Level 8 request. "template_version" and "generated" identify the
 wording and the time. A point within 5 km of a basin but in none (the sea just off a coast) is moved to the nearest basin,
 and "point_moved" says by how far; the profile is of the moved point's basin. A point farther than 5 km from every basin
-returns 404 with a "reason". "explain" appears only with explain=true.
+returns 404 with a "reason". "units" (each statement with its own "scope") and "explain" appear only with explain=true.
 ```
 
 ## Example requests

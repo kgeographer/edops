@@ -8,11 +8,13 @@ a failing river lookup, explain, the unit scopes, the stored-record mode the pag
 tests/dashboard/test_profile_endpoint.py) and the hidden hybas_id parameter. Needs the local database.
 """
 import json
+import time
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app.db import signature
 from app.main import app
 from app.settings import settings
 from scripts.edop.whg import wo07_rivers as RV
@@ -28,9 +30,12 @@ def _get(**p):
 
 
 @pytest.mark.parametrize("slug", WITH_BASIN)
-def test_a_sample_place_matches_its_stored_profile(slug):
+def test_a_sample_place_matches_its_stored_profile(slug, monkeypatch):
     rec = STORED[slug]
-    r = _get(lat=rec["lat"], lon=rec["lon"], level=6, name=rec["place"])
+    # the point elevation the record was built with: the two live services disagree by a few metres (Timbuktu 272 and 270)
+    metres = float(rec["units"]["S1.1b"]["text"].replace(",", ""))
+    monkeypatch.setattr(signature, "get_elevation_point", lambda lat, lon: dict(elev_point=metres, elev_source="opentopodata"))
+    r = _get(lat=rec["lat"], lon=rec["lon"], level=6, name=rec["place"], explain="true")
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["hybas_id"] == rec["hybas_id"] and body["level_served"] == 6
@@ -58,7 +63,7 @@ def test_a_level_8_request_gets_the_level_6_parent():
 
 
 def test_a_point_just_off_the_coast_is_moved_and_says_so():
-    r = _get(lat=50.772, lon=0.361, level=6, name="Pevensey Castle")      # in the sea, a few km from the nearest basin
+    r = _get(lat=50.772, lon=0.361, level=6, name="Pevensey Castle", explain="true")      # in the sea, a few km from the nearest basin
     assert r.status_code == 200
     moved = r.json()["point_moved"]
     assert 0 < moved["distance_m"] <= moved["max_m"] == 5000
@@ -67,7 +72,7 @@ def test_a_point_just_off_the_coast_is_moved_and_says_so():
 
 def test_without_a_name_the_text_is_name_free():
     rec = STORED["tbilisi"]
-    plain = _get(lat=rec["lat"], lon=rec["lon"], level=6).json()
+    plain = _get(lat=rec["lat"], lon=rec["lon"], level=6, explain="true").json()
     named = _get(lat=rec["lat"], lon=rec["lon"], level=6, name="Tbilisi").json()
     assert plain["name_given"] is False and plain["place"] is None and named["name_given"] is True and named["place"] == "Tbilisi"
     first = plain["sections"][0]["text"]
@@ -78,7 +83,7 @@ def test_without_a_name_the_text_is_name_free():
 
 def test_a_name_free_river_sentence_says_the_place():
     rec = STORED["timbuktu"]       # a sample place with a river sentence
-    units = {u["id"]: u["text"] for u in _get(lat=rec["lat"], lon=rec["lon"], level=6).json()["units"]}
+    units = {u["id"]: u["text"] for u in _get(lat=rec["lat"], lon=rec["lon"], level=6, explain="true").json()["units"]}
     assert "S3.1" in units and ("The place " in units["S3.1"] or "from the place" in units["S3.1"]) and "Timbuktu" not in units["S3.1"]
 
 
@@ -90,10 +95,28 @@ def test_explain_adds_the_working_and_only_then():
 
 
 def test_each_unit_carries_the_scope_it_speaks_for():
-    rec = STORED["timbuktu"]
-    units = _get(lat=rec["lat"], lon=rec["lon"], level=6, name="Timbuktu").json()["units"]
-    scopes = {u["scope"] for u in units}
-    assert scopes <= {"point", "basin", "neighbours"} and {"point", "basin", "neighbours"} <= scopes
+    units = _get(level=6, explain="true", name="Cologne", **COLOGNE).json()["units"]
+    scopes = {u["id"]: u["scope"] for u in units}
+    assert set(scopes.values()) == {"point", "basin", "neighbours", "note"} and scopes["S8.osm"] == "note"
+    rec = STORED["tbilisi"]
+    tb = _get(lat=rec["lat"], lon=rec["lon"], level=6, explain="true").json()["units"]
+    assert {u["id"]: u["scope"] for u in tb}["S1.2c"] == "basin"
+
+
+@pytest.mark.parametrize("slug", WITH_BASIN)
+def test_each_section_carries_its_scope(slug):
+    rec = STORED[slug]
+    want = {"S1": "point", "S2": "basin", "S3": "basin", "S4": "basin", "S5": "basin", "S6": "neighbours", "S7": "basin", "S8": "note"}
+    sections = _get(lat=rec["lat"], lon=rec["lon"], level=6).json()["sections"]
+    assert sections and all(s["scope"] == want[s["id"]] for s in sections)
+
+
+def test_the_default_response_has_no_units_and_says_the_text_is_generated():
+    rec = STORED["tbilisi"]
+    body = _get(lat=rec["lat"], lon=rec["lon"], level=6).json()
+    assert "units" not in body and "explain" not in body
+    assert body["generated_text"] is True and body["generated_by"] == "edops-rules"
+    assert body["generated"][:10] in body["citation"] and f"templates v{body['template_version']}" in body["citation"]
 
 
 def test_bad_input_is_a_plain_error():
@@ -123,7 +146,7 @@ COLOGNE = dict(lat=50.9375, lon=6.9603)      # on the Rhine: a named river that 
 
 
 def _units(**p):
-    r = _get(level=6, **p)
+    r = _get(level=6, explain="true", **p)
     assert r.status_code == 200, r.text
     return {u["id"]: u["text"] for u in r.json()["units"]}
 
@@ -147,6 +170,29 @@ def test_a_failing_river_lookup_leaves_the_profile_without_river_sentences(monke
     monkeypatch.setattr(RV, "point_row", boom)
     units = _units(**COLOGNE, name="Cologne")
     assert not {"S3.1", "S3.3", "S8.osm"} & set(units) and "S1.2a" in units
+
+
+def test_a_river_lookup_past_its_time_limit_is_logged_and_not_credited(monkeypatch, caplog):
+    monkeypatch.setattr(settings, "EDOPS_PROFILE_RIVERS_TIMEOUT_MS", 1)
+    body = _get(level=6, explain="true", name="Cologne", **COLOGNE).json()
+    assert not {"S3.1", "S3.3", "S8.osm"} & {u["id"] for u in body["units"]} and body["sections"]
+    assert "hydrorivers_v1" not in {s["id"] for s in body["sources"]["used"]}
+    assert "river lookup passed 1 ms" in caplog.text
+
+
+def test_the_time_limit_stops_a_slow_statement_and_does_not_outlive_the_lookup(monkeypatch):
+    from app.db.connection import db_connect
+    from scripts.edop.whg import profile_request as PR
+    with db_connect() as conn:
+        before = conn.execute("SHOW statement_timeout").fetchone()[0]
+        monkeypatch.setattr(RV, "point_row", lambda c, *a: c.execute("SELECT 1").fetchone())
+        assert PR._LiveRivers(conn, 0, 0).get(None) == (1,)
+        assert conn.execute("SHOW statement_timeout").fetchone()[0] == before
+        monkeypatch.setattr(settings, "EDOPS_PROFILE_RIVERS_TIMEOUT_MS", 100)
+        monkeypatch.setattr(RV, "point_row", lambda c, *a: c.execute("SELECT pg_sleep(5)").fetchone())
+        t = time.monotonic()
+        assert PR._LiveRivers(conn, 0, 0).get(None) is None and time.monotonic() - t < 2
+        assert conn.execute("SHOW statement_timeout").fetchone()[0] == before
 
 
 def _sources(**p):

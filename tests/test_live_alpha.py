@@ -151,7 +151,7 @@ def test_a_profile_with_and_without_a_name(alpha):
 
 
 def test_a_profile_has_river_sentences_so_the_river_tables_are_there(alpha):
-    d = _profile(alpha, **COLOGNE, name="Cologne")
+    d = _profile(alpha, **COLOGNE, name="Cologne", explain="true")
     units = {u["id"]: u["text"] for u in d["units"]}
     assert units["S3.1"] == "Cologne is on the Rhine."
     assert {"hydrorivers_v1", "openstreetmap", "wikidata"} <= {s["id"] for s in d["sources"]["used"]}
