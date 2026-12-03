@@ -42,3 +42,7 @@ nav:
   - Data sources: data-sources.md
   - API: api.md
   - About the project: project.md
+
+# Pages in draft: shown by `mkdocs serve`, left out of `mkdocs build`.
+draft_docs: |
+  licensing.md

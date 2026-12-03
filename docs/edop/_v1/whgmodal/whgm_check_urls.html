@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Profile route checks</title>
+<body style="font: 16px/1.6 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem">
+<h2>Profile route checks (whgmodal)</h2>
+<p>Needs the local server on branch <code>whgmodal</code>: <code>uvicorn app.main:app --reload</code> (about 12 s to start). Each link returns JSON.</p>
+
+<h3>/api/profile</h3>
+<ul>
+<li><a href="http://localhost:8000/api/profile?lat=41.72&lon=44.79&name=Tbilisi" target="_blank">A named place (Tbilisi)</a></li>
+<li><a href="http://localhost:8000/api/profile?lat=41.72&lon=44.79" target="_blank">The same place without a name</a> (reads "This place…")</li>
+<li><a href="http://localhost:8000/api/profile?lat=50.9375&lon=6.9603&name=Cologne" target="_blank">A riverside place outside the samples (Cologne)</a></li>
+<li><a href="http://localhost:8000/api/profile?lat=50.772&lon=0.361&name=Pevensey%20Castle" target="_blank">A point moved from just offshore (Pevensey Castle)</a></li>
+<li><a href="http://localhost:8000/api/profile?lat=41.72&lon=44.79&level=8&name=Tbilisi" target="_blank">A Level 8 request</a> (gets the Level 6 parent)</li>
+<li><a href="http://localhost:8000/api/profile?lat=0&lon=-30" target="_blank">Open water</a> (a 404 with <code>sources</code>)</li>
+<li><a href="http://localhost:8000/api/profile?lat=41.72&lon=44.79&name=Tbilisi&explain=true" target="_blank">Tbilisi with the generator's working</a> (add <code>&amp;explain=true</code> to any link)</li>
+</ul>
+
+<h3>Rivers switched off</h3>
+<p>Stop the server, start it with <code>EDOPS_PROFILE_RIVERS=off uvicorn app.main:app --reload</code>, and open the Cologne link again: no river sentence.</p>
+
+<h3>/api/signature, scope=basin</h3>
+<ul>
+<li><a href="http://localhost:8000/api/signature?scope=basin&lat=36.06&lon=-107.96&level=6&bands=T&from_year=1100&to_year=1110" target="_blank">Chaco Canyon, Band T</a> (should include <code>lbda_pmdi</code>)</li>
+<li><a href="http://localhost:8000/api/signature?scope=basin&lat=0&lon=-30&level=6" target="_blank">Open water</a> (a 404 with <code>sources</code>)</li>
+</ul>
+</body>
