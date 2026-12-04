@@ -53,19 +53,21 @@ class _LiveRivers:
     def get(self, _key):
         from app.settings import settings
         limit = settings.EDOPS_PROFILE_RIVERS_TIMEOUT_MS
+        deadline = _Deadline(self.conn, limit)
         try:
             before = self.conn.execute("SELECT current_setting('statement_timeout')").fetchone()[0]
-            row = RV.point_row(_Deadline(self.conn, limit), self.lat, self.lon)
+            row = RV.point_row(deadline, self.lat, self.lon)
             self.conn.execute("SELECT set_config('statement_timeout', %s, true)", (before,))
             return row
-        except psycopg.errors.QueryCanceled:
-            self.timed_out = True
-            log.warning('river lookup passed %s ms at %s,%s; the profile has no river sentences', limit, self.lat, self.lon)
+        except Exception as e:
+            # a cancel inside a GEOS calculation raises InternalError, not QueryCanceled, so the clock decides too
+            # (5 ms of grace: statement_timeout is set in whole milliseconds and can fire just before the deadline)
+            if isinstance(e, psycopg.errors.QueryCanceled) or time.monotonic() >= deadline.end - 0.005:
+                self.timed_out = True
+                log.warning('river lookup passed %s ms at %s,%s; the profile has no river sentences', limit, self.lat, self.lon)
+            else:
+                log.exception('river lookup failed at %s,%s; the profile has no river sentences', self.lat, self.lon)
             self.conn.rollback()        # also undoes the local statement_timeout
-            return None
-        except Exception:
-            log.exception('river lookup failed at %s,%s; the profile has no river sentences', self.lat, self.lon)
-            self.conn.rollback()
             return None
 
 

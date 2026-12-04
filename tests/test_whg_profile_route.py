@@ -12,6 +12,7 @@ import logging
 import time
 from pathlib import Path
 
+import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
@@ -214,6 +215,22 @@ def test_the_time_limit_stops_a_slow_statement_and_does_not_outlive_the_lookup(m
         t = time.monotonic()
         assert PR._LiveRivers(conn, 0, 0).get(None) is None and time.monotonic() - t < 2
         assert conn.execute("SHOW statement_timeout").fetchone()[0] == before
+
+
+@pytest.mark.parametrize("wait_s, timed_out", [(0.1, True), (0, False)])
+def test_an_internal_error_is_a_timeout_only_past_the_deadline(monkeypatch, wait_s, timed_out):
+    """A cancel that lands inside a GEOS calculation raises InternalError, not QueryCanceled."""
+    from app.db.connection import db_connect
+    from scripts.edop.whg import profile_request as PR
+
+    def interrupted(*a):
+        time.sleep(wait_s)
+        raise psycopg.errors.InternalError_("lwgeom_intersection_prec: GEOS Error: InterruptedException: Interrupted!")
+    monkeypatch.setattr(settings, "EDOPS_PROFILE_RIVERS_TIMEOUT_MS", 50)
+    monkeypatch.setattr(RV, "point_row", interrupted)
+    with db_connect() as conn:
+        rivers = PR._LiveRivers(conn, 0, 0)
+        assert rivers.get(None) is None and rivers.timed_out is timed_out
 
 
 def test_a_profile_with_its_rivers_looked_up_sets_no_short_cache_lifetime():
