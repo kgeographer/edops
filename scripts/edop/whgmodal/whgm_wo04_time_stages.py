@@ -21,7 +21,7 @@ import pandas as pd
 
 PAUSE_S = 1.1   # between points: OpenTopoData allows one call a second
 SLOW_RIVERS = [('Cusco', -13.53, -71.97), ('Iquitos', -3.75, -73.25)]
-STAGES = ['elevation', 'signature', 'areas', 'ring_flow', 'rivers', 'eco_shares', 'other_facts', 'rules', 'response', 'rest']
+STAGES = ['elevation', 'store_read', 'signature', 'areas', 'ring_flow', 'rivers', 'eco_shares', 'other_facts', 'rules', 'response', 'rest']
 
 
 def make_points(path):
@@ -59,6 +59,12 @@ def install_timers():
     from scripts.edop.whg import wo04_fill, wo08_units, wo10_profiles
     from scripts.edop.whg import profile_request as PR
     timed(signature, 'get_elevation_point', 'elevation')
+    try:                                  # not there in the code from before the store
+        from scripts.edop.whgmodal import store_now
+        timed(store_now, 'load', 'store_read')
+        timed(store_now, 'request_tables', 'store_read')
+    except ImportError:
+        pass
     timed(routes_common, 'signature', 'signature_all')      # includes elevation
     timed(routes_sandbox, 'areas', 'areas')
     timed(PR, 'fetch_in_process', 'fetch')
@@ -80,12 +86,16 @@ def one(conn, lat, lon):
     t2 = time.perf_counter()
     conn.rollback()
     g = lambda k: T.get(k, 0.0)
-    s = dict(elevation=g('elevation'), signature=g('signature_all') - g('elevation'), areas=g('areas'), ring_flow=g('ring_flow'),
+    stored = 'signature_all' not in T      # the profile came from the store: the two calls were not made
+    s = dict(elevation=g('elevation'), store_read=g('store_read'), signature=0.0 if stored else g('signature_all') - g('elevation'),
+             areas=g('areas'), ring_flow=g('ring_flow'),
              rivers=g('rivers'), eco_shares=g('eco_shares'),
-             other_facts=g('facts') - g('fetch') - g('rivers') - g('eco_shares') + (g('fetch') - g('signature_all') - g('areas')),
-             rules=g('fill') + g('record'), response=t2 - t1, rest=(t1 - t) - g('ring_flow') - g('facts') - g('fill') - g('record'),
+             other_facts=g('facts') - g('rivers') - g('eco_shares') - (g('elevation') + g('areas') if stored else g('fetch'))
+             + (0.0 if stored else g('fetch') - g('signature_all') - g('areas')),
+             rules=g('fill') + g('record'), response=t2 - t1,
+             rest=(t1 - t) - g('store_read') - g('ring_flow') - g('facts') - g('fill') - g('record'),
              total=t2 - t)
-    return dict(s, elev_source=INFO.get('elev_source', 'cached'), rivers_timed_out=rec['rivers_timed_out'])
+    return dict(s, from_store=stored, elev_source=INFO.get('elev_source', 'cached'), rivers_timed_out=rec['rivers_timed_out'])
 
 
 def main():
@@ -123,7 +133,7 @@ def main():
     num = ok[STAGES + ['total']]
     print(f'\n{len(ok)} of {len(df)} points; seconds')
     print(pd.DataFrame({'median': num.median(), 'p90': num.quantile(0.9), 'max': num.max()}).round(2).to_string())
-    print('\nelevation answered by:', ok['elev_source'].value_counts().to_dict())
+    print('\nelevation answered by:', ok['elev_source'].value_counts().to_dict(), '| from the store:', int(ok['from_store'].sum()))
     print(f'-> {a.out}')
 
 
