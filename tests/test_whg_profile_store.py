@@ -1,4 +1,6 @@
 """whgm WO-04 item 3: the profile route reading the store (schema `profile`), and the live fallback. Needs the built store."""
+from datetime import date
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -34,8 +36,10 @@ def profile(**params):
 def test_the_store_gives_the_same_profile_as_computing_live(place, level, monkeypatch):
     stored = profile(**place, level=level)
     monkeypatch.setattr(settings, "EDOPS_PROFILE_STORE", False)
-    assert stored == profile(**place, level=level)
-    assert "store_fallback" not in stored
+    live = profile(**place, level=level)
+    assert stored.pop("store_fallback") is False and live.pop("store_fallback") is True
+    assert date.fromisoformat(stored.pop("store_built")) and live.pop("store_built") is None
+    assert stored == live
 
 
 def test_a_stored_basin_is_not_computed_live(monkeypatch):
@@ -43,14 +47,15 @@ def test_a_stored_basin_is_not_computed_live(monkeypatch):
     boom = lambda *a, **k: pytest.fail("the live path ran")
     monkeypatch.setattr(PR, "fetch_in_process", boom)
     monkeypatch.setattr(PR, "request_tables", boom)
-    assert "store_fallback" not in profile(**TBILISI)
+    assert profile(**TBILISI)["store_fallback"] is False
 
 
 def test_a_basin_missing_from_the_store_is_computed_live_and_the_response_says_so(monkeypatch):
     stored = profile(**TBILISI)
     monkeypatch.setattr(store_now, "load", lambda conn, hid: None)
     live = profile(**TBILISI)
-    assert live.pop("store_fallback") is True
+    assert live.pop("store_fallback") is True and live.pop("store_built") is None
+    assert stored.pop("store_fallback") is False and stored.pop("store_built")
     assert live == stored
 
 

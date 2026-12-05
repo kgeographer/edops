@@ -92,16 +92,19 @@ def differences(a, b, path=''):
 
 def compare():
     r = {w: json.loads((OUT / f'text_{w}.json').read_text()) for w in ('old', 'live', 'store')}
+    fallbacks = sum(bool(v.get('store_fallback')) for v in r['store'].values())
     for res in r.values():
         for v in res.values():
             v.get('explain', {}).pop('provenance', None)      # script commit stamps: the old copy has no git, and commits moved on
+            v.pop('store_built', None)                        # about the store, not the text (old code has neither field)
+            v.pop('store_fallback', None)
     base = r['old']
     errors = {k: v['error'] for k, v in base.items() if 'error' in v}
     print(f'cases {len(base)} | raising in the old code {len(errors)}: {sorted({e.split(":")[0] for e in errors.values()})}')
     print('moved points', sum('point_moved' in v for v in base.values()),
           '| with a river sentence', sum(any(u['id'].startswith('S3.1') for u in v.get('units', [])) for v in base.values()),
           '| without an elevation source', sum('error' not in v and not any(u['id'] == 'S1.1b' for u in v.get('units', [])) for v in base.values()),
-          '| store fallbacks', sum(bool(v.get('store_fallback')) for v in r['store'].values()))
+          '| store fallbacks', fallbacks)
     for w in ('live', 'store'):
         bad = {k: differences(base[k], r[w].get(k)) for k in base}
         bad = {k: v for k, v in bad.items() if v}

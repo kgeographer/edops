@@ -163,6 +163,9 @@ Added from the WO-01, WO-03, WO-03a and WO-03b reviews (2026-12-03).
 | The point-in-ecoregion lookup still reads the raw `geom`, not `geom_valid` (WO-01) | No failure seen; only the shares and nearest-ecoregion queries were moved. | If a point's ecoregion comes out wrong or slow. |
 | `Subrealm2023` and `Realm2023` each hold one invalid polygon; Kinabalu montane alpine meadows and East African montane forests disagree with the shapefile's own area (WO-01) | Not used by the profile queries repaired; mismatches not chased. | Before either layer is used in a computation. |
 | Database sessions left idle in a transaction for weeks; any table change waits on them (WO-01) | Owner unknown (probably the dev server's pool or a notebook kernel). | Every deploy's database step: check `pg_stat_activity`, set a `lock_timeout`. |
+| Level 06 is written into the profile generator, the store reader and the build script (list: `docs/edop/_v1/whgmodal/whgm_wo04_results.md`) (WO-04, 2026-12-05). | Only Level 6 profiles are served; a Level 8 request gets its parent. | Level 8 profiles. |
+| `profile.basin_facts` stores each variable's `status` as the engine reported it when built, the one stored judgement (WO-04, 2026-12-05). | Repeating the engine's rule in the profile code could drift from it. | **Rebuild `basin_facts` if the engine's domain rule (`outside_active_domain`, `no_data`) changes**, and also if the signature or the source tables it reads change. |
+| The engine flags a share `outside_active_domain` when it is 0 **or the smallest positive value** (12 zero-aware variables), so karst or wetland at 1% is treated like none, and a profile can say nothing about it (WO-04). | Existing engine behaviour, also on the live site; an engine change. | When the engine's domain rule is next reviewed (then rebuild `basin_facts`). |
 
 ## Profile content
 
@@ -175,6 +178,7 @@ Added from the WO-01, WO-03, WO-03a and WO-03b reviews (2026-12-03).
 | Item | Why deferred | Trigger / when to resolve |
 |---|---|---|
 | Host EDOPS's own elevation data (an internal DEM) instead of calling OpenTopoData (public limit 1 call a second, 1,000 a day), wanted for terrain work generally. Meanwhile `profile.point_elevation` (WO-04) saves every answered point, so a repeat request spends no call; it does nothing for new points. Its row count is also the number of distinct places queried. | Roadmap work (Karl, 2026-12-04); the saved elevations cover repeats until then. | Roadmap; sooner if new places approach the daily limit. |
+| Capacity risk: the public OpenTopoData service allows 1 call a second and 1,000 a day (its published limits; two back-to-back requests from the server on 5 Dec 2026 were both accepted, and the responses carry no limit headers). Every new place queried spends a call, on `/api/signature` and `/api/profile` alike; past the limit the Open-Meteo fallback answers (free for non-commercial use only). | Saved elevations (`profile.point_elevation`) cover repeats only. | **Before WHG's v4 release.** |
 
 ## Workbench data quality
 

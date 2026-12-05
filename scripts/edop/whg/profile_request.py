@@ -1,7 +1,7 @@
 """whgm WO-02: a profile for any point on land, generated at request time.
 
 WO-04: the basin's facts are read from the profile store (scripts/edop/whgmodal/store_now.py) where the basin is there. The
-rest of this note describes the live path, used for a basin that is not in the store (the record then says `store_fallback`).
+rest of this note describes the live path, used for a basin that is not in the store (`store_fallback` is then true).
 
 No call to the local app: the signature and the single-basin values are fetched in-process (the route
 functions themselves, so their output is what the HTTP calls gave), the neighbours, ring values and flow are built from the
@@ -141,7 +141,8 @@ def build_profile(conn, lat, lon, level=6, name=None):
         rec = P.build_record(name or NAME_PLACEHOLDER, F, U, generated)
     rec['elev_source'] = (F.get('pub') or {}).get('elev_source')     # which elevation service answered, for `sources`
     rec['rivers_timed_out'] = bool(rivers and rivers.timed_out)      # for `sources`, and the response's cache lifetime
-    rec['store_fallback'] = settings.EDOPS_PROFILE_STORE and not stored
+    rec['store_fallback'] = not stored                              # computed live (not in the store, or the store switched off)
+    rec['store_built'] = stored['built'] if stored else None         # so that an old store shows
     return rec, moved
 
 
@@ -184,8 +185,7 @@ def to_route_response(rec, level, moved, name, explain=False):
         out['level_note'] = 'Level 8 request: this is the profile of the Level 6 parent basin (hybas_id), an interim arrangement.'
     if moved:
         out['point_moved'] = moved
-    if rec.get('store_fallback'):
-        out['store_fallback'] = True        # computed live: the basin is not in the profile store
+    out.update(store_fallback=rec['store_fallback'], store_built=rec['store_built'])
     if explain:
         units = {uid: dict(u, scope=UNIT_SCOPES.get(uid, u['scope'])) for uid, u in rec['units'].items()}   # one scope per unit in the response
         out['units'] = [dict(id=uid, scope=u['scope'], text=u['text'].replace('{name}', rec['place']))

@@ -141,7 +141,9 @@ that contributed to this profile with its name, version, citation and licence; i
 the profile has no river sentences, HydroRIVERS is in "not_applied" with reason "timeout", and the response may be cached
 for 5 minutes only. "hybas_id" and "level_served" say which basin the profile is
 for (always Level 6 for now); "level_note" appears on a Level 8 request. "template_version" and "generated" identify the
-wording and the time. A point within 5 km of a basin but in none (the sea just off a coast) is moved to the nearest basin,
+wording and the time. "store_fallback" (true or false): the basin's facts are normally read from tables built in advance;
+true means this profile was computed from the source data at request time instead, which is slower and says the same.
+"store_built": the date those tables were built, or null where store_fallback is true. A point within 5 km of a basin but in none (the sea just off a coast) is moved to the nearest basin,
 and "point_moved" says by how far; the profile is of the moved point's basin. A point farther than 5 km from every basin
 returns 404 with a "reason". explain=true adds "units" (each statement with its own "scope") and "explain" (the generator's working).
 ```

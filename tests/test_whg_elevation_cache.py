@@ -57,10 +57,12 @@ def test_a_fallback_answer_is_saved_with_its_source(monkeypatch):
     assert S._stored_get(*POINT) == other
 
 
-def test_a_failure_is_not_saved(monkeypatch):
-    _services(monkeypatch, None, None)
+def test_a_failure_is_neither_saved_nor_cached(monkeypatch):
+    calls = _services(monkeypatch, None, None)
     assert S.get_elevation_point(*POINT)["elev_point"] is None
-    assert S._stored_get(*POINT) is None
+    assert S._stored_get(*POINT) is None and S._cache_get(*POINT) is None
+    S.get_elevation_point(*POINT)
+    assert calls == ["primary", "fallback"] * 2
 
 
 def test_without_the_database_the_service_is_asked_and_it_is_logged(monkeypatch, caplog):

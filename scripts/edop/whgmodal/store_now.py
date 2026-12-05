@@ -6,6 +6,7 @@ reach distances and the coast distance from the point stay in the generator's ow
 gives None, and the route computes the profile as it did before.
 """
 import logging
+from datetime import timezone
 
 import pandas as pd
 import psycopg
@@ -41,6 +42,8 @@ def load(conn, hid):
             log.warning('profile store: neighbours of basin %s are missing; computing live', hid)
             return None
         b['rings'] = {hid: b['ring'], **rings}
+        built = conn.execute('SELECT min(built_at) FROM profile.build WHERE level = %s', (LEVEL,)).fetchone()[0]
+        b['built'] = None if built is None else built.astimezone(timezone.utc).date().isoformat()      # the oldest table's
         return b
     except (psycopg.errors.UndefinedTable, psycopg.errors.UndefinedColumn, psycopg.errors.InsufficientPrivilege):
         log.exception('profile store cannot be read; computing live')

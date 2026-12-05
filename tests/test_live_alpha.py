@@ -150,6 +150,12 @@ def test_a_profile_with_and_without_a_name(alpha):
     assert named["links"]["signature"].startswith(BASE + "/api/signature?scope=basin")
 
 
+def test_a_profile_comes_from_the_store_and_the_build_date_is_shown(alpha):
+    d = _profile(alpha, **TIMBUKTU)
+    print(f"\nprofile store built {d['store_built']}")
+    assert d["store_fallback"] is False and d["store_built"]
+
+
 def test_a_profile_has_river_sentences_so_the_river_tables_are_there(alpha):
     d = _profile(alpha, **COLOGNE, name="Cologne", explain="true")
     units = {u["id"]: u["text"] for u in d["units"]}

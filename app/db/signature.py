@@ -505,8 +505,7 @@ def get_elevation_point(lat: float, lon: float) -> Dict[str, Any]:
         "elev_point": None,
         "elev_error": last_err or "elevation lookup failed",
     }
-    _cache_set(lat, lon, val)
-    return val
+    return val          # a failure is not cached: the next request asks again
 
 
 def get_signature(
