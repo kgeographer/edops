@@ -322,7 +322,9 @@ def main():
         if summary:
             content.append(f"{summary}\n\n")
         content.append(param_table(params))
-        if response:
+        if response.startswith("**"):      # written as Markdown (headings, lists): passed through
+            content.append(f"**Response**\n\n{response}\n\n")
+        elif response:
             content.append(f"**Response**\n\n```text\n{response}\n```\n\n")
 
     content.append(EXAMPLES_SECTION)
