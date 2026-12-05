@@ -170,6 +170,12 @@ Added from the WO-01, WO-03, WO-03a and WO-03b reviews (2026-12-03).
 |---|---|---|
 | The profile never reads `relief_range_m` or `relief_position` (where the point's elevation sits between the basin's lowest and highest), though `/api/signature` returns both (noticed in WO-04, 2026-12-05). Basin relief is used only in comparisons with neighbouring basins, worked out from `elev_min` and `elev_max`. | A wording and rule change; WO-04 makes none. The profile store holds `elev_min` and `elev_max` and the point elevation is looked up live, so a sentence would need no rebuild. | When the profile's wording or rules are next revised. |
 
+## Elevation
+
+| Item | Why deferred | Trigger / when to resolve |
+|---|---|---|
+| Host EDOPS's own elevation data (an internal DEM) instead of calling OpenTopoData (public limit 1 call a second, 1,000 a day), wanted for terrain work generally. Meanwhile `profile.point_elevation` (WO-04) saves every answered point, so a repeat request spends no call; it does nothing for new points. Its row count is also the number of distinct places queried. | Roadmap work (Karl, 2026-12-04); the saved elevations cover repeats until then. | Roadmap; sooner if new places approach the daily limit. |
+
 ## Workbench data quality
 
 | Item | Why deferred | Trigger / when to resolve |

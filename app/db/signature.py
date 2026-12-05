@@ -1,6 +1,7 @@
 import os
 import csv
 import json
+import logging
 import math
 import ssl
 from pathlib import Path
@@ -353,6 +354,37 @@ def _cache_set(lat: float, lon: float, val: Dict[str, Any]) -> None:
     _ELEV_CACHE[key] = val
 
 
+# Elevations already answered, kept across restarts and shared by the workers (whgm WO-04 item 4): one row per point asked for,
+# coordinates rounded as in the memory cache. Only successful answers are saved, with no expiry. A table that cannot be used
+# is logged and the services are asked as before.
+_ELEV_FIELDS = ("elev_point", "elev_source", "elev_dataset", "elev_resolution_m")
+
+
+def _stored_get(lat: float, lon: float) -> Optional[Dict[str, Any]]:
+    from app.db.connection import db_connect
+    try:
+        with db_connect() as conn:
+            row = conn.execute(
+                "SELECT elev, source, dataset, resolution_m FROM profile.point_elevation WHERE lat = %s AND lon = %s",
+                (f"{float(lat):.5f}", f"{float(lon):.5f}")).fetchone()
+    except psycopg.Error as e:
+        logging.getLogger(__name__).warning("stored elevations cannot be read: %s", e)
+        return None
+    return None if row is None else dict(zip(_ELEV_FIELDS, row))
+
+
+def _stored_set(lat: float, lon: float, val: Dict[str, Any]) -> None:
+    from app.db.connection import db_connect
+    try:
+        with db_connect() as conn:
+            conn.execute(
+                "INSERT INTO profile.point_elevation (lat, lon, elev, source, dataset, resolution_m) "
+                "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT (lat, lon) DO NOTHING",
+                (f"{float(lat):.5f}", f"{float(lon):.5f}", *(val.get(k) for k in _ELEV_FIELDS)))
+    except psycopg.Error as e:
+        logging.getLogger(__name__).warning("the elevation could not be saved: %s", e)
+
+
 def _http_get_json(url: str, timeout_s: float = 4.0) -> Dict[str, Any]:
     req = Request(
         url,
@@ -444,12 +476,18 @@ def get_elevation_point(lat: float, lon: float) -> Dict[str, Any]:
     if cached is not None:
         return cached
 
+    stored = _stored_get(lat, lon)
+    if stored is not None:
+        _cache_set(lat, lon, stored)
+        return stored
+
     last_err: Optional[str] = None
 
     # Provider 1: OpenTopoData /mapzen (~30m)
     try:
         val = _elev_opentopodata_mapzen(lat, lon)
         _cache_set(lat, lon, val)
+        _stored_set(lat, lon, val)
         return val
     except (HTTPError, URLError, TimeoutError, ValueError, RuntimeError) as e:
         last_err = f"opentopodata: {e}"
@@ -458,6 +496,7 @@ def get_elevation_point(lat: float, lon: float) -> Dict[str, Any]:
     try:
         val = _elev_open_meteo(lat, lon)
         _cache_set(lat, lon, val)
+        _stored_set(lat, lon, val)
         return val
     except (HTTPError, URLError, TimeoutError, ValueError, RuntimeError) as e:
         last_err = (last_err + "; " if last_err else "") + f"open-meteo: {e}"

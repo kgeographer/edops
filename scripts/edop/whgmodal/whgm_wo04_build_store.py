@@ -49,6 +49,9 @@ CREATE TABLE IF NOT EXISTS profile.eco_shares (
 CREATE TABLE IF NOT EXISTS profile.river_lengths (
   level smallint, hybas_id bigint, ord_flow smallint, max_km float8,
   PRIMARY KEY (level, hybas_id, ord_flow));
+CREATE TABLE IF NOT EXISTS profile.point_elevation (   -- a cache the app fills (app/db/signature.py); never rebuilt or emptied
+  lat numeric(8,5), lon numeric(8,5), elev float8, source text, dataset text, resolution_m int,
+  fetched_at timestamptz DEFAULT now(), PRIMARY KEY (lat, lon));
 CREATE TABLE IF NOT EXISTS profile.build (
   table_name text, level smallint, built_at timestamptz, n_rows int, code_commit text, sources text,
   PRIMARY KEY (table_name, level));
