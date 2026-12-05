@@ -320,40 +320,61 @@ def signature(
 
     Response
     --------
-    scope=basin: basin identity/geometry fields (id, hybas_id, geom_geojson, ...) plus
-    "signature_bands": {"<band letter>": {"label": str, "items": [{"key", "label", "value"}, ...]}}
-    for each requested band. Band T requires from_year and to_year (422 without them); when
-    requested it nests under signature_bands["T"] instead, with its own "_status" ("ok" |
-    "error"). Band T holds the LMR and eVolv2k series, the HYDE epochs and a "geda_scpdsi" block
-    for GEDA (Eurasia, 1000-2020 CE): {"status": "ok" | "low_coverage", "n_cells", "coverage",
-    "mean", "min", "max", "series": [{"year", "scpdsi", "p10", "p90", "observed"?}], "caveat"},
-    or {"status": "not_applied", "reason": "outside_footprint" | "outside_span" |
-    "below_coverage_floor"} when the place, the span or the share of the basin that GEDA's cells
-    cover is outside what GEDA can give (the response's "sources" block records the same).
-    Band T also holds an "lbda_pmdi" block for LBDA (contiguous US, June-August PMDI, 0-2025 CE; its own
-    index, not comparable with GEDA's scPDSI), of the same shape with "pmdi" in each series item and
-    "instrumental": true for 1900 onward. Its coverage is judged year by year, so the span may be returned
-    clipped; the "sources" entry for LBDA says which years were returned and names early years that cover
-    clearly less of the basin. "n_cells" and "coverage" are those of the final year returned.
-    flat=True: the same identity/geometry
-    fields plus every variable as a top-level key (no signature_bands nesting); Band T appears at
-    top-level key "temporal" instead.
+    **The shape depends on `scope`.** `basin` returns the values of one basin; `buffer` and `area` return distributions
+    over several basins.
 
-    scope=buffer / area: an entirely different shape -- a flat "variables" list (one object
-    per requested variable, a distribution summary aggregated across the scope's member
-    basins, not an average) plus "shortfall" and "caveats". See edops_schema_area.json for
-    a full worked example. flat, place_links are basin-only; ignored for buffer/area. Band T
-    on these two scopes requires from_year == to_year (a single year, not a range) -- unlike
-    scope=basin, Band T here explodes into one row per HYDE-epoch/LMR-year per member basin,
-    so a real multi-year range is a genuine large-payload risk at this scope. Band T on these
-    scopes includes GEDA rows (variable "geda_scpdsi") and LBDA rows (variable "lbda_pmdi") where they apply.
+    **scope=basin**
 
-    All three scopes carry a top-level "meta": {"signature_version", "generated", "query"
-    (the request echoed back), "scope", "data_sources"}. meta["scope"] is
-    {"type": "containing_basin", "basin_level"} for basin; {"type", "n_units", "unit_type",
-    "member_ids"} for buffer; {"type", "n_units", "unit_type", "marginal_exposure"} for area.
+    - Basin identity and geometry fields (`id`, `hybas_id`, `geom_geojson`, ...)
+    - `signature_bands`: one entry per requested band, keyed by band letter, each with:
+        - `label`
+        - `items`: a list of `key`, `label` and `value`
+    - With `flat=true`: the same identity and geometry fields, and every variable as a top-level key (no
+      `signature_bands`); Band T is at the top-level key `temporal`
+    - `point_moved`: present when a point within 5 km of a basin but in none (the sea just off a coast) was moved to
+      the nearest basin: `distance_m`, `from`, `to`
+    - A point farther than 5 km from every basin returns 404 with `reason`, `detail`, `nearest_basin_km` and `sources`
 
-    Full variable inventory (what each band/key means): see the Codebook (/docs/codebook/).
+    **Band T on scope=basin**
+
+    - Requires `from_year` and `to_year` (422 without them)
+    - Nests under `signature_bands["T"]`, with its own `_status` ("ok" or "error")
+    - Holds the LMR and eVolv2k series, the HYDE epochs, and the two drought blocks below
+    - `geda_scpdsi` (GEDA: Eurasia, 1000-2020 CE), either:
+        - `status` ("ok" or "low_coverage"), `n_cells`, `coverage`, `mean`, `min`, `max`, `caveat`, and `series`
+          (a list of `year`, `scpdsi`, `p10`, `p90` and sometimes `observed`)
+        - or `status` "not_applied" with `reason` "outside_footprint", "outside_span" or "below_coverage_floor", when
+          the place, the span or the share of the basin that GEDA's cells cover is outside what GEDA can give (the
+          response's `sources` block records the same)
+    - `lbda_pmdi` (LBDA: contiguous US, June-August PMDI, 0-2025 CE):
+        - The same shape, with `pmdi` in each series item and `instrumental` true for 1900 onward
+        - Its own index, not comparable with GEDA's scPDSI
+        - Coverage is judged year by year, so the span may be returned clipped; the `sources` entry for LBDA says
+          which years were returned and names early years that cover clearly less of the basin
+        - `n_cells` and `coverage` are those of the final year returned
+
+    **scope=buffer and scope=area**
+
+    - `variables`: one object per requested variable, a distribution summary over the member basins (not an average)
+    - `shortfall` and `caveats`
+    - `flat` and `place_links` apply to `basin` only and are ignored here
+    - Band T requires `from_year` equal to `to_year` (a single year): here it returns one row per HYDE epoch or LMR
+      year per member basin, so a range would be very large
+    - Band T includes GEDA rows (variable `geda_scpdsi`) and LBDA rows (variable `lbda_pmdi`) where they apply
+
+    **All three scopes**
+
+    - `meta`: `signature_version`, `generated`, `query` (the request echoed back), `scope` and `data_sources`
+    - `meta.scope` is:
+        - basin: `type` "containing_basin" and `basin_level`
+        - buffer: `type`, `n_units`, `unit_type` and `member_ids`
+        - area: `type`, `n_units`, `unit_type` and `marginal_exposure`
+
+    **More**
+
+    - What each band and key means: the [Codebook](/docs/codebook/)
+    - Full worked responses: [scope=basin](/documentation/edops_schema_basin.json),
+      [scope=area](/documentation/edops_schema_area.json)
     """
     if level not in (6, 8):
         raise HTTPException(status_code=400, detail=f"Basin level {level} not available; supported levels: 6, 8")
