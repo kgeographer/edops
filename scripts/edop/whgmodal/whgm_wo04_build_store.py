@@ -29,6 +29,7 @@ from scripts.shared.db_utils import db_connect
 
 POINT_ONLY = ('elev_point', 'relief_range_m', 'relief_position')
 POINTS_CSV = 'output/edop/whgmodal/wo04/points.csv'
+SCHEMA = 'profile'      # the tests build into a schema of their own
 
 DDL = """
 CREATE SCHEMA IF NOT EXISTS profile;
@@ -135,14 +136,14 @@ def basin_points(conn, trial):
 
 def stamp(conn, table, level, n_rows, sources):
     commit = subprocess.run(['git', 'log', '-1', '--format=%h', '--', 'scripts', 'app'], capture_output=True, text=True).stdout.strip()
-    conn.execute('INSERT INTO profile.build VALUES (%s,%s,now(),%s,%s,%s) ON CONFLICT (table_name, level) DO UPDATE '
+    conn.execute(f'INSERT INTO {SCHEMA}.build VALUES (%s,%s,now(),%s,%s,%s) ON CONFLICT (table_name, level) DO UPDATE '
                  'SET built_at = now(), n_rows = excluded.n_rows, code_commit = excluded.code_commit, sources = excluded.sources',
                  (table, level, n_rows, commit, sources))
     conn.commit()
 
 
 def size_of(conn, table):
-    return conn.execute('SELECT pg_size_pretty(pg_total_relation_size(%s))', (f'profile.{table}',)).fetchone()[0]
+    return conn.execute('SELECT pg_size_pretty(pg_total_relation_size(%s))', (f'{SCHEMA}.{table}',)).fetchone()[0]
 
 
 def neighbour_rows(conn, level, hid):
@@ -150,7 +151,7 @@ def neighbour_rows(conn, level, hid):
 
 
 def flow_rows(conn, level, hid):
-    nbs = [r[0] for r in conn.execute('SELECT nb_id FROM profile.neighbours WHERE level = %s AND hybas_id = %s ORDER BY ord',
+    nbs = [r[0] for r in conn.execute(f'SELECT nb_id FROM {SCHEMA}.neighbours WHERE level = %s AND hybas_id = %s ORDER BY ord',
                                       (level, hid)).fetchall()]
     return [(level, hid, int(nb), c) for nb, c in flow_now.flow(conn, hid, nbs).items()]
 
@@ -181,13 +182,13 @@ def build_simple(conn, table, level, points):
     """One of the per-basin list tables, replaced for the level."""
     make, n_cols, sources = SIMPLE[table]
     t0 = time.perf_counter()
-    conn.execute(f'DELETE FROM profile.{table} WHERE level = %s', (level,))
+    conn.execute(f'DELETE FROM {SCHEMA}.{table} WHERE level = %s', (level,))
     n, failed = 0, []
     for i, (hid, _, _) in enumerate(points, 1):
         try:
             with conn.transaction(), conn.cursor() as cur:
                 rows = make(conn, level, hid)
-                cur.executemany(f'INSERT INTO profile.{table} VALUES ({",".join(["%s"] * n_cols)})', rows)
+                cur.executemany(f'INSERT INTO {SCHEMA}.{table} VALUES ({",".join(["%s"] * n_cols)})', rows)
             n += len(rows)
         except Exception as e:
             failed.append((hid, f'{type(e).__name__}: {e}'[:200]))
@@ -203,7 +204,7 @@ def build_simple(conn, table, level, points):
 def build(conn, level=6, tables=TABLES, trial=None):
     if level != 6:
         raise SystemExit('Only Level 6 so far: the lookups reused here name public.basin06.')
-    conn.execute(DDL)
+    conn.execute(DDL.replace('profile.', f'{SCHEMA}.').replace('EXISTS profile;', f'EXISTS {SCHEMA};'))
     conn.commit()
     for table in [t for t in TABLES if t in tables]:       # neighbours before flow
         if table == 'basin_facts':
@@ -217,12 +218,12 @@ def build_basin_facts(conn, level=6, trial=None):
     t0 = time.perf_counter()
     engine_rows = EngineRows(conn, level, [h for h, _, _ in points])
     t_load = time.perf_counter() - t0
-    conn.execute('DELETE FROM profile.basin_facts WHERE level = %s', (level,))
+    conn.execute(f'DELETE FROM {SCHEMA}.basin_facts WHERE level = %s', (level,))
     failed = []
     for i, (hid, lat, lon) in enumerate(points, 1):
         try:
             with conn.transaction():
-                conn.execute(f'INSERT INTO profile.basin_facts VALUES ({",".join(["%s"] * 13)})',
+                conn.execute(f'INSERT INTO {SCHEMA}.basin_facts VALUES ({",".join(["%s"] * 13)})',
                              facts_row(conn, level, hid, lat, lon, engine_rows))
         except Exception as e:
             failed.append((hid, f'{type(e).__name__}: {e}'[:200]))
