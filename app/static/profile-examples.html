@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>EDOPS profile API: example calls</title>
+<body style="font: 16px/1.6 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem">
+<h2>EDOPS profile API: example calls</h2>
+<p>Each link calls <code>/api/profile</code> and opens the JSON response: a rule-written environmental profile of a place.
+The fields are described in the <a href="/docs/api/" target="_blank">API guide</a>.</p>
+<h3>Any point</h3>
+<form action="/api/profile" method="get" target="_blank">
+<input name="lat" placeholder="lat" required size="9"> <input name="lon" placeholder="lon" required size="9">
+<input name="name" placeholder="name (optional)">
+<label><input type="checkbox" name="explain" value="true"> explain</label>
+<button>Get JSON</button>
+</form>
+<h3>Basics</h3>
+<ul>
+<li><a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi" target="_blank">Tbilisi</a></li>
+<li><a href="/api/profile?lat=41.72&amp;lon=44.79" target="_blank">The same place without a name</a> (reads "This place…")</li>
+<li><a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi&amp;explain=true" target="_blank">Tbilisi with the generator's working</a> (explain=true)</li>
+<li><a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi&amp;level=8" target="_blank">A Level 8 request</a> (for now, returns the profile of its Level 6 parent basin, and says so)</li>
+</ul>
+<h3>Places that are not samples</h3>
+<ul>
+<li><a href="/api/profile?lat=-13.52&amp;lon=-71.97&amp;name=Cusco" target="_blank">Cusco</a></li>
+<li><a href="/api/profile?lat=-3.75&amp;lon=-73.25&amp;name=Iquitos" target="_blank">Iquitos</a></li>
+<li><a href="/api/profile?lat=50.9375&amp;lon=6.9603&amp;name=Cologne" target="_blank">Cologne</a> (riverside)</li>
+<li><a href="/api/profile?lat=39.65&amp;lon=66.96&amp;name=Samarkand" target="_blank">Samarkand</a></li>
+<li><a href="/api/profile?lat=25.32&amp;lon=82.97&amp;name=Varanasi" target="_blank">Varanasi</a></li>
+</ul>
+<h3>Samples</h3>
+<ul>
+<li><a href="/api/profile?lat=16.8167&amp;lon=-2.9833&amp;name=Timbuktu" target="_blank">Timbuktu</a></li>
+<li><a href="/api/profile?lat=71.29&amp;lon=-156.79&amp;name=Utqiagvik" target="_blank">Utqiagvik</a></li>
+</ul>
+<h3>Edge cases</h3>
+<ul>
+<li><a href="/api/profile?lat=50.772&amp;lon=0.361&amp;name=Pevensey+Castle" target="_blank">Pevensey Castle</a> (just offshore; point_moved)</li>
+<li><a href="/api/profile?lat=0&amp;lon=-30" target="_blank">Open water</a> (404 with a reason)</li>
+<li><a href="/api/profile?lat=-37.068&amp;lon=-12.312&amp;name=Tristan+da+Cunha" target="_blank">Tristan da Cunha</a> (404: no basin data within 5 km of this island)</li>
+</ul>
