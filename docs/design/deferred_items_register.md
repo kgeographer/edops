@@ -164,6 +164,12 @@ Added from the WO-01, WO-03, WO-03a and WO-03b reviews (2026-12-03).
 | `Subrealm2023` and `Realm2023` each hold one invalid polygon; Kinabalu montane alpine meadows and East African montane forests disagree with the shapefile's own area (WO-01) | Not used by the profile queries repaired; mismatches not chased. | Before either layer is used in a computation. |
 | Database sessions left idle in a transaction for weeks; any table change waits on them (WO-01) | Owner unknown (probably the dev server's pool or a notebook kernel). | Every deploy's database step: check `pg_stat_activity`, set a `lock_timeout`. |
 
+## Profile content
+
+| Item | Why deferred | Trigger / when to resolve |
+|---|---|---|
+| The profile never reads `relief_range_m` or `relief_position` (where the point's elevation sits between the basin's lowest and highest), though `/api/signature` returns both (noticed in WO-04, 2026-12-05). Basin relief is used only in comparisons with neighbouring basins, worked out from `elev_min` and `elev_max`. | A wording and rule change; WO-04 makes none. The profile store holds `elev_min` and `elev_max` and the point elevation is looked up live, so a sentence would need no rebuild. | When the profile's wording or rules are next revised. |
+
 ## Workbench data quality
 
 | Item | Why deferred | Trigger / when to resolve |

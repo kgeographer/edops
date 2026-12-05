@@ -302,11 +302,12 @@ def val(F, key):
     return missing.row_value(F.get('rows'), key, sigval(F['pub'], key))
 
 
-def build_facts(lat, lon, conn, pairs, flow, ring=None, rivers=None, fetch=None):
+def build_facts(lat, lon, conn, pairs, flow, ring=None, rivers=None, fetch=None, basin=None):
     """Everything the units read, for one point. pairs and flow are the saved WO-03 ring and flow tables; ring is
     wo06_rings.load_table() ({core hybas_id: rows}), needed only once the template carries the ring comparison lines.
     fetch(lat, lon) -> (signature, areas payload) replaces the two calls to the local app (default: fetch_point); a route
-    that moves a point itself reports it as signature['point_moved'], which sets snap_m."""
+    that moves a point itself reports it as signature['point_moved'], which sets snap_m. basin: the basin's own lookups
+    already in hand (the profile store, store_now.basin_lookups); without it they are queried here."""
     fetch = fetch or fetch_point
     pub, ar = fetch(lat, lon)
     snap = None
@@ -331,7 +332,8 @@ def build_facts(lat, lon, conn, pairs, flow, ring=None, rivers=None, fetch=None)
     hid = int(ar['scope']['hybas_id'])
     F['hid'] = hid
     F['rows'] = {r['variable']: r for r in ar['rows']}
-    sub = conn.execute('SELECT sub_area::float8, up_area::float8 FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone()
+    sub = ((basin['sub_area'], basin['up_area']) if basin else
+           conn.execute('SELECT sub_area::float8, up_area::float8 FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone())
     F['sub_area'], F['up_area'] = sub
     p = pairs[pairs['core_id'] == hid].drop_duplicates('nb_id')
     F['n_nb'] = int((p['shared_km'] > 0).sum())
@@ -345,14 +347,15 @@ def build_facts(lat, lon, conn, pairs, flow, ring=None, rivers=None, fetch=None)
     w = conn.execute('SELECT wiki_url FROM public.eco_wikitext WHERE eco_id = %s', (int(eco_id),)).fetchone() if eco_id is not None else None
     F['wiki_url'] = w[0] if w and w[0] else None
     from scripts.edop.whg import wo07_classes
-    F['glc'] = wo07_classes.glc_shares(conn, hid)
-    F['zone'] = wo07_classes.zone(conn, hid)
+    F['glc'] = basin['glc'] if basin else wo07_classes.glc_shares(conn, hid)
+    F['zone'] = basin['zone'] if basin else wo07_classes.zone(conn, hid)
     from scripts.edop.whg import wo08_units
-    F['lake_pct'] = wo08_units.lake_pct(conn, hid)
+    F['lake_pct'] = basin['lake_pct'] if basin else wo08_units.lake_pct(conn, hid)
     if has('S1.4.one'):   # the basin's other ecoregions (WO-08 B4)
-        F['eco_shares'] = wo08_units.eco_shares(conn, hid)
+        F['eco_shares'] = basin['eco_shares'] if basin else wo08_units.eco_shares(conn, hid)
     if has('S7.3'):   # the seacoast (WO-08 B6)
-        o, nearest = wo08_units.basin_coast(conn, hid, lat, lon)
+        o, nearest = ((basin['coast_outline_km'], wo08_units.point_coast(conn, hid, lat, lon)) if basin
+                      else wo08_units.basin_coast(conn, hid, lat, lon))
         F['coast'] = dict(o=o, s=nearest)
     wp = conn.execute('SELECT wiki_url FROM public.eco_wikitext WHERE eco_id = %s', (F['pt_eco_id'],)).fetchone() if F['pt_eco_id'] is not None else None
     F['wiki_url_pt'] = wp[0] if wp and wp[0] else None

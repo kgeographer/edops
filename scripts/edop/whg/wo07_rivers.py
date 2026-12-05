@@ -123,11 +123,16 @@ def _reach(conn, lat, lon, max_class, prefix, within_km=None):
     return d
 
 
-def point_row(conn, lat, lon, label='', group=''):
+def own_order(conn, hid):
+    """The largest river class (smallest ord_flow) with more than OWN_MIN_KM inside the basin, or None."""
+    return conn.execute(OWN_SQL, (hid, OWN_MIN_KM)).fetchone()[0]
+
+
+def point_row(conn, lat, lon, label='', group='', own=None):
     """Everything the river sentences can need for one point, for every cutoff tried."""
     b = conn.execute('SELECT hybas_id FROM public.basin06 WHERE ST_Intersects(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1', (lon, lat)).fetchone()
     hid = int(b[0]) if b else None
-    own_min = conn.execute(OWN_SQL, (hid, OWN_MIN_KM)).fetchone()[0] if hid else None
+    own_min = (own or own_order)(conn, hid) if hid else None
     d = dict(key=key(lat, lon), label=label, group=group, lat=lat, lon=lon, hid=hid, own_min=own_min)
     for c in CLASSES:
         d.update(_reach(conn, lat, lon, c, f'r{c}'))

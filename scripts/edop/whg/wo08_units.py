@@ -200,6 +200,16 @@ def basin_coast(conn, hid, lat, lon, caspian=None):
     return tuple(None if v is None else float(v) for v in r)
 
 
+def point_coast(conn, hid, lat, lon, caspian=None):
+    """The second of basin_coast's two distances alone, for a caller that has the outline's distance stored."""
+    caspian = CASPIAN_IS_COAST if caspian is None else caspian
+    v = conn.execute(f"""WITH n AS (SELECT ST_ClosestPoint(ST_Boundary(geom), ST_SetSRID(ST_MakePoint(%s, %s), 4326)) AS g
+                  FROM public.basin06 WHERE hybas_id = %s)
+        SELECT (SELECT min(ST_Distance(k.geom::geography, n.g::geography)) / 1000.0 FROM gaz.ne_coastline_10m k WHERE ST_DWithin(k.geom, n.g, %s) AND {COAST_WHERE[caspian]})
+        FROM n""", (lon, lat, int(hid), COAST_NEAR_DEG)).fetchone()[0]
+    return None if v is None else float(v)
+
+
 def fill_coast_units(F, ok, no, val, fmt):
     """S7.3: the edge of the basin nearest the point is the seacoast (Natural Earth 1:10m, the Caspian counted), within
     COAST_TOUCH_KM. S7.2 (in wo04_fill) speaks for the signature's coast flag or an outline within COAST_TOUCH_KM, so S7.3

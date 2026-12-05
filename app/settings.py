@@ -22,6 +22,7 @@ class Settings:
         self.EDOPS_LIVE_V04_URL = os.getenv("EDOPS_LIVE_V04_URL", "https://edops.computingplace.org")   # where the alpha points for v0.4
         self.EDOPS_ALPHA_DATE = os.getenv("EDOPS_ALPHA_DATE", "November 2026")      # the date shown in the alpha banner
         self.EDOPS_PROFILE_RIVERS = os.getenv("EDOPS_PROFILE_RIVERS", "on").strip().lower() not in ("off", "0", "false", "no")   # river sentences (S3.1, S3.3) in /api/profile; "off" switches them off without a code change
+        self.EDOPS_PROFILE_STORE = os.getenv("EDOPS_PROFILE_STORE", "on").strip().lower() not in ("off", "0", "false", "no")   # /api/profile reads basin facts from the stored tables (schema profile); "off" computes every profile live
         self.EDOPS_PROFILE_RIVERS_TIMEOUT_MS = int(os.getenv("EDOPS_PROFILE_RIVERS_TIMEOUT_MS", "1000"))   # time limit on the profile's river lookup, all statements together
         self.EDOPS_PUBLIC_URL = os.getenv("EDOPS_PUBLIC_URL", "https://edops.computingplace.org").strip().rstrip("/")   # this site's address, used in links a response gives back (the profile's signature link)
 

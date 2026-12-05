@@ -1,6 +1,9 @@
 """whgm WO-02: a profile for any point on land, generated at request time.
 
-No saved tables and no call to the local app: the signature and the single-basin values are fetched in-process (the route
+WO-04: the basin's facts are read from the profile store (scripts/edop/whgmodal/store_now.py) where the basin is there. The
+rest of this note describes the live path, used for a basin that is not in the store (the record then says `store_fallback`).
+
+No call to the local app: the signature and the single-basin values are fetched in-process (the route
 functions themselves, so their output is what the HTTP calls gave), the neighbours, ring values and flow are built from the
 database (scripts/edop/whgmodal/ring_now.py, flow_now.py), and the generator (wo04_fill, wo10_profiles) runs unchanged. River
 sentences (S3.1, S3.3) come from a lookup made now for the resolved point (wo07_rivers.point_row); the setting
@@ -22,7 +25,7 @@ from scripts.edop.areas.engine import NoBasinsError, resolve_point
 from scripts.edop.whg import wo04_fill as W
 from scripts.edop.whg import wo07_rivers as RV
 from scripts.edop.whg import wo10_profiles as P
-from scripts.edop.whgmodal import flow_now, ring_now
+from scripts.edop.whgmodal import flow_now, ring_now, store_now
 
 log = logging.getLogger(__name__)
 
@@ -46,8 +49,8 @@ class _LiveRivers:
     """What build_facts takes as `rivers`: the river row of one point, looked up now. A lookup that fails (a missing table) or
     passes its time limit is logged and gives no row, so the profile still comes back, without river sentences."""
 
-    def __init__(self, conn, lat, lon):
-        self.conn, self.lat, self.lon = conn, lat, lon
+    def __init__(self, conn, lat, lon, own=None):
+        self.conn, self.lat, self.lon, self.own = conn, lat, lon, own
         self.timed_out = False
 
     def get(self, _key):
@@ -56,7 +59,7 @@ class _LiveRivers:
         deadline = _Deadline(self.conn, limit)
         try:
             before = self.conn.execute("SELECT current_setting('statement_timeout')").fetchone()[0]
-            row = RV.point_row(deadline, self.lat, self.lon)
+            row = RV.point_row(deadline, self.lat, self.lon, **({'own': self.own} if self.own else {}))
             self.conn.execute("SELECT set_config('statement_timeout', %s, true)", (before,))
             return row
         except Exception as e:
@@ -120,9 +123,16 @@ def build_profile(conn, lat, lon, level=6, name=None):
     row = conn.execute('SELECT hybas_id FROM public.basin06 WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1',
                        (l6[1], l6[0])).fetchone()
     from app.settings import settings
-    pairs, flow, ring, _ = request_tables(conn, row[0])
-    rivers = _LiveRivers(conn, rl, ro) if settings.EDOPS_PROFILE_RIVERS else None
-    F = W.build_facts(pl, po, conn, pairs, flow, ring=ring, rivers=rivers, fetch=fetch_in_process)
+    stored = store_now.load(conn, row[0]) if settings.EDOPS_PROFILE_STORE else None
+    if stored:
+        pairs, flow, ring = store_now.request_tables(stored)
+        fetch, basin = store_now.fetch(stored, *l6), store_now.basin_lookups(stored)
+    else:
+        pairs, flow, ring, _ = request_tables(conn, row[0])
+        fetch, basin = fetch_in_process, None
+    own = store_now.own_river_order if stored else None
+    rivers = _LiveRivers(conn, rl, ro, own) if settings.EDOPS_PROFILE_RIVERS else None
+    F = W.build_facts(pl, po, conn, pairs, flow, ring=ring, rivers=rivers, fetch=fetch, basin=basin)
     if level == 8 and moved:
         F['snap_m'] = moved['distance_m']
     generated = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
@@ -131,6 +141,7 @@ def build_profile(conn, lat, lon, level=6, name=None):
         rec = P.build_record(name or NAME_PLACEHOLDER, F, U, generated)
     rec['elev_source'] = (F.get('pub') or {}).get('elev_source')     # which elevation service answered, for `sources`
     rec['rivers_timed_out'] = bool(rivers and rivers.timed_out)      # for `sources`, and the response's cache lifetime
+    rec['store_fallback'] = settings.EDOPS_PROFILE_STORE and not stored
     return rec, moved
 
 
@@ -173,6 +184,8 @@ def to_route_response(rec, level, moved, name, explain=False):
         out['level_note'] = 'Level 8 request: this is the profile of the Level 6 parent basin (hybas_id), an interim arrangement.'
     if moved:
         out['point_moved'] = moved
+    if rec.get('store_fallback'):
+        out['store_fallback'] = True        # computed live: the basin is not in the profile store
     if explain:
         units = {uid: dict(u, scope=UNIT_SCOPES.get(uid, u['scope'])) for uid, u in rec['units'].items()}   # one scope per unit in the response
         out['units'] = [dict(id=uid, scope=u['scope'], text=u['text'].replace('{name}', rec['place']))
