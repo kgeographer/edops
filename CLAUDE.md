@@ -13,7 +13,7 @@ Session-by-session detail lives in `logs/session_log_YYYYMMDD.md`. Git commit no
 - `docs/edop/demo/DEMO_tracker.md` — frozen reference (DEMO closed 2026-07-18)
 - `docs/design/deferred_items_register.md` — cross-phase parked items
 - `docs/{cdop|edop}/{phase}/wo{nn}_findings.md` — per-WO findings
-- **Active phase — whgmodal (the public profile route for WHG; since 2026-12-01):** `docs/edop/_v1/whgmodal/` (files `whgm_wo0N_*`; scripts in `scripts/edop/whgmodal/`). **Start with `whgm_wo03_summary.md`**; each WO has a spec, `_summary.md` and `_results.md`. Branch `whgmodal`, cut from `v1`. Detail: `logs/session_log_2026120{1,2}.md`.
+- **Latest phase — whgmodal (the public profile route for WHG; since 2026-12-01; WO-04 closed 2026-12-05):** `docs/edop/_v1/whgmodal/` (files `whgm_wo0N_*`; scripts in `scripts/edop/whgmodal/`). **Start with `whgm_wo04_summary.md`**; each WO has a spec, `_summary.md` and `_results.md`. Work is on `v1`. Detail: `logs/session_log_2026120{1,2,3,4,5}.md`.
 - **Active phase — Regionality:** `docs/edop/_v1/regionality/` (files prefixed `reg_`; scripts, notebooks and tests under `regionality/` subfolders). **Start with `reg_post-wo05-cc.md` (status after WO-05) and `reg_wo06_summary.md` / `reg_wo06_summary02.md`**; per-WO records are `reg_wo0{4,5,6,7,8}_results.md` and `_summary.md`, each ending in a "Needs attention" list. **LBDA (WO-07, WO-08) closed 2026-11-20: start with `reg_wo08_summary.md` and `reg_wo07_summary.md`.**
 - **Active phase — Dashboard (design begun 2026-11-14, build since 2026-11-15; WO-01 to WO-10 done; branch `dashboard`, cut from `v1`):** `docs/edop/_v1/dashboard/` — **read `pre-design_notes_cc.md` there first** (the brief for the design sessions with Fable; Karl's voice), then `dash_wo10_summary.md` (the latest work order; each `dash_wo0N_*` has a spec, a `_summary.md` and a `_results.md` ending in a needs-attention list; Fable drafts the specs; no tracker yet); sibling `dashboard/` dirs under `docs/design/`, `notebooks/edop/`, `output/edop/`, `scripts/edop/`, `tests/` — **design material and WO-02 results: start with `docs/design/dashboard/wo02_summary.md`**
 
@@ -69,7 +69,18 @@ Research framing: `documentation/EDOP_summary_v04.md`
 
 ## Current work
 
-**Profile route for WHG (branch `whgmodal`; WO-01 to WO-03b done 2026-12-01 to 03; merged back into `v1` 2026-12-03).** `GET /api/profile` is public and generates a profile for any point at request time; WHG calls it beside `/api/signature` (there is no `/whgmodal` endpoint). Full suite 1084 passed, 60 skipped. **Not yet deployed:** next is the alpha update, checklist `logs/whgm_alpha_deploy.md` (server database objects first). Start with `whgm_wo03b_summary.md`; parked items are in the deferred register, "Profile route". Working rule for work orders: step through items, write summary and results, pause before committing; Karl decides merges and deploys.
+**Profile route for WHG: live (2026-12-05).** `/api/profile` on the v1 alpha is called by WHG's invitation-only v4 beta, so
+**the alpha now has an outside consumer**: treat response shape changes, restarts and deploys with that in mind. WO-04 added the
+Level 6 profile store (schema `profile`, local and server; the route falls back to live computation and says so in
+`store_fallback` / `store_built`; first request on the server about 0.34 s median). Rebuild the store after any change to the
+signature, the engine's status rule or the source tables
+(`python -m scripts.edop.whgmodal.whgm_wo04_build_store`, about 40 min), then reload it on the server. Unlisted example calls:
+`/static/profile-examples.html`. Alpha at `4c6c0e3`.
+
+**Next:** nothing is under way. Candidates: the Level 8 profile test (a Level 8 request now gets the Level 6 parent's profile; note at
+the end of `whgm_wo04_results.md`); template wording sign-off (pending); WHG's feedback; the register's "Profile route" rows; the
+v1 deploy (about late January or February 2027). Working rule for work orders: step through items, write summary and results,
+pause before committing; Karl decides merges and deploys.
 
 **Regionality (interim stop 2026-11-14).** Done on `regionality`, `registry` and `geda`, now inside `v1`. Goal: serve datasets without global coverage through a
 source registry. **Done:** `documentation/EDOPS_source_registry.yaml` (ten sources with LBDA, WO-07; the YAML is the only copy) read by
@@ -84,7 +95,7 @@ deliberate re-capture with Karl's approval). The Sandbox page itself is unchange
 and ignores them (its Band T badge counts them). **Not done:** unifying the public basin path's Band T (LMR nearest cell,
 HYDE centroid rule) with the engine's blocks (assessment: `reg_wo06_results.md`); catalog completeness (every returnable
 variable needs a catalog row and key); showing GEDA (done on the Dashboard in WO-05, not the Sandbox); SQL built from polygon text in the older Band T blocks; the pre-v1
-docs check. **Deploy:** load `temporal.geda_climate` to the server database first.
+docs check. `temporal.geda_climate` is on the server (loaded for the v1 alpha).
 
 **LBDA (reg WO-07 and WO-08, closed 2026-11-20; branch `lbda`, merged back into `v1`).** The Living Blended Drought Atlas v3 (June–August PMDI, contiguous US, 0–2025 CE, not standardized, not comparable with GEDA's scPDSI) is `temporal.lbda_climate` (loader `scripts/edop/regionality/load_lbda.py`; characterization `data/lbda_v3/LBDA-v3_characterization.md`, gitignored) and is served in Band T on the engine path (`/api/areas`, the buffer and area scopes of `/api/signature`) and shown on the Dashboard, not on `scope=basin`. The grid is not complete in early years (722 cells in year 0, all by 1473), so coverage is judged year by year: the span is clipped to the years that meet the floor, the `sources` block carries `years: {requested, returned}` and names early years that cover clearly less of the area. The regression baseline and the older exact-list tests allow sources added later. LBDA tests: `tests/lbda`, `pytest -m lbda`. Open: the band threshold `MIN_CELLS_FOR_BAND`, placeholder wording, `scope=basin` (waits on the WHG modal contract), and loading the table to the server before any deploy.
 
@@ -202,7 +213,7 @@ cut from `v1`) and are merged back into `v1` when accepted ("merge `X` back into
   moved); the server then pulls as usual. Not done, discussed as optional hardening: GitHub branch protection on `main`, and
   deploying from a tag or a `release` branch so an accidental pull cannot ship unfinished work.
 - Commit, merge and push are separate asks. Tags: `v0.3`, `v0.4` (cutover marker), `v0.4.1` and `v0.4.2` (releases).
-- `whgmodal` (cut from `v1` 2026-12-01; pushed and merged back into `v1` 2026-12-03; check whether `v1` itself has been pushed).
+- `whgmodal`, `riverfix`, `larder` (profile route work, December 2026): all inside `v1`; not used further.
 - Branches as of 2026-11-20: `main` (v0.4.2 and later `main` commits; untouched by v1 work), `v1` (trunk; holds the whole Dashboard phase since 2026-11-18, and is what the v1 alpha runs), `dashboard` (Dashboard phase; behind `v1` by the `lbda` merge until `v1` is merged into it; on origin), `lbda` (reg WO-07 and WO-08; merged back into `v1` 2026-11-20; local, not pushed), `regionality`, `registry`, `geda` (history; all on origin) and
   the `claude/…` remote seed-docs branch. Retired (everything real in them is in `main`): the earlier `dashboard`, `mapfix`, `mapfix2`,
   `042`, the `whg-profile` branches. Older cleanup list: `logs/branch_cleanup_20261025.txt`.
@@ -465,13 +476,14 @@ there from `/docs` on 2026-08-04 to free that route for MkDocs).
 - `gaz.rivers`: HydroRIVERS v1.0 global river network — 8.5M rows; `hyriv_id`, `geom` (MultiLineString), `ord_clas` (Strahler order class 1–9); tiled to `app/static/sandbox/rivers.pmtiles` (gitignored)
 - `gaz.geonames_cities`: 27,699 modern populated places (GeoNames, `fclass='P'`, population ≥ 15,000), `geometry(Point,4326)` + GiST index; loaded from `whg_staging.geonames.places_filter1` via `scripts/edop/kgreview/load_geonames_cities.py`; backs Sandbox Polities map's Cities layer (`/api/sandbox/cities`)
 - `gaz.admin0`: Natural Earth country polygons, 242 rows; backs Sandbox Polities map's Countries layer (`/api/sandbox/countries`)
+- schema `profile`: the profile route's store, built from the source data (`basin_facts`, `neighbours`, `flow`, `eco_shares`, `river_lengths`, `build`; Level 6 only) and `point_elevation` (saved lookups; a rebuild never empties it). Local and server.
 - `temporal.hyde_cells`: 2,215,829 HYDE grid cells (~5 arc-min; the data is HYDE 3.5, labelled 3.4 in older docs); PostGIS polygon `geom`, `area_km2`, and four variable columns (`cropland`, `grazing`, `pasture`, `rangeland`) each stored as `real[]` arrays indexed by `step_idx`
 - `temporal.hyde_times`: 128 rows mapping `step_idx` → `year_ce` (−10000 to 2025); join to get year-specific HYDE values
 - `temporal.hyde_basin0{6,8}_steps`: precomputed per-basin HYDE fractions by `step_idx` (`hybas_id`, `step_idx`, `{cropland,grazing,pasture,rangeland}_frac`; L6 ~2.1M rows, L8 ~24.3M / 2.3 GB). Built in notebooks (wo18/wo22), **not** a script. The **only** backing for the HYDE basin choropleth (`/api/hyde/values`) — `hyde_cells`/`hyde_times` are the point-lookup path. (Missed in the v0.4 migration; loaded to prod 2026-09-09.) `_weights` sibling tables are notebook build artifacts, no app consumer.
 - `temporal.lmr_climate`: 16,380 LMR v2.1 grid points at 2°×2°; PostGIS point `geom`; `pdsi`, `air`, `prate` stored as `real[]` arrays of length 2001 (years 0 to 2000 CE; year Y is at array position Y + 1)
 - `temporal.evolv2k_v4`: eVolv2k v4 volcanic forcing rows by `year_ad`; columns `vssi_tg`, `so4_grl`, `so4_ant`, `lat`, `location`
-- `temporal.geda_climate`: 28,970 GEDA cells (0.5°, Eurasia; loader `scripts/edop/regionality/load_geda.py`): `scpdsi` as `real[]` of 1,021 June–August scPDSI z-scores (1000–2020 CE; array position = year − 999), `geom` (cell centre), `cell_geom` (cell box, the footprint test), `area_km2`. **Local database only until the v1 deploy; it must be loaded to the server before code that serves GEDA runs there.** (`public.source_registry`, also local, is unused: the YAML is the registry.)
-- `temporal.lbda_climate`: 3,277 LBDA v3 cells (0.5°, contiguous US; loader `scripts/edop/regionality/load_lbda.py`): `pmdi` as `real[]` of 2,026 June–August PMDI values (years 0–2025 CE; position year + 1; NULL before the cell's `first_year`; cells with data grow from 722 in year 0 to all by 1473), `first_year`, `geom`, `cell_geom`, `area_km2`. **Local database only until it is loaded to the server (`pg_dump -Fc -t temporal.lbda_climate`, `pg_restore`); it must be there before code that serves LBDA runs.**
+- `temporal.geda_climate`: 28,970 GEDA cells (0.5°, Eurasia; loader `scripts/edop/regionality/load_geda.py`): `scpdsi` as `real[]` of 1,021 June–August scPDSI z-scores (1000–2020 CE; array position = year − 999), `geom` (cell centre), `cell_geom` (cell box, the footprint test), `area_km2`. Local and server (loaded for the v1 alpha).
+- `temporal.lbda_climate`: 3,277 LBDA v3 cells (0.5°, contiguous US; loader `scripts/edop/regionality/load_lbda.py`): `pmdi` as `real[]` of 2,026 June–August PMDI values (years 0–2025 CE; position year + 1; NULL before the cell's `first_year`; cells with data grow from 722 in year 0 to all by 1473), `first_year`, `geom`, `cell_geom`, `area_km2`. Local and server (loaded for the v1 alpha).
 - Temperature fields (`tmp_dc_*`): stored as °C × 10 — always divide by 10 for display
 - PostGIS geometries: pass as WKT via `ST_GeomFromText()`, not EWKB hex (psycopg3 endian issue)
 - BasinATLAS NoData sentinel: `−9999` — mask before any analysis
@@ -523,7 +535,7 @@ python -m pytest tests/ -m engine              # one area; markers are set by pa
 python -m pytest tests/ -m "not ui"            # everything except the Playwright browser tests
 ```
 
-Area markers: `engine`, `ui` (Playwright), `sandbox`, `cdop`, `regionality` (incl. the signature regression baseline), `dashboard`, `lbda` (`tests/lbda`, run alone with `pytest -m lbda`), `whg`, `live`, `api` (the remaining `tests/test_*.py`). Full suite only at a merge gate (last run 2026-11-18: 957 passed, 21 skipped in about 9.5 minutes; the 21 skips are expected). The signature regression baseline (`tests/regionality/baseline.py`, `baseline_reference/`) allows added fields and fails on changed or removed ones; re-capture only at a stage boundary with Karl's approval (`scripts/edop/regionality/capture_baseline.py --force`). Tests need the local database, including `temporal.geda_climate`. The Dashboard's browser tests (`tests/dashboard/test_*_ui.py`, marked `ui`) start the app on port 8766 and add rows to the local `public.query_log`; the Dashboard's tests are in `tests/dashboard/`.
+Area markers: `engine`, `ui` (Playwright), `sandbox`, `cdop`, `regionality` (incl. the signature regression baseline), `dashboard`, `lbda` (`tests/lbda`, run alone with `pytest -m lbda`), `whg`, `live`, `api` (the remaining `tests/test_*.py`). Full suite only at a merge gate (last run 2026-12-05: 1110 passed, 61 skipped in about 11 minutes; the skips are the live-server tests). The signature regression baseline (`tests/regionality/baseline.py`, `baseline_reference/`) allows added fields and fails on changed or removed ones; re-capture only at a stage boundary with Karl's approval (`scripts/edop/regionality/capture_baseline.py --force`). Tests need the local database, including `temporal.geda_climate`. The Dashboard's browser tests (`tests/dashboard/test_*_ui.py`, marked `ui`) start the app on port 8766 and add rows to the local `public.query_log`; the Dashboard's tests are in `tests/dashboard/`.
 
 **Zero-tolerance rule: no FAILs, no unexplained warnings, ever.**
 - A failing test is either fixed immediately or deleted with an explanation of why it no longer applies.
