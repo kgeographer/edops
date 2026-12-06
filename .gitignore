@@ -71,6 +71,7 @@ docs/edop/*
 !docs/edop/_v1/**
 docs/edop/_v1/**/.DS_Store
 docs/edop/_v1/.DS_Store
+docs/edop/_v1/whgmodal/stephen_email_draft.md
 !docs/cdop/
 docs/cdop/*
 !docs/cdop/pilot/
