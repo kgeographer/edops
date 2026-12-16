@@ -1,0 +1,335 @@
+{
+ "name": "whgm_wo05_loci_fixture",
+ "collected": "2026-12-12",
+ "source": "https://dev.whgazetteer.org/atlas/ (Places search, default recipe: 100 best-scoring candidates, merge threshold 0.65); members read from the top cluster card for each search, coordinates are each hit's repr_point",
+ "caveats": [
+  "Clusters are WHG's current recipe output and may change.",
+  "Every member geometry arrived as a Point, including OSM boundary relations.",
+  "Buenos Aires deferred: an unfiltered search for 'buenos aires' does not bring the city into the 100 best-scoring candidates of 400 matches (Mexican settlements fill the slots; only Buenos Aires Province, wd:Q44754, appears, as a singleton). To add later with the search's country filter (AR) and place class P, once the dev site responds.",
+  "A Dijon control was attempted; the search stalled and was replaced by Bangor."
+ ],
+ "loci": [
+  {
+   "key": "porto",
+   "title": "Porto",
+   "setting": "estuary (Douro mouth)",
+   "search": "porto",
+   "matches": 130,
+   "spread_km": 1.53,
+   "members": [
+    {
+     "id": "wd:Q36433",
+     "lon": -8.610833,
+     "lat": 41.15,
+     "type": "Q13217644"
+    },
+    {
+     "id": "osm:n2986300166",
+     "lon": -8.61035,
+     "lat": 41.150219,
+     "type": "place=city"
+    },
+    {
+     "id": "ohm:n2108276797",
+     "lon": -8.613343,
+     "lat": 41.14662,
+     "type": "place=city"
+    },
+    {
+     "id": "gn:6458924",
+     "lon": -8.62672,
+     "lat": 41.15556,
+     "type": "A.ADM2"
+    },
+    {
+     "id": "gn:2735943",
+     "lon": -8.61097,
+     "lat": 41.1485,
+     "type": "P.PPLA"
+    }
+   ],
+   "other_clusters_in_results": [
+    "Bordeaux (5)",
+    "Bordeaux (1)",
+    "Puerto Rico (5)",
+    "Porto Velho (4)",
+    "Bordeaux-3 (3)"
+   ]
+  },
+  {
+   "key": "hamburg",
+   "title": "Hamburg",
+   "setting": "estuary (Elbe, tidal)",
+   "search": "hamburg",
+   "matches": 270,
+   "spread_km": 4.37,
+   "members": [
+    {
+     "id": "wd:Q1055",
+     "lon": 9.941729,
+     "lat": 53.567288,
+     "type": "Q1221156"
+    },
+    {
+     "id": "gn:2911297",
+     "lon": 10,
+     "lat": 53.58333,
+     "type": "A.ADM1"
+    },
+    {
+     "id": "osm:n20833623",
+     "lon": 10.001316,
+     "lat": 53.550172,
+     "type": "place=city"
+    },
+    {
+     "id": "ohm:r2857112",
+     "lon": 9.941772,
+     "lat": 53.567182,
+     "type": "place=city"
+    },
+    {
+     "id": "ohm:r2857111",
+     "lon": 9.941772,
+     "lat": 53.567182,
+     "type": "place=city"
+    },
+    {
+     "id": "ohm:r2692829",
+     "lon": 9.941772,
+     "lat": 53.567182,
+     "type": "place=city"
+    },
+    {
+     "id": "ohm:n2118103724",
+     "lon": 9.993504,
+     "lat": 53.550733,
+     "type": "place=country"
+    },
+    {
+     "id": "ohm:n2118103723",
+     "lon": 9.993344,
+     "lat": 53.550727,
+     "type": "place=state"
+    },
+    {
+     "id": "gn:2911298",
+     "lon": 9.99302,
+     "lat": 53.55073,
+     "type": "P.PPLA"
+    },
+    {
+     "id": "osm:r62782",
+     "lon": 9.941729,
+     "lat": 53.567288,
+     "type": "boundary=administrative"
+    },
+    {
+     "id": "tgn:8721841",
+     "lon": 10.001389,
+     "lat": 53.565278,
+     "type": "getty-tgn:300008347"
+    }
+   ],
+   "other_clusters_in_results": [
+    "Hamburg, Freie und Hansestadt (4)",
+    "Hamburg (2)",
+    "Hamburg (4)",
+    "Hamburg (4)",
+    "Hamburg (4)"
+   ]
+  },
+  {
+   "key": "pittsburgh",
+   "title": "Pittsburgh",
+   "setting": "confluence (Allegheny, Monongahela -> Ohio)",
+   "search": "pittsburgh",
+   "matches": 133,
+   "spread_km": 2.54,
+   "members": [
+    {
+     "id": "wd:Q1342",
+     "lon": -80,
+     "lat": 40.441667,
+     "type": "Q21010817"
+    },
+    {
+     "id": "tgn:7013927",
+     "lon": -79.9833,
+     "lat": 40.4333,
+     "type": "getty-tgn:300008347"
+    },
+    {
+     "id": "osm:n34184938",
+     "lon": -80.002567,
+     "lat": 40.440697,
+     "type": "place=city"
+    },
+    {
+     "id": "gn:5206379",
+     "lon": -79.99589,
+     "lat": 40.44062,
+     "type": "P.PPLA2"
+    },
+    {
+     "id": "whg:1358:13",
+     "lon": -79.989971,
+     "lat": 40.439871
+    },
+    {
+     "id": "osm:r188553",
+     "lon": -79.976814,
+     "lat": 40.431379,
+     "type": "boundary=administrative"
+    },
+    {
+     "id": "ohm:n2093450344",
+     "lon": -80.003859,
+     "lat": 40.441376,
+     "type": "place=city"
+    }
+   ],
+   "other_clusters_in_results": [
+    "Pittsburgh, PA Metro Area (2)",
+    "Pittsburgh (4)",
+    "East Pittsburgh (4)",
+    "East Pittsburgh (1)",
+    "New Pittsburgh (4)"
+   ]
+  },
+  {
+   "key": "koblenz",
+   "title": "Koblenz",
+   "setting": "confluence (Moselle, Rhine)",
+   "search": "koblenz",
+   "matches": 116,
+   "spread_km": 2.57,
+   "members": [
+    {
+     "id": "wd:Q3104",
+     "lon": 7.576916,
+     "lat": 50.34635,
+     "type": "Q1549591"
+    },
+    {
+     "id": "gn:2886946",
+     "lon": 7.57883,
+     "lat": 50.35357,
+     "type": "P.PPLA3"
+    },
+    {
+     "id": "osm:r62512",
+     "lon": 7.58401,
+     "lat": 50.346249,
+     "type": "boundary=administrative"
+    },
+    {
+     "id": "osm:n240102654",
+     "lon": 7.594395,
+     "lat": 50.353328,
+     "type": "place=city"
+    },
+    {
+     "id": "ohm:n2093449559",
+     "lon": 7.595885,
+     "lat": 50.358468,
+     "type": "place=city"
+    },
+    {
+     "id": "pl:108903",
+     "lon": 7.599486,
+     "lat": 50.356728,
+     "type": "settlement"
+    },
+    {
+     "id": "wd:Q2205919",
+     "lon": 7.585528,
+     "lat": 50.368806,
+     "type": "Q2772772"
+    }
+   ],
+   "other_clusters_in_results": [
+    "Koblenz (5)",
+    "Koblenz (4)",
+    "Koblenz, Forst (3)",
+    "Koblenz (2)",
+    "Koblenz (2)"
+   ]
+  },
+  {
+   "key": "khartoum",
+   "title": "Khartoum",
+   "setting": "confluence (White and Blue Nile)",
+   "search": "khartoum",
+   "matches": 91,
+   "spread_km": 12.15,
+   "members": [
+    {
+     "id": "wd:Q1963",
+     "lon": 32.52654,
+     "lat": 15.60308,
+     "type": "Q515"
+    },
+    {
+     "id": "osm:r3851428",
+     "lon": 32.573898,
+     "lat": 15.50383,
+     "type": "boundary=administrative"
+    },
+    {
+     "id": "osm:n27565117",
+     "lon": 32.534912,
+     "lat": 15.563597,
+     "type": "place=city"
+    },
+    {
+     "id": "gn:379252",
+     "lon": 32.53241,
+     "lat": 15.55177,
+     "type": "P.PPLC"
+    },
+    {
+     "id": "tgn:7001619",
+     "lon": 32.5333,
+     "lat": 15.55,
+     "type": "getty-tgn:300008347"
+    },
+    {
+     "id": "whg:1467:2457",
+     "lon": 32.536353,
+     "lat": 15.572527,
+     "type": "Settlement"
+    }
+   ],
+   "other_clusters_in_results": [
+    "Khartoum (5)",
+    "Khartoum (4)",
+    "بحري (4)",
+    "Khartoum (3)",
+    "Khartoum (3)"
+   ]
+  },
+  {
+   "key": "bangor",
+   "title": "Bangor (Bangor-on-Dee)",
+   "setting": "control: river town, not at a mouth or confluence",
+   "search": "WHG record 81850",
+   "spread_km": 0.0,
+   "members": [
+    {
+     "id": "whg:81850",
+     "lon": -2.91119,
+     "lat": 53.0035,
+     "type": null
+    },
+    {
+     "id": "wd:Q3404531",
+     "lon": -2.91119,
+     "lat": 53.0035,
+     "type": null
+    }
+   ],
+   "note": "Coordinates from the plan WHG sent to EDOPS (span_km 0); both members share one point."
+  }
+ ]
+}
