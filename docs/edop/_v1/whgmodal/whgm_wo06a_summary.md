@@ -12,9 +12,9 @@
 - **Templates v27;** v26 kept.
 - **Deploy checklist** written (`docs/edop/_deploys/whgm_loci_alpha_deploy.md`). No database step.
 
-## Not done
+## Deployed
 
-- Item 7 (docs, Swagger and the nginx POST check on the alpha) waits for the merge of `loci` into `v1` and the deploy.
+- Item 7, 17 Dec: on the alpha at `b36335d`. The POST passes through nginx uncached, WHG's GET calls work at v27, and the POST is in Swagger and the API guide. Smoke tests 40 passed.
 
 ## Gate
 
@@ -22,7 +22,7 @@
   - the WHG tab's pill count (11 against 10);
   - the Dashboard's spinner test, a 30 s wait that ran out under the suite's load. It is unrelated to this work, passed three times alone, and its wait is now 60 s like the test's others.
 - Otherwise 1139 passed and 61 skipped (live-server tests) in each run. A full run is due at the merge into `v1`.
-- Karl chose the item 2 wording and saw Koblenz on the WHG tab. To come, after the deploy: the POST form in the docs and Swagger on the alpha, and Koblenz posted through nginx.
+- Karl chose the item 2 wording and saw Koblenz on the WHG tab. After the deploy he checked the WHG tab and the examples page on the alpha.
 
 ## Needs attention
 
