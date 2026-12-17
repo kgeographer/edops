@@ -13,7 +13,7 @@ Session-by-session detail lives in `logs/session_log_YYYYMMDD.md`. Git commit no
 - `docs/edop/demo/DEMO_tracker.md` — frozen reference (DEMO closed 2026-07-18)
 - `docs/design/deferred_items_register.md` — cross-phase parked items
 - `docs/{cdop|edop}/{phase}/wo{nn}_findings.md` — per-WO findings
-- **Latest phase — whgmodal (the public profile route for WHG; since 2026-12-01; WO-04 closed 2026-12-05):** `docs/edop/_v1/whgmodal/` (files `whgm_wo0N_*`; scripts in `scripts/edop/whgmodal/`). **Start with `whgm_wo04_summary.md`**; each WO has a spec, `_summary.md` and `_results.md`. Work is on `v1`. Detail: `logs/session_log_2026120{1,2,3,4,5}.md`.
+- **Latest phase — whgmodal (the public profile route for WHG; since 2026-12-01; WO-06a closed 2026-12-16):** `docs/edop/_v1/whgmodal/` (files `whgm_wo0N_*`; scripts in `scripts/edop/whgmodal/`). **Start with `whgm_wo06a_summary.md`**, then `whgm_wo06_summary.md`, `whgm_wo05_summary.md` and `whgm_wo05_cc_assessment.md` (locus queries); each WO has a spec, `_summary.md` and `_results.md`. Work is on `v1`. Detail: `logs/session_log_2026120{1,2,3,4,5}.md`, `logs/session_log_20261216.md`.
 - **Active phase — Regionality:** `docs/edop/_v1/regionality/` (files prefixed `reg_`; scripts, notebooks and tests under `regionality/` subfolders). **Start with `reg_post-wo05-cc.md` (status after WO-05) and `reg_wo06_summary.md` / `reg_wo06_summary02.md`**; per-WO records are `reg_wo0{4,5,6,7,8}_results.md` and `_summary.md`, each ending in a "Needs attention" list. **LBDA (WO-07, WO-08) closed 2026-11-20: start with `reg_wo08_summary.md` and `reg_wo07_summary.md`.**
 - **Active phase — Dashboard (design begun 2026-11-14, build since 2026-11-15; WO-01 to WO-10 done; branch `dashboard`, cut from `v1`):** `docs/edop/_v1/dashboard/` — **read `pre-design_notes_cc.md` there first** (the brief for the design sessions with Fable; Karl's voice), then `dash_wo10_summary.md` (the latest work order; each `dash_wo0N_*` has a spec, a `_summary.md` and a `_results.md` ending in a needs-attention list; Fable drafts the specs; no tracker yet); sibling `dashboard/` dirs under `docs/design/`, `notebooks/edop/`, `output/edop/`, `scripts/edop/`, `tests/` — **design material and WO-02 results: start with `docs/design/dashboard/wo02_summary.md`**
 
@@ -70,17 +70,24 @@ Research framing: `documentation/EDOP_summary_v04.md`
 ## Current work
 
 **Profile route for WHG: live (2026-12-05).** `/api/profile` on the v1 alpha is called by WHG's invitation-only v4 beta, so
-**the alpha now has an outside consumer**: treat response shape changes, restarts and deploys with that in mind. WO-04 added the
-Level 6 profile store (schema `profile`, local and server; the route falls back to live computation and says so in
-`store_fallback` / `store_built`; first request on the server about 0.34 s median). Rebuild the store after any change to the
-signature, the engine's status rule or the source tables
-(`python -m scripts.edop.whgmodal.whgm_wo04_build_store`, about 40 min), then reload it on the server. Unlisted example calls:
-`/static/profile-examples.html`. Alpha at `4c6c0e3`.
+**the alpha has an outside consumer**: treat response shape changes, restarts and deploys with that in mind. GET takes one point;
+WO-04 added the Level 6 profile store (schema `profile`; the route falls back to live computation and says so in `store_fallback` /
+`store_built`). Rebuild the store after any change to the signature, the engine's status rule or the source tables
+(`python -m scripts.edop.whgmodal.whgm_wo04_build_store`, about 40 min), then reload it on the server.
 
-**Next:** nothing is under way. Candidates: the Level 8 profile test (a Level 8 request now gets the Level 6 parent's profile; note at
-the end of `whgm_wo04_results.md`); template wording sign-off (pending); WHG's feedback; the register's "Profile route" rows; the
-v1 deploy (about late January or February 2027). Working rule for work orders: step through items, write summary and results,
-pause before committing; Karl decides merges and deploys.
+**Locus profiles (WO-05 to WO-06a, 2026-12-16; merged into `v1`, not yet on the alpha).** **POST `/api/profile`** takes several
+points for one place (a WHG locus): the medoid's basin is profiled, points over 5 km from it or past 10 are set aside, other basins
+are named with their flow relation in a sentence at the end of Surroundings, and a `locus` block reports it all
+(`scripts/edop/whg/locus.py`). Templates are v27 (`docs/design/dashboard/profile_templates.md`). GET and POST profile calls are now
+written to `public.query_log`. Koblenz is an 11th stored sample (the WHG tab of Using EDOPS; rebuild it with
+`scripts/edop/whgmodal/whgm_wo06a_koblenz_record.py` when the templates change). Unlisted example calls:
+`/static/profile-examples.html`. Alpha still at `4c6c0e3`; `v1` at `38e2b76`, not pushed.
+
+**Next:** push `v1`, then the alpha deploy by `docs/edop/_deploys/whgm_loci_alpha_deploy.md` (no database step; docs build and copy,
+restart, cache purge, Koblenz posted through nginx, WHG's GET still working). Then the reply to Stephen: the POST form, a point limit
+from his recipe, and restricting loci to settlements (P and S; administrative points mislead). Other candidates: the Level 8 profile
+test; template wording sign-off; the register's "Profile route" rows; the v1 deploy (about late January or February 2027). Working
+rule for work orders: step through items, write summary and results, pause before committing; Karl decides merges and deploys.
 
 **Regionality (interim stop 2026-11-14).** Done on `regionality`, `registry` and `geda`, now inside `v1`. Goal: serve datasets without global coverage through a
 source registry. **Done:** `documentation/EDOPS_source_registry.yaml` (ten sources with LBDA, WO-07; the YAML is the only copy) read by
@@ -214,6 +221,7 @@ cut from `v1`) and are merged back into `v1` when accepted ("merge `X` back into
   deploying from a tag or a `release` branch so an accidental pull cannot ship unfinished work.
 - Commit, merge and push are separate asks. Tags: `v0.3`, `v0.4` (cutover marker), `v0.4.1` and `v0.4.2` (releases).
 - `whgmodal`, `riverfix`, `larder` (profile route work, December 2026): all inside `v1`; not used further.
+- `loci` (whgm WO-05 to WO-06a, 16 Dec): merged back into `v1` (`38e2b76`); not used further. `using` (Using EDOPS material, cut from `v1` 16 Dec): not merged. Keep each phase's material on its own branch; commit stragglers before starting new work.
 - Branches as of 2026-11-20: `main` (v0.4.2 and later `main` commits; untouched by v1 work), `v1` (trunk; holds the whole Dashboard phase since 2026-11-18, and is what the v1 alpha runs), `dashboard` (Dashboard phase; behind `v1` by the `lbda` merge until `v1` is merged into it; on origin), `lbda` (reg WO-07 and WO-08; merged back into `v1` 2026-11-20; local, not pushed), `regionality`, `registry`, `geda` (history; all on origin) and
   the `claude/…` remote seed-docs branch. Retired (everything real in them is in `main`): the earlier `dashboard`, `mapfix`, `mapfix2`,
   `042`, the `whg-profile` branches. Older cleanup list: `logs/branch_cleanup_20261025.txt`.
@@ -535,7 +543,7 @@ python -m pytest tests/ -m engine              # one area; markers are set by pa
 python -m pytest tests/ -m "not ui"            # everything except the Playwright browser tests
 ```
 
-Area markers: `engine`, `ui` (Playwright), `sandbox`, `cdop`, `regionality` (incl. the signature regression baseline), `dashboard`, `lbda` (`tests/lbda`, run alone with `pytest -m lbda`), `whg`, `live`, `api` (the remaining `tests/test_*.py`). Full suite only at a merge gate (last run 2026-12-05: 1110 passed, 61 skipped in about 11 minutes; the skips are the live-server tests). The signature regression baseline (`tests/regionality/baseline.py`, `baseline_reference/`) allows added fields and fails on changed or removed ones; re-capture only at a stage boundary with Karl's approval (`scripts/edop/regionality/capture_baseline.py --force`). Tests need the local database, including `temporal.geda_climate`. The Dashboard's browser tests (`tests/dashboard/test_*_ui.py`, marked `ui`) start the app on port 8766 and add rows to the local `public.query_log`; the Dashboard's tests are in `tests/dashboard/`.
+Area markers: `engine`, `ui` (Playwright), `sandbox`, `cdop`, `regionality` (incl. the signature regression baseline), `dashboard`, `lbda` (`tests/lbda`, run alone with `pytest -m lbda`), `whg`, `live`, `api` (the remaining `tests/test_*.py`). Full suite only at a merge gate (last run 2026-12-16, on `v1` after the `loci` merge: 1140 passed, 61 skipped in about 11 minutes; the skips are the live-server tests). Between gates, re-check failed tests on their own rather than re-running the whole suite. The signature regression baseline (`tests/regionality/baseline.py`, `baseline_reference/`) allows added fields and fails on changed or removed ones; re-capture only at a stage boundary with Karl's approval (`scripts/edop/regionality/capture_baseline.py --force`). Tests need the local database, including `temporal.geda_climate`. The Dashboard's browser tests (`tests/dashboard/test_*_ui.py`, marked `ui`) start the app on port 8766 and add rows to the local `public.query_log`; the Dashboard's tests are in `tests/dashboard/`.
 
 **Zero-tolerance rule: no FAILs, no unexplained warnings, ever.**
 - A failing test is either fixed immediately or deleted with an explanation of why it no longer applies.
