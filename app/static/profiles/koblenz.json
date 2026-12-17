@@ -1,0 +1,1377 @@
+{
+ "place": "Koblenz",
+ "slug": "koblenz",
+ "lat": 50.353328,
+ "lon": 7.594395,
+ "hybas_id": 2060420340,
+ "generated": "2026-12-17T02:00:56Z",
+ "template_version": 27,
+ "provenance": "profile_templates.md v27 (last commit 8fdf95c; edited since: yes); script wo04_fill.py (last commit 8fdf95c; edited since: yes); script wo06_rings.py (last commit 784f8b5; edited since: no); script wo07_rivers.py (last commit 04bdcac; edited since: no); script wo07_classes.py (last commit 7090f1c; edited since: no); script wo08_units.py (last commit 04bdcac; edited since: no)",
+ "no_basin": false,
+ "sections": [
+  {
+   "id": "S1",
+   "title": "Setting",
+   "filled": "Koblenz sits at about 75 m above sea level, in a basin that runs from about 63 m to 841 m. It lies in the Western European broadleaf forests ecoregion.",
+   "runs": [
+    {
+     "t": "Koblenz sits at about 75 m above sea level, in a basin that runs from about 63 m to 841 m. It lies in the "
+    },
+    {
+     "t": "Western European broadleaf forests",
+     "href": "https://www.oneearth.org/ecoregions/western-european-broadleaf-forests/"
+    },
+    {
+     "t": " ecoregion."
+    }
+   ],
+   "template": [
+    {
+     "type": "slot",
+     "slot": "name"
+    },
+    {
+     "type": "text",
+     "text": " sits at about "
+    },
+    {
+     "type": "slot",
+     "slot": "S1.1b"
+    },
+    {
+     "type": "text",
+     "text": " m above sea level, in a basin that runs from about "
+    },
+    {
+     "type": "slot",
+     "slot": "S1.5a"
+    },
+    {
+     "type": "text",
+     "text": " m to "
+    },
+    {
+     "type": "slot",
+     "slot": "S1.5b"
+    },
+    {
+     "type": "text",
+     "text": " m. It lies in the "
+    },
+    {
+     "type": "slot",
+     "slot": "S1.2a"
+    },
+    {
+     "type": "text",
+     "text": " ecoregion. "
+    },
+    {
+     "type": "text",
+     "text": " "
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Climate",
+   "filled": "Across the surrounding basin of about 11,589 km², rainfall averages about 737 mm a year, spread fairly evenly through the year. Temperatures there average 8.4 °C, from -0.4 °C in January to 16.9 °C in July. Its aridity index of 1.01 falls in the UNEP humid class. Compared with the six basins around it, its basin receives less precipitation than four, is cooler than all but one and is more arid than four.",
+   "runs": [
+    {
+     "t": "Across the surrounding basin of about 11,589 km², rainfall averages about 737 mm a year, spread fairly evenly through the year. Temperatures there average 8.4 °C, from -0.4 °C in January to 16.9 °C in July. Its aridity index of 1.01 falls in the UNEP humid class. Compared with the six basins around it, its basin receives less precipitation than four, is cooler than all but one and is more arid than four."
+    }
+   ],
+   "template": [
+    {
+     "type": "text",
+     "text": "Across the surrounding basin of about "
+    },
+    {
+     "type": "slot",
+     "slot": "S8.1a"
+    },
+    {
+     "type": "text",
+     "text": " km², rainfall averages about "
+    },
+    {
+     "type": "slot",
+     "slot": "S2.1a"
+    },
+    {
+     "type": "text",
+     "text": " mm a year, "
+    },
+    {
+     "type": "line",
+     "unit": "S2.1b",
+     "key": "S2.1b.even",
+     "raw": "spread fairly evenly through the year",
+     "vals": {
+      "month": "June"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ". Temperatures there average "
+    },
+    {
+     "type": "slot",
+     "slot": "S2.2a"
+    },
+    {
+     "type": "text",
+     "text": " °C, "
+    },
+    {
+     "type": "line",
+     "unit": "S2.2bc",
+     "key": "S2.2bc",
+     "raw": "from {lo_temp} °C in {lo_month} to {hi_temp} °C in {hi_month}",
+     "vals": {
+      "lo_temp": "-0.4",
+      "lo_month": "January",
+      "hi_temp": "16.9",
+      "hi_month": "July"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ". "
+    },
+    {
+     "type": "line",
+     "unit": "S2.4",
+     "key": "S2.4",
+     "raw": "Its aridity index of {ai} falls in the UNEP {class} class.",
+     "vals": {
+      "ai": "1.01",
+      "class": "humid"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S2.3",
+     "key": "S2.3.counts",
+     "raw": "Compared with the {m} basins around it, its basin {list}.",
+     "vals": {
+      "m": "six",
+      "list": "receives less precipitation than four, is cooler than all but one and is more arid than four"
+     },
+     "parts": [
+      {
+       "key": "S2.3.counts.item.precip",
+       "raw": "receives {cmp} precipitation than {k}",
+       "vals": {
+        "cmp": "less",
+        "k": "four"
+       },
+       "parts": [
+        {
+         "key": "cmp.precip.less",
+         "raw": "less",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S2.3.counts.item",
+       "raw": "is {cmp} than {k}",
+       "vals": {
+        "cmp": "cooler",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.temp.less",
+         "raw": "cooler",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S2.3.counts.item",
+       "raw": "is {cmp} than {k}",
+       "vals": {
+        "cmp": "more arid",
+        "k": "four"
+       },
+       "parts": [
+        {
+         "key": "cmp.aridity.less",
+         "raw": "more arid",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Water",
+   "filled": "Koblenz is on a river. The catchment above is 9.5 times the size of the local basin, in a somewhat different climate from it. The basin drains to the sea about 448 km beyond its outlet.",
+   "runs": [
+    {
+     "t": "Koblenz is on a river. The catchment above is 9.5 times the size of the local basin, in a somewhat different climate from it. The basin drains to the sea about 448 km beyond its outlet."
+    }
+   ],
+   "template": [
+    {
+     "type": "line",
+     "unit": "S3.1",
+     "key": "S3.1.unnamed_on",
+     "raw": "{name} is on a river.",
+     "vals": {
+      "name": "{name}",
+      "d": "1"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S3.2",
+     "key": "S3.2.local",
+     "raw": "The catchment above is {S3.2a} times the size of the local basin, in a somewhat different climate from it.",
+     "vals": {
+      "S3.2a": "9.5",
+      "S3.2b": "⟦S3.2b: class is Local-dominant: the built rule has no \"drier\" or \"cooler\" statement, only \"wetter\" for exogenous water⟧"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "text",
+     "text": " The basin drains "
+    },
+    {
+     "type": "line",
+     "unit": "S3.5",
+     "key": "S3.5.sea",
+     "raw": "to the sea about {km} km beyond its outlet",
+     "vals": {
+      "km": "448"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": "."
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "Land and geology",
+   "filled": "Across the basin, the land is sloping on average (a mean slope of 10.0%), with topsoil that averages 43% sand, 39% silt and 18% clay (USDA texture class: loam). The underlying rock is mostly siliciclastic sedimentary rocks. Karst outcrop covers up to about 4% of the basin.",
+   "runs": [
+    {
+     "t": "Across the basin, the land is sloping on average (a mean slope of 10.0%), with topsoil that averages 43% sand, 39% silt and 18% clay (USDA texture class: loam). The underlying rock is mostly siliciclastic sedimentary rocks. Karst outcrop covers up to about 4% of the basin."
+    }
+   ],
+   "template": [
+    {
+     "type": "text",
+     "text": "Across the basin, the land is "
+    },
+    {
+     "type": "line",
+     "unit": "S4.1a",
+     "key": "S4.1a",
+     "raw": "{class} on average (a mean slope of {pct}%)",
+     "vals": {
+      "class": "sloping",
+      "pct": "10.0"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ", with topsoil that averages "
+    },
+    {
+     "type": "line",
+     "unit": "S4.1b",
+     "key": "S4.1b.texture",
+     "raw": "{sand}% sand, {silt}% silt and {clay}% clay (USDA texture class: {texture})",
+     "vals": {
+      "sand": "43",
+      "silt": "39",
+      "clay": "18",
+      "texture": "loam"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ". The underlying rock is mostly "
+    },
+    {
+     "type": "slot",
+     "slot": "S4.2"
+    },
+    {
+     "type": "text",
+     "text": ". "
+    },
+    {
+     "type": "line",
+     "unit": "S4.3",
+     "key": "S4.3.karst",
+     "raw": "Karst outcrop covers up to about {k}% of the basin.",
+     "vals": {
+      "k": "4"
+     },
+     "parts": []
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "title": "Land cover around 2000",
+   "filled": "Around 2000, about 25% of the basin is cropland and 12% is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is tree cover, broadleaved, deciduous, closed, at about 19%. Its basin has more forest than all but one of the six basins around it.",
+   "runs": [
+    {
+     "t": "Around 2000, about 25% of the basin is cropland and 12% is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is tree cover, broadleaved, deciduous, closed, at about 19%. Its basin has more forest than all but one of the six basins around it."
+    }
+   ],
+   "template": [
+    {
+     "type": "text",
+     "text": "Around 2000, "
+    },
+    {
+     "type": "line",
+     "unit": "S5.1a",
+     "key": "S5.1a.some",
+     "raw": "about {value} of the basin is cropland",
+     "vals": {
+      "value": "25%"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " and "
+    },
+    {
+     "type": "line",
+     "unit": "S5.1b",
+     "key": "S5.1b.some",
+     "raw": "{value} is pasture",
+     "vals": {
+      "value": "12%"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": "; "
+    },
+    {
+     "type": "line",
+     "unit": "S5.1c",
+     "key": "S5.1c",
+     "raw": "in the GLC2000 land cover map, the commonest class other than cultivated land is {label}, at about {share}%",
+     "vals": {
+      "label": "tree cover, broadleaved, deciduous, closed",
+      "share": "19"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ". "
+    },
+    {
+     "type": "line",
+     "unit": "S5.2",
+     "key": "S5.2.allbutone",
+     "raw": "Its basin has {cmp} than all but one of the {m} basins around it.",
+     "vals": {
+      "cmp": "more forest",
+      "m": "six"
+     },
+     "parts": [
+      {
+       "key": "cmp.forest.more",
+       "raw": "more forest",
+       "vals": {},
+       "parts": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "title": "Surroundings",
+   "filled": "Koblenz's basin is one of seven that meet here. Three of them drain into it. It drains into one of them. Of the seven basins that meet here, it has the deepest water table. Some of the points given for Koblenz lie in one of the basins around it, whose water joins this basin's in the next basin downstream.",
+   "runs": [
+    {
+     "t": "Koblenz's basin is one of seven that meet here. Three of them drain into it. It drains into one of them. Of the seven basins that meet here, it has the deepest water table."
+    },
+    {
+     "t": " Some of the points given for Koblenz lie in one of the basins around it, whose water joins this basin's in the next basin downstream."
+    }
+   ],
+   "template": [
+    {
+     "type": "slot",
+     "slot": "name"
+    },
+    {
+     "type": "text",
+     "text": "'s basin is one of "
+    },
+    {
+     "type": "slot",
+     "slot": "S6.1a"
+    },
+    {
+     "type": "text",
+     "text": " that meet here. "
+    },
+    {
+     "type": "line",
+     "unit": "S6.2",
+     "key": "S6.2.in_some",
+     "raw": "{n} of them drain into it.",
+     "vals": {
+      "n": "three"
+     },
+     "parts": []
+    },
+    {
+     "type": "line",
+     "unit": "S6.2",
+     "key": "S6.2.out_one",
+     "raw": "It drains into one of them.",
+     "vals": {
+      "n": "one"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S6.5",
+     "key": "S6.5",
+     "raw": "Of the {n} basins that meet here, it has {list}.",
+     "vals": {
+      "n": "seven",
+      "list": "the deepest water table"
+     },
+     "parts": [
+      {
+       "key": "cmp.gwdepth.top",
+       "raw": "the deepest water table",
+       "vals": {},
+       "parts": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S6.locus",
+     "key": "locus.one",
+     "raw": "Some of the points given for {name} lie in one of the basins around it, {rel}.",
+     "vals": {
+      "name": "Koblenz",
+      "rel": "whose water joins this basin's in the next basin downstream"
+     },
+     "parts": [
+      {
+       "key": "locus.rel.same_next",
+       "raw": "whose water joins this basin's in the next basin downstream",
+       "vals": {},
+       "parts": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "title": "About these figures",
+   "filled": "The elevation and ecoregion under Setting are for Koblenz itself. The other figures describe the basin of about 11,589 km² that contains it, from global datasets. Elevation and distances are measured from the most central of the points given.",
+   "runs": [
+    {
+     "t": "The elevation and ecoregion under Setting are for Koblenz itself. The other figures describe the basin of about 11,589 km² that contains it, from global datasets. Elevation and distances are measured from the most central of the points given."
+    }
+   ],
+   "template": [
+    {
+     "type": "text",
+     "text": "The elevation and ecoregion under Setting are for "
+    },
+    {
+     "type": "slot",
+     "slot": "name"
+    },
+    {
+     "type": "text",
+     "text": " itself. The other figures describe the basin of about "
+    },
+    {
+     "type": "slot",
+     "slot": "S8.1a"
+    },
+    {
+     "type": "text",
+     "text": " km² that contains it, from global datasets. "
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S8.point",
+     "key": "S8.point.locus",
+     "raw": "Elevation and distances are measured from the most central of the points given.",
+     "vals": {},
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    }
+   ]
+  }
+ ],
+ "monthly": {
+  "scope": "basin",
+  "level": 6,
+  "source": "BasinATLAS monthly climatology",
+  "precip_mm": [
+   62.0,
+   50.0,
+   54.0,
+   48.0,
+   64.0,
+   71.0,
+   70.0,
+   70.0,
+   60.0,
+   57.0,
+   61.0,
+   70.0
+  ],
+  "temp_c": [
+   -0.4,
+   0.8,
+   4.1,
+   8.0,
+   12.0,
+   15.4,
+   16.9,
+   16.4,
+   13.7,
+   9.0,
+   4.0,
+   1.0
+  ]
+ },
+ "buttons_title": "Buttons",
+ "buttons": [
+  {
+   "id": "S9.3",
+   "label": "Profile as JSON",
+   "url": "/static/profiles/response/koblenz.json",
+   "target": "_blank"
+  },
+  {
+   "id": "signature",
+   "label": "Full signature (JSON)",
+   "url": "/api/signature?scope=basin&level=6&lat=50.353328&lon=7.594395",
+   "target": "_blank"
+  },
+  {
+   "id": "S9.2",
+   "label": "Ecoregion on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Western_European_broadleaf_forests",
+   "target": "_blank"
+  }
+ ],
+ "units": {
+  "S1.2a": {
+   "scope": "point",
+   "ok": true,
+   "text": "Western European broadleaf forests",
+   "why": null,
+   "na": false,
+   "note": "the ecoregion at the point",
+   "lines": []
+  },
+  "S1.2c": {
+   "scope": "point",
+   "ok": true,
+   "text": "",
+   "why": null,
+   "na": false,
+   "note": "point and basin ecoregions agree",
+   "lines": []
+  },
+  "S1.1b": {
+   "scope": "point",
+   "ok": true,
+   "text": "75",
+   "why": null,
+   "na": false,
+   "note": "mapzen, 30 m, via opentopodata",
+   "lines": []
+  },
+  "S1.5a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "63",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S1.5b": {
+   "scope": "basin",
+   "ok": true,
+   "text": "841",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S2.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "737",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S2.2a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "8.4",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S2.2bc": {
+   "scope": "basin",
+   "ok": true,
+   "text": "from -0.4 °C in January to 16.9 °C in July",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S2.2bc",
+     "raw": "from {lo_temp} °C in {lo_month} to {hi_temp} °C in {hi_month}",
+     "vals": {
+      "lo_temp": "-0.4",
+      "lo_month": "January",
+      "hi_temp": "16.9",
+      "hi_month": "July"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.2a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "9.5",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S3.2b": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "class is Local-dominant: the built rule has no \"drier\" or \"cooler\" statement, only \"wetter\" for exogenous water",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S3.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "The catchment above is 9.5 times the size of the local basin, in a somewhat different climate from it.",
+   "why": null,
+   "na": false,
+   "note": "class Local-dominant",
+   "lines": [
+    {
+     "key": "S3.2.local",
+     "raw": "The catchment above is {S3.2a} times the size of the local basin, in a somewhat different climate from it.",
+     "vals": {
+      "S3.2a": "9.5",
+      "S3.2b": "⟦S3.2b: class is Local-dominant: the built rule has no \"drier\" or \"cooler\" statement, only \"wetter\" for exogenous water⟧"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.5": {
+   "scope": "basin",
+   "ok": true,
+   "text": "to the sea about 448 km beyond its outlet",
+   "why": null,
+   "na": false,
+   "note": "endo=0",
+   "lines": [
+    {
+     "key": "S3.5.sea",
+     "raw": "to the sea about {km} km beyond its outlet",
+     "vals": {
+      "km": "448"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S4.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "siliciclastic sedimentary rocks",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S5.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "about 25% of the basin is cropland",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S5.1a.some",
+     "raw": "about {value} of the basin is cropland",
+     "vals": {
+      "value": "25%"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S5.1b": {
+   "scope": "basin",
+   "ok": true,
+   "text": "12% is pasture",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S5.1b.some",
+     "raw": "{value} is pasture",
+     "vals": {
+      "value": "12%"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.1": {
+   "scope": "point",
+   "ok": true,
+   "text": "{name} is on a river.",
+   "why": null,
+   "na": false,
+   "note": "tier 2: class 3 reach 20366037, 0.5 km, 1812.4 m3/s; no name (nearest line: Rhine, 0.1 km)",
+   "lines": [
+    {
+     "key": "S3.1.unnamed_on",
+     "raw": "{name} is on a river.",
+     "vals": {
+      "name": "{name}",
+      "d": "1"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.3": {
+   "scope": "point",
+   "ok": false,
+   "text": null,
+   "why": "no reach within 50 km that is 2 classes above the largest in the own basin (class 3)",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S8.osm": {
+   "scope": "point",
+   "ok": false,
+   "text": null,
+   "why": "no river name is shown, so no OpenStreetMap credit",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S4.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "sloping on average (a mean slope of 10.0%)",
+   "why": null,
+   "na": false,
+   "note": "mean slope 5.7 degrees = 9.98%; the 0.1 degree storage step straddles a class boundary",
+   "lines": [
+    {
+     "key": "S4.1a",
+     "raw": "{class} on average (a mean slope of {pct}%)",
+     "vals": {
+      "class": "sloping",
+      "pct": "10.0"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S4.1b": {
+   "scope": "basin",
+   "ok": true,
+   "text": "43% sand, 39% silt and 18% clay (USDA texture class: loam)",
+   "why": null,
+   "na": false,
+   "note": "raw 42/39/18, total 99; normalised to 100; USDA class loam",
+   "lines": [
+    {
+     "key": "S4.1b.texture",
+     "raw": "{sand}% sand, {silt}% silt and {clay}% clay (USDA texture class: {texture})",
+     "vals": {
+      "sand": "43",
+      "silt": "39",
+      "clay": "18",
+      "texture": "loam"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S4.3": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Karst outcrop covers up to about 4% of the basin.",
+   "why": null,
+   "na": false,
+   "note": "karst 4, permafrost 0",
+   "lines": [
+    {
+     "key": "S4.3.karst",
+     "raw": "Karst outcrop covers up to about {k}% of the basin.",
+     "vals": {
+      "k": "4"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S5.1c": {
+   "scope": "basin",
+   "ok": true,
+   "text": "in the GLC2000 land cover map, the commonest class other than cultivated land is tree cover, broadleaved, deciduous, closed, at about 19%",
+   "why": null,
+   "na": false,
+   "note": "GLC2000 largest class: Cultivated and managed areas 57%; largest other than cultivated: Tree cover, broadleaved, deciduous, closed 19%",
+   "lines": [
+    {
+     "key": "S5.1c",
+     "raw": "in the GLC2000 land cover map, the commonest class other than cultivated land is {label}, at about {share}%",
+     "vals": {
+      "label": "tree cover, broadleaved, deciduous, closed",
+      "share": "19"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S2.4": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Its aridity index of 1.01 falls in the UNEP humid class.",
+   "why": null,
+   "na": false,
+   "note": "index x 100 = 101",
+   "lines": [
+    {
+     "key": "S2.4",
+     "raw": "Its aridity index of {ai} falls in the UNEP {class} class.",
+     "vals": {
+      "ai": "1.01",
+      "class": "humid"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.4": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "no lakes and no wetlands recorded (lakes 0.0% (HydroLAKES), wetlands 0% (GLWD group 2: classes 4 to 12))",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S1.4": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "no other ecoregion covers 10% of the basin or more",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S2.1b": {
+   "scope": "basin",
+   "ok": true,
+   "text": "spread fairly evenly through the year",
+   "why": null,
+   "na": false,
+   "note": "concentration 0.05 (even); wettest month June (71 mm)",
+   "lines": [
+    {
+     "key": "S2.1b.even",
+     "raw": "spread fairly evenly through the year",
+     "vals": {
+      "month": "June"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S6.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "seven",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S6.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Three of them drain into it. It drains into one of them.",
+   "why": null,
+   "na": false,
+   "note": "in 3, out 1",
+   "lines": [
+    {
+     "key": "S6.2.in_some",
+     "raw": "{n} of them drain into it.",
+     "vals": {
+      "n": "three"
+     },
+     "parts": []
+    },
+    {
+     "key": "S6.2.out_one",
+     "raw": "It drains into one of them.",
+     "vals": {
+      "n": "one"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S2.3": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Compared with the six basins around it, its basin receives less precipitation than four, is cooler than all but one and is more arid than four.",
+   "why": null,
+   "na": false,
+   "note": "counts: precip less, temp less, aridity less",
+   "lines": [
+    {
+     "key": "S2.3.counts",
+     "raw": "Compared with the {m} basins around it, its basin {list}.",
+     "vals": {
+      "m": "six",
+      "list": "receives less precipitation than four, is cooler than all but one and is more arid than four"
+     },
+     "parts": [
+      {
+       "key": "S2.3.counts.item.precip",
+       "raw": "receives {cmp} precipitation than {k}",
+       "vals": {
+        "cmp": "less",
+        "k": "four"
+       },
+       "parts": [
+        {
+         "key": "cmp.precip.less",
+         "raw": "less",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S2.3.counts.item",
+       "raw": "is {cmp} than {k}",
+       "vals": {
+        "cmp": "cooler",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.temp.less",
+         "raw": "cooler",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S2.3.counts.item",
+       "raw": "is {cmp} than {k}",
+       "vals": {
+        "cmp": "more arid",
+        "k": "four"
+       },
+       "parts": [
+        {
+         "key": "cmp.aridity.less",
+         "raw": "more arid",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S5.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Its basin has more forest than all but one of the six basins around it.",
+   "why": null,
+   "na": false,
+   "note": "allbutone: forest more | not stated: cropland more than three of six, not more than half; pasture more than three of six, not more than half",
+   "lines": [
+    {
+     "key": "S5.2.allbutone",
+     "raw": "Its basin has {cmp} than all but one of the {m} basins around it.",
+     "vals": {
+      "cmp": "more forest",
+      "m": "six"
+     },
+     "parts": [
+      {
+       "key": "cmp.forest.more",
+       "raw": "more forest",
+       "vals": {},
+       "parts": []
+      }
+     ]
+    }
+   ]
+  },
+  "S6.3": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "no measure on which all, or all but one of, the 2 basins across its divides lie on one side",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S6.5": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Of the seven basins that meet here, it has the deepest water table.",
+   "why": null,
+   "na": false,
+   "note": "gwdepth top",
+   "lines": [
+    {
+     "key": "S6.5",
+     "raw": "Of the {n} basins that meet here, it has {list}.",
+     "vals": {
+      "n": "seven",
+      "list": "the deepest water table"
+     },
+     "parts": [
+      {
+       "key": "cmp.gwdepth.top",
+       "raw": "the deepest water table",
+       "vals": {},
+       "parts": []
+      }
+     ]
+    }
+   ]
+  },
+  "S6.ring": {
+   "scope": "basin",
+   "ok": true,
+   "text": "",
+   "why": null,
+   "na": false,
+   "note": "6 neighbours; areas km2 core 11,589, neighbours 2,780 to 44,776; the core is neither the smallest nor the largest by area; left out of the sentences: population density less than 4 of 6, human footprint less than 3 of 6",
+   "lines": []
+  },
+  "S7.3": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "the nearest edge of the basin is not the seacoast (optional part not stated)",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S7.2": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "basin does not touch the sea (optional part not stated)",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S8.3": {
+   "scope": "point",
+   "ok": false,
+   "text": null,
+   "why": "the point is inside a basin",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S8.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "11,589",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S8.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "3 measures are zero here and so have no percentile: Permafrost extent, Wetland extent group 1, Wetland extent group 2.",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S8.2",
+     "raw": "{parts}.",
+     "vals": {
+      "parts": "3 measures are zero here and so have no percentile: Permafrost extent, Wetland extent group 1, Wetland extent group 2"
+     },
+     "parts": [
+      {
+       "key": "S8.2.zero",
+       "raw": "{n} measures are zero here and so have no percentile: {list}",
+       "vals": {
+        "n": "3",
+        "list": "Permafrost extent, Wetland extent group 1, Wetland extent group 2"
+       },
+       "parts": []
+      }
+     ]
+    }
+   ]
+  },
+  "S9.2": {
+   "scope": "point",
+   "ok": true,
+   "text": "https://en.wikipedia.org/wiki/Western_European_broadleaf_forests",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S9.4": {
+   "scope": "point",
+   "ok": true,
+   "text": "https://www.oneearth.org/ecoregions/western-european-broadleaf-forests/",
+   "why": null,
+   "na": false,
+   "note": "the OneEarth page; the profile page links the ecoregion name to it, in a new tab",
+   "lines": []
+  },
+  "S8.point": {
+   "scope": "point",
+   "ok": true,
+   "text": "Elevation and distances are measured from the most central of the points given.",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S8.point.locus",
+     "raw": "Elevation and distances are measured from the most central of the points given.",
+     "vals": {},
+     "parts": []
+    }
+   ]
+  },
+  "S6.locus": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Some of the points given for Koblenz lie in one of the basins around it, whose water joins this basin's in the next basin downstream.",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "locus.one",
+     "raw": "Some of the points given for {name} lie in one of the basins around it, {rel}.",
+     "vals": {
+      "name": "Koblenz",
+      "rel": "whose water joins this basin's in the next basin downstream"
+     },
+     "parts": [
+      {
+       "key": "locus.rel.same_next",
+       "raw": "whose water joins this basin's in the next basin downstream",
+       "vals": {},
+       "parts": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "notes": [
+  "S1.2a: the ecoregion at the point",
+  "S1.2c: point and basin ecoregions agree",
+  "S1.1b: mapzen, 30 m, via opentopodata",
+  "S3.2: class Local-dominant",
+  "S3.5: endo=0",
+  "S3.1: tier 2: class 3 reach 20366037, 0.5 km, 1812.4 m3/s; no name (nearest line: Rhine, 0.1 km)",
+  "S4.1a: mean slope 5.7 degrees = 9.98%; the 0.1 degree storage step straddles a class boundary",
+  "S4.1b: raw 42/39/18, total 99; normalised to 100; USDA class loam",
+  "S4.3: karst 4, permafrost 0",
+  "S5.1c: GLC2000 largest class: Cultivated and managed areas 57%; largest other than cultivated: Tree cover, broadleaved, deciduous, closed 19%",
+  "S2.4: index x 100 = 101",
+  "S2.1b: concentration 0.05 (even); wettest month June (71 mm)",
+  "S6.2: in 3, out 1",
+  "S2.3: counts: precip less, temp less, aridity less",
+  "S5.2: allbutone: forest more | not stated: cropland more than three of six, not more than half; pasture more than three of six, not more than half",
+  "S6.5: gwdepth top",
+  "S6.ring: 6 neighbours; areas km2 core 11,589, neighbours 2,780 to 44,776; the core is neither the smallest nor the largest by area; left out of the sentences: population density less than 4 of 6, human footprint less than 3 of 6",
+  "S9.4: the OneEarth page; the profile page links the ecoregion name to it, in a new tab",
+  "S3.3: not applicable (no reach within 50 km that is 2 classes above the largest in the own basin (class 3))",
+  "S8.osm: not applicable (no river name is shown, so no OpenStreetMap credit)",
+  "S3.4: not applicable (no lakes and no wetlands recorded (lakes 0.0% (HydroLAKES), wetlands 0% (GLWD group 2: classes 4 to 12)))",
+  "S1.4: not applicable (no other ecoregion covers 10% of the basin or more)",
+  "S6.3: not applicable (no measure on which all, or all but one of, the 2 basins across its divides lie on one side)",
+  "S7.3: not applicable (the nearest edge of the basin is not the seacoast (optional part not stated))",
+  "S7.2: not applicable (basin does not touch the sea (optional part not stated))",
+  "S8.3: not applicable (the point is inside a basin)",
+  "S6.locus: 2060420240 (same, same next basin, 4 points)"
+ ],
+ "locus": {
+  "points_received": 7,
+  "points_distinct": 7,
+  "medoid": {
+   "lon": 7.594395,
+   "lat": 50.353328,
+   "hybas_id": 2060420340
+  },
+  "points_used": [
+   {
+    "lon": 7.594395,
+    "lat": 50.353328,
+    "km": 0.0,
+    "hybas_id": 2060420340
+   },
+   {
+    "lon": 7.599486,
+    "lat": 50.356728,
+    "km": 0.52,
+    "hybas_id": 2060420340
+   },
+   {
+    "lon": 7.595885,
+    "lat": 50.358468,
+    "km": 0.58,
+    "hybas_id": 2060420240
+   },
+   {
+    "lon": 7.58401,
+    "lat": 50.346249,
+    "km": 1.08,
+    "hybas_id": 2060420340
+   },
+   {
+    "lon": 7.57883,
+    "lat": 50.35357,
+    "km": 1.11,
+    "hybas_id": 2060420240
+   },
+   {
+    "lon": 7.576916,
+    "lat": 50.34635,
+    "km": 1.47,
+    "hybas_id": 2060420240
+   },
+   {
+    "lon": 7.585528,
+    "lat": 50.368806,
+    "km": 1.83,
+    "hybas_id": 2060420240
+   }
+  ],
+  "points_set_aside": [],
+  "other_basins": [
+   {
+    "hybas_id": 2060420240,
+    "points": 4,
+    "relation": "same",
+    "same_next_basin": true
+   }
+  ]
+ }
+}

@@ -185,6 +185,19 @@ def nameless(on=True):
         _NAMELESS.reset(token)
 
 
+_LOCUS = contextvars.ContextVar('wo04_locus', default=False)
+
+
+@contextlib.contextmanager
+def locus_points(on=True):
+    """Inside the block the profile is for several points (POST /api/profile): S8 uses `S8.point.locus` where the template has it."""
+    token = _LOCUS.set(bool(on))
+    try:
+        yield
+    finally:
+        _LOCUS.reset(token)
+
+
 def resolve_key(key):
     """The template key to use for `key`: its `.noname` variant when there is no name and the template has one."""
     return key + NONAME if _NAMELESS.get() and (key + NONAME) in templates()['text'] else key
@@ -573,7 +586,8 @@ def _fill_units(F):
         oe = (F['oe_slug_pt'] or F['oe_slug']) if A and F['pt_eco_id'] is not None else F['oe_slug']
         U['S9.4'] = ok(f'https://www.oneearth.org/ecoregions/{oe}/', 'the OneEarth page; the profile page links the ecoregion name to it, in a new tab') if oe else no('no OneEarth page for this ecoregion; no link')
     if has('S8.point'):   # WO-09 item 6: where the point comes from, whenever an elevation or a distance is stated
-        U['S8.point'] = ok(fmt('S8.point', {})) if any(U.get(k, {}).get('ok') for k in ('S1.1b', 'S3.1', 'S3.3')) else no('no point elevation or distance stated', na=True)
+        point_key = 'S8.point.locus' if _LOCUS.get() and has('S8.point.locus') else 'S8.point'
+        U['S8.point'] = ok(fmt(point_key, {})) if any(U.get(k, {}).get('ok') for k in ('S1.1b', 'S3.1', 'S3.3')) else no('no point elevation or distance stated', na=True)
     return U
 
 

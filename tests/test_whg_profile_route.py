@@ -23,7 +23,7 @@ from scripts.edop.whg import wo07_rivers as RV
 
 DIR = Path(__file__).resolve().parents[1] / "app" / "static" / "profiles"
 STORED = {p["slug"]: json.loads((DIR / f"{p['slug']}.json").read_text()) for p in json.loads((DIR / "index.json").read_text())}
-WITH_BASIN = sorted(s for s, r in STORED.items() if not r["no_basin"])
+WITH_BASIN = sorted(s for s, r in STORED.items() if not r["no_basin"] and "locus" not in r)   # a locus record (POST) differs from GET by design
 client = TestClient(app)
 
 

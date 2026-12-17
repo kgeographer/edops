@@ -6,7 +6,7 @@ This file is the product of the WO-04 to WO-07 work: the wording of the Environm
 
 **Every change is recorded.** Whoever edits this file (Karl, Opus or Claude Code) raises `Version:` by one and adds a line to Changes: `- vN | date | who | what and why`. The generator will not run if the newest line in Changes does not match `Version:`. Each generated file states the version, the last commit of this file, and whether it has been edited since.
 
-Version: 26
+Version: 27
 
 ## Changes
 
@@ -15,6 +15,7 @@ Version: 26
 - v3 | 2026-11-05 | CC | Two lines added, no other wording changed: `S3.2.undetermined` (empty, like endorheic; the sixth class of the Analysis tab's rule, a basin whose upstream area is under 500 km², where the rule makes no comparison) and `label.upstream` (readable names in the S8.2 lists, from the variable catalog; an upstream measure reads "Karst area (upstream)").
 - v4 | 2026-11-07 | CC | Water wording checked against the Analysis rule's classes over 306 sample basins (WO-05 item 2, `wo05_results.md`). New `S3.2.headwater`, used for the uniform and local classes when no other basin drains into this one (area ratio 1.05 or less; 118 of 181 such basins): "uniform" had said "1.0 times the size ... with much the same climate", which compares a basin with itself. `S3.2.local` rewritten: it had said "most of the water passing here falls locally", but 43 of 46 sample basins in the class have an upstream catchment over twice the local basin, and the class is the rule's residual. New `S3.2.coastal_large`, used when a coastal-terminal basin has an area ratio over 2: the rule tests only distance to the sea, so "little water arrives from upstream" is not safe there; `S3.2.coastal` unchanged otherwise. `S3.5.sea` and `S3.5.inland` reworded ("beyond its outlet") because "downstream of the basin" repeated the subject. Exogenous, endorheic and undetermined unchanged. Needs the script rule for the headwater and coastal_large switches (wo04_fill.py).
 - v5 | 2026-11-07 | CC | Ring comparison wording (WO-06), from Opus's draft in `wo06_basin-rings-comparisons.md` with these changes: `S6.2` (one line) is replaced by `S6.2.in_none`, `S6.2.in_one`, `S6.2.in_some`, `S6.2.out_one`, `S6.2.out_some` (new: a basin can drain into more than one of the basins around it, through a chain) and `S6.2.out_none`; new `S2.3.extreme`, `S2.3.count`, `S5.2.extreme`, `S5.2.count`, `S6.3.all`, `S6.4` (states the count of measures outside the neighbours' range, and is silent when there are none), `S6.5`; `cmp.<measure>.top|bottom|more|less` for every measure the sentences use (the full list is in the Comparisons part below; relief, slope, forest, karst and the soil shares have only top and bottom, since they appear only in S6.5). Precipitation has its own frames (`S2.3.extreme.precip`, `S2.3.count.precip`, `S6.3.all.precip`: "receives the least precipitation"), so that "dry", "wet", "arid" and "humid" are used for aridity only; extremes over the same set of basins and frame are joined into one sentence. Small numbers are written as words (one to ten) by the script. No existing wording changed, but the ring keys switch the new rules on: a template without them still regenerates as v4.
+- v27 | 2026-12-16 | CC | whgm WO-06a items 1 and 2. New `S8.point.locus` ("Elevation and distances are measured from the most central of the points given."), used by POST /api/profile when more than one distinct point is given; GET keeps `S8.point`. New `locus.rel.same_next` ("whose water joins this basin's in the next basin downstream", option A, Karl's choice), used for a `same` basin that drains directly into the same next basin as the profiled one (`next_down`, as at Koblenz and Khartoum); `locus.rel.same` stays for water that meets only farther on. No other wording changed. v26 kept as `profile_templates_v26.md`.
 - v26 | 2026-12-16 | CC | Locus sentence for POST /api/profile (whgm WO-06 item 5), option 1 of CC's drafts, Karl's choice. New part "A locus": `locus.one`, `locus.some`, `locus.only_nearby`, `locus.more_nearby` (each with `.noname`), `locus.item` and `locus.rel.<class>` for the store's flow classes (dn1, dnN, up1, upN, same, other). Used only when a POST's points fall in more than one basin: the sentence is added at the end of Surroundings. The rel clauses are relative clauses so that they read both after "one of the basins around it," and after "one" in a list ("which this basin drains into" for dn1, where the draft had "the basin this one drains into"). `same` means both basins' water ends in the same basin downstream, not that they join at once, so it reads "meets … farther downstream". No existing line changed: GET profiles and the stored samples are unchanged. v25 kept as `profile_templates_v25.md`.
 - v25 | 2026-12-03 | Opus | `S8.point` made true for any caller, Karl's wording: "Elevation and distances are measured from the point given." (was "…from the place's point in WHG, which may be the centre of a town rather than its shore or riverbank."). The public route serves callers other than WHG. Changes the stored sample profiles' S8 text; they are to be regenerated (whgm WO-03b). v24 kept as `profile_templates_v24.md`.
 - v24 | 2026-12-02 | Opus | Name-free variants for the public profile route (whgm WO-02/03), Karl's decision: nine new `.noname` keys beside the lines that use `{name}` (`S1.frame`, `S1.frame.nogist`, `S3.1.on`, `S3.1.named`, `S3.1.unnamed_on`, `S3.1.unnamed`, `S6.frame`, `S8.frame`, `S8.frame.noyears`). The generator is to use a `.noname` key when no name comes with the request (wired in WO-03); with a name, nothing changes. Setting opens "This place"; later sections say "the place"; Surroundings opens "The basin is one of…". No existing line changed. v23 kept as `profile_templates_v23.md`.
@@ -91,6 +92,7 @@ Setting. `{eco}`: the basin's majority ecoregion. S1.2c appears only when it dif
 S1.2c: Most of its basin lies in the {eco} ecoregion.
 S8.3: The point lies just outside the basin data and was moved {d} m to the nearest basin.
 S8.point: Elevation and distances are measured from the point given.
+S8.point.locus: Elevation and distances are measured from the most central of the points given.
 S8.osm: River names contain information from OpenStreetMap, available under the ODbL.
 S1.4.one: Its basin also takes in parts of the {eco1} ecoregion.
 S1.4.many: Its basin also takes in parts of the {list} ecoregions.
@@ -257,7 +259,7 @@ nobasin.frame: {S1.1b} {S9.1}
 
 ## A locus
 
-Used by POST /api/profile (whgm WO-06) when the points given for a place fall in more than one Level 6 basin: one sentence, added at the end of Surroundings. "The basins around it" are the basins that meet the profiled basin; a basin that does not meet it is "nearby". `{rel}`: one of the `locus.rel` clauses; `{n}`: a number, as a word up to ten; `{list}`: `locus.item` lines joined ("…, and …").
+Used by POST /api/profile (whgm WO-06) when the points given for a place fall in more than one Level 6 basin: one sentence, added at the end of Surroundings. "The basins around it" are the basins that meet the profiled basin; a basin that does not meet it is "nearby". `{rel}`: one of the `locus.rel` clauses (`same_next` for a `same` basin draining into the same next basin as this one); `{n}`: a number, as a word up to ten; `{list}`: `locus.item` lines joined ("…, and …").
 
 locus.one: Some of the points given for {name} lie in one of the basins around it, {rel}.
 locus.one.noname: Some of the points given for the place lie in one of the basins around it, {rel}.
@@ -274,4 +276,5 @@ locus.rel.dnN: which this basin's water reaches through others
 locus.rel.up1: which drains into this one
 locus.rel.upN: whose water reaches this basin through others
 locus.rel.same: whose water meets this basin's farther downstream
+locus.rel.same_next: whose water joins this basin's in the next basin downstream
 locus.rel.other: which drains separately

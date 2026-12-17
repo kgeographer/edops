@@ -47,10 +47,10 @@ def test_the_workbench_tabs_load_inside_without_their_own_header_or_tab_bar(dash
     afr.locator("#afr-map canvas").first.wait_for(state="attached", timeout=60000)   # the African Regions map was drawn
 
 
-def test_the_whg_tab_lists_the_ten_sample_places(dashboard_server, page):
+def test_the_whg_tab_lists_the_sample_places(dashboard_server, page):
     page.goto(dashboard_server + "/using?tab=whg", wait_until="load")
     page.wait_for_selector("#pf-places .nav-link", timeout=30000)
-    assert page.locator("#pf-places .nav-link").count() == 10
+    assert page.locator("#pf-places .nav-link").count() == 11   # the ten samples and Koblenz (a locus, whgm WO-06a)
     page.click("#pf-places .nav-link >> nth=1")
     page.wait_for_function("new URLSearchParams(location.search).get('tab') === 'whg' && new URLSearchParams(location.search).has('place')")
 

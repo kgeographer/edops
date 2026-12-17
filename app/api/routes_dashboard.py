@@ -242,19 +242,28 @@ def post_profile(body: LocusBody, request: Request, background: BackgroundTasks,
     sel = locus.select(body.points)
     lon, lat = sel['medoid']
     name = (body.name or "").strip() or None
-    out = _point_profile(lat, lon, body.level, name, body.explain, response)
+    from scripts.edop.whg import wo04_fill
+    with wo04_fill.locus_points(sel['distinct'] > 1):
+        out = _point_profile(lat, lon, body.level, name, body.explain, response)
     from app.db.connection import db_connect
     conn = db_connect()
     try:
         others = locus.other_basins(conn, sel, out['hybas_id'])
     finally:
         conn.close()
-    text = locus.sentence(name, others)
-    if text:
+    ex = locus.explained(name, others)
+    if ex:
+        text, unit, tpl, note = ex
         for sec in out['sections']:
             if sec['id'] == 'S6':
                 sec['text'] = f"{sec['text']} {text}"
                 sec['runs'] = sec['runs'] + [{'t': ' ' + text}]
+        if body.explain:            # the sentence as a unit of S6, like the generator's own
+            at = max((i for i, u in enumerate(out['units']) if u['id'].startswith('S6.')), default=len(out['units']) - 1) + 1
+            out['units'].insert(at, dict(id='S6.locus', scope=unit['scope'], text=text))
+            out['explain']['units']['S6.locus'] = unit
+            out['explain']['template']['S6'] = out['explain']['template']['S6'] + [dict(type='text', text=' ')] + tpl
+            out['explain']['notes'] = out['explain']['notes'] + [note]
     out['locus'] = dict(points_received=sel['received'], points_distinct=sel['distinct'],
                         medoid=dict(lon=sel['medoid'][0], lat=sel['medoid'][1], hybas_id=out['hybas_id']),
                         points_used=sel['used'], points_set_aside=sel['set_aside'], other_basins=others)

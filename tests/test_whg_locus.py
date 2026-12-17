@@ -84,7 +84,7 @@ def test_koblenz_other_basin_and_its_relation():
         others = locus.other_basins(conn, sel, 2060420340)
     finally:
         conn.close()
-    assert others == [dict(hybas_id=2060420240, points=4, relation="same")]
+    assert others == [dict(hybas_id=2060420240, points=4, relation="same", same_next_basin=True)]
     assert all("hybas_id" in u for u in sel["used"])
 
 
@@ -111,7 +111,7 @@ def test_a_basin_that_does_not_meet_the_profiled_one_is_none():
 # ---- item 5: the sentence -----------------------------------------------------------------------------------------------
 
 def test_the_templates_carry_the_locus_lines():
-    assert W.templates()["version"] >= 26 and locus.KEYS <= set(W.templates()["text"])
+    assert W.templates()["version"] >= 27 and locus.KEYS <= set(W.templates()["text"])
 
 
 def test_the_sentence_without_and_with_a_name():
@@ -120,6 +120,8 @@ def test_the_sentence_without_and_with_a_name():
                                          "whose water meets this basin's farther downstream.")
     assert locus.sentence("Koblenz", one).startswith("Some of the points given for Koblenz lie")
     assert locus.sentence(None, []) is None
+    assert locus.sentence(None, [dict(relation="same", same_next_basin=True)]).endswith(
+        "whose water joins this basin's in the next basin downstream.")
 
 
 def test_the_sentence_lists_several_basins_and_basins_nearby():
@@ -137,25 +139,33 @@ def test_koblenz_post_names_the_other_basin_and_reports_the_locus():
     d = r.json()
     assert d["hybas_id"] == 2060420340
     s6 = _s6(d)
-    sentence = locus.sentence(None, [dict(relation="same")])
+    sentence = ("Some of the points given for the place lie in one of the basins around it, whose water joins this basin's "
+                "in the next basin downstream.")
     assert s6["text"].endswith(" " + sentence) and s6["runs"][-1] == {"t": " " + sentence}
     L = d["locus"]
     assert (L["points_received"], L["points_distinct"]) == (7, 7)
     assert L["medoid"] == dict(lon=7.594395, lat=50.353328, hybas_id=2060420340)
     assert L["points_set_aside"] == [] and len(L["points_used"]) == 7
-    assert L["other_basins"] == [dict(hybas_id=2060420240, points=4, relation="same")]
+    assert L["other_basins"] == [dict(hybas_id=2060420240, points=4, relation="same", same_next_basin=True)]
+    assert next(s for s in d["sections"] if s["id"] == "S8")["text"].endswith(
+        "Elevation and distances are measured from the most central of the points given.")
 
 
 def test_khartoum_post_sets_aside_the_boundary_point():
     d = _post(points=_points("khartoum")).json()
     assert d["hybas_id"] == 1060601190
     assert [a["reason"] for a in d["locus"]["points_set_aside"]] == ["over 5 km from the medoid"]
-    assert d["locus"]["other_basins"] == [dict(hybas_id=1060601200, points=2, relation="same")]
+    assert d["locus"]["other_basins"] == [dict(hybas_id=1060601200, points=2, relation="same", same_next_basin=True)]
 
 
 def test_porto_post_has_no_locus_sentence():
     d = _post(points=_points("porto")).json()
     assert d["locus"]["other_basins"] == [] and "points given for" not in _s6(d)["text"]
+
+
+def test_one_distinct_point_keeps_the_point_given():
+    s8 = next(s for s in _post(points=_points("bangor")).json()["sections"] if s["id"] == "S8")["text"]
+    assert s8.endswith("Elevation and distances are measured from the point given.")
 
 
 def test_bangor_post_matches_its_get():
@@ -204,3 +214,76 @@ def test_get_is_logged_but_not_the_stored_record_mode(fixed_elevation_and_log):
     assert client.get("/api/profile", params=dict(level=6, hybas_id=2060616700)).status_code == 200   # Tbilisi's stored record
     time.sleep(0.5)
     assert fixed_elevation_and_log == []
+
+
+# ---- WO-06a item 3: the sentence in explain ------------------------------------------------------------------------------
+
+def test_explain_carries_the_locus_sentence():
+    d = _post(points=_points("koblenz"), explain=True).json()
+    text = _s6(d)["text"].split("deepest water table. ", 1)[1]
+    ids = [u["id"] for u in d["units"]]
+    assert ids.index("S6.locus") == max(i for i, u in enumerate(ids) if u.startswith("S6."))
+    assert next(u for u in d["units"] if u["id"] == "S6.locus") == dict(id="S6.locus", scope="neighbours", text=text)
+    unit = d["explain"]["units"]["S6.locus"]
+    assert unit["ok"] and unit["text"] == text and [l["key"] for l in unit["lines"]] == ["locus.one.noname"]
+    assert unit["lines"][0]["parts"][0]["key"] == "locus.rel.same_next"
+    assert d["explain"]["template"]["S6"][-1]["unit"] == "S6.locus"
+    assert "S6.locus: 2060420240 (same, same next basin, 4 points)" in d["explain"]["notes"]
+
+
+def test_without_explain_there_are_no_units():
+    d = _post(points=_points("koblenz")).json()
+    assert "units" not in d and "explain" not in d
+
+
+# ---- WO-06a item 4: Koblenz among the stored samples ---------------------------------------------------------------------
+
+def test_the_koblenz_record_shows_the_locus_in_text_and_template():
+    d = Path(__file__).resolve().parents[1] / "app/static/profiles"
+    assert any(p["slug"] == "koblenz" for p in json.loads((d / "index.json").read_text()))
+    rec = json.loads((d / "koblenz.json").read_text())
+    s6 = next(s for s in rec["sections"] if s["id"] == "S6")
+    assert s6["filled"].endswith("whose water joins this basin's in the next basin downstream.")
+    line = s6["template"][-1]
+    assert line["unit"] == "S6.locus" and line["key"] == "locus.one" and line["parts"][0]["key"] == "locus.rel.same_next"
+    assert rec["units"]["S6.locus"]["ok"] and rec["locus"]["other_basins"][0]["hybas_id"] == 2060420240
+    assert next(s for s in rec["sections"] if s["id"] == "S8")["filled"].endswith("the most central of the points given.")
+    assert json.loads((d / "response" / "koblenz.json").read_text())["locus"] == rec["locus"]
+
+
+# ---- WO-06a item 5: a moved point that is not the medoid; relations without the store's rows ----------------------------
+
+def test_a_used_point_moved_in_from_offshore_reports_it():
+    inland, offshore = dict(lon=0.335, lat=50.80, km=0.0), dict(lon=0.361, lat=50.772, km=3.61)   # Pevensey: the sea, 2.5 km out
+    sel = dict(used=[inland, offshore], set_aside=[])
+    conn = db_connect()
+    try:
+        others = locus.other_basins(conn, sel, 2060053800)
+    finally:
+        conn.close()
+    assert others == [] and sel["set_aside"] == []
+    moved = sel["used"][1]["point_moved"]
+    assert sel["used"][1]["hybas_id"] == 2060053800 and moved["hybas_id"] == 2060053800 and 0 < moved["distance_m"] <= 5000
+    assert "point_moved" not in sel["used"][0]
+
+
+class _NoStoreRows:
+    """A connection whose profile.flow query finds nothing, so relations() computes the classes live."""
+    def __init__(self, conn):
+        self.conn = conn
+
+    def execute(self, sql, *args):
+        if "profile.flow" in sql:
+            return self.conn.execute("SELECT 1 WHERE false")
+        return self.conn.execute(sql, *args)
+
+
+def test_relations_without_store_rows_match_the_store():
+    conn = db_connect()
+    try:
+        stored = dict(conn.execute("SELECT nb_id, flow_class FROM profile.flow WHERE level = 6 AND hybas_id = 2060420340").fetchall())
+        live = locus.relations(_NoStoreRows(conn), 2060420340, list(stored) + [2060019150])
+    finally:
+        conn.close()
+    assert {c for c in stored.values()} >= {"dn1", "other", "same", "up1", "upN"}
+    assert live == {**{int(k): v for k, v in stored.items()}, 2060019150: "none"}

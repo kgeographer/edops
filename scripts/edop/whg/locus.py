@@ -92,11 +92,20 @@ def other_basins(conn, sel, medoid_hid):
             counts[hid] = counts.get(hid, 0) + 1
     sel['used'] = kept
     rel = relations(conn, medoid_hid, counts)
-    return [dict(hybas_id=h, points=n, relation=rel[h]) for h, n in sorted(counts.items(), key=lambda t: (-t[1], t[0]))]
+    nd = dict(conn.execute('SELECT hybas_id::bigint, next_down::bigint FROM public.basin06 WHERE hybas_id = ANY(%s)',
+                           ([int(medoid_hid)] + [int(h) for h in counts],)).fetchall())
+    return [dict(hybas_id=h, points=n, relation=rel[h],
+                 same_next_basin=rel[h] == 'same' and nd.get(h) is not None and nd.get(h) == nd.get(int(medoid_hid)))
+            for h, n in sorted(counts.items(), key=lambda t: (-t[1], t[0]))]
 
 
-RELATIONS = ('dn1', 'dnN', 'up1', 'upN', 'same', 'other')
-KEYS = ({'locus.one', 'locus.some', 'locus.only_nearby', 'locus.more_nearby', 'locus.nearby.one', 'locus.nearby.some',
+def _rel_key(o):
+    """The template clause for an other basin: `same_next` for a `same` basin draining into the same next basin."""
+    return 'same_next' if o['relation'] == 'same' and o.get('same_next_basin') else o['relation']
+
+
+RELATIONS = ('dn1', 'dnN', 'up1', 'upN', 'same', 'same_next', 'other')
+KEYS = ({'S8.point.locus', 'locus.one', 'locus.some', 'locus.only_nearby', 'locus.more_nearby', 'locus.nearby.one', 'locus.nearby.some',
          'locus.item'} | {f'locus.rel.{r}' for r in RELATIONS})   # profile_templates.md, part "A locus" (v26); optional
 
 
@@ -111,10 +120,52 @@ def sentence(name, others):
     with W.nameless(name is None):
         vals = {'name': name}
         if len(around) == 1:
-            out = W.fmt('locus.one', dict(vals, rel=W.fmt(f"locus.rel.{around[0]['relation']}", {})))
+            out = W.fmt('locus.one', dict(vals, rel=W.fmt(f"locus.rel.{_rel_key(around[0])}", {})))
         elif around:
-            items = [W.fmt('locus.item', {'rel': W.fmt(f"locus.rel.{o['relation']}", {})}) for o in around]
+            items = [W.fmt('locus.item', {'rel': W.fmt(f"locus.rel.{_rel_key(o)}", {})}) for o in around]
             out = W.fmt('locus.some', dict(vals, n=W.numword(len(around)), list=', '.join(items[:-1]) + ', and ' + items[-1]))
         else:
             return W.fmt('locus.only_nearby', dict(vals, nearby=near))
     return out + (' ' + W.fmt('locus.more_nearby', {'nearby': near}) if nearby else '')
+
+
+def _line(W, key, vals, parts=()):
+    """A template line as explain records one: key (its `.noname` variant where used), raw text, the values of the slots
+    the line has, parts."""
+    key = W.resolve_key(key)
+    raw = W.templates()['text'][key]
+    return dict(key=key, raw=raw, vals={k: v for k, v in vals.items() if '{' + k + '}' in raw}, parts=list(parts))
+
+
+def explained(name, others):
+    """(text, unit, template line, note) for the locus sentence in the `explain` output, or None when there is none.
+    The text is the same as sentence()'s; the line follows the shape of explain.template's lines."""
+    from scripts.edop.whg import wo04_fill as W
+    text = sentence(name, others)
+    if text is None:
+        return None
+    around = [o for o in others if o['relation'] != 'none']
+    nearby = len(others) - len(around)
+    with W.nameless(name is None):
+        txt = lambda key, vals=None: W.fmt(key, vals or {})
+        rel = lambda o: _line(W, f'locus.rel.{_rel_key(o)}', {})
+        if nearby:
+            nk, nv = ('locus.nearby.one', {}) if nearby == 1 else ('locus.nearby.some', {'n': W.numword(nearby)})
+            near_txt, near = txt(nk, nv), [_line(W, nk, nv)]
+        else:
+            near_txt, near = '', []
+        if len(around) == 1:
+            main = _line(W, 'locus.one', {'name': name, 'rel': txt(f'locus.rel.{_rel_key(around[0])}')}, [rel(around[0])])
+        elif around:
+            items = [txt('locus.item', {'rel': txt(f'locus.rel.{_rel_key(o)}')}) for o in around]
+            main = _line(W, 'locus.some', {'name': name, 'n': W.numword(len(around)),
+                                           'list': ', '.join(items[:-1]) + ', and ' + items[-1]},
+                         [_line(W, 'locus.item', {'rel': txt(f'locus.rel.{_rel_key(o)}')}, [rel(o)]) for o in around])
+        else:
+            main = _line(W, 'locus.only_nearby', {'name': name, 'nearby': near_txt}, near)
+        lines = [main] + ([_line(W, 'locus.more_nearby', {'nearby': near_txt}, near)] if nearby and around else [])
+    unit = dict(scope='neighbours', ok=True, text=text, why=None, na=False, note=None, lines=lines)
+    tpl = [dict(type='line', unit='S6.locus', **ln) for ln in lines]
+    note = 'S6.locus: ' + '; '.join(f"{o['hybas_id']} ({o['relation']}{', same next basin' if o.get('same_next_basin') else ''}, "
+                                    f"{o['points']} point{'s' if o['points'] != 1 else ''})" for o in others)
+    return text, unit, tpl, note

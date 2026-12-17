@@ -22,7 +22,7 @@ def _records():
 def test_each_stored_basin_returns_its_own_record():
     c = _client()
     recs = [r for r in _records() if not r["no_basin"]]
-    assert len(recs) == 9
+    assert len(recs) == 10   # nine samples with a basin, and Koblenz (a locus, whgm WO-06a)
     for r in recs:
         resp = c.get("/api/profile", params={"level": 6, "hybas_id": r["hybas_id"]})
         assert resp.status_code == 200

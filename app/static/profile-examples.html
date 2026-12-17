@@ -33,6 +33,11 @@ The fields are described in the <a href="/docs/api/" target="_blank">API guide</
 <li><a href="/api/profile?lat=16.8167&amp;lon=-2.9833&amp;name=Timbuktu" target="_blank">Timbuktu</a></li>
 <li><a href="/api/profile?lat=71.29&amp;lon=-156.79&amp;name=Utqiagvik" target="_blank">Utqiagvik</a></li>
 </ul>
+<h3>Several points for one place (POST)</h3>
+<ul>
+<li><a href="/static/profiles/response/koblenz.json" target="_blank">Koblenz</a>: seven points that fall in two basins; the stored response, with its <code>locus</code> block. To post the same body yourself:<br>
+<code>curl -s -X POST https://edopsv1a.computingplace.org/api/profile -H 'Content-Type: application/json' -d '{"points": [[7.576916, 50.34635], [7.57883, 50.35357], [7.58401, 50.346249], [7.594395, 50.353328], [7.595885, 50.358468], [7.599486, 50.356728], [7.585528, 50.368806]]}'</code></li>
+</ul>
 <h3>Edge cases</h3>
 <ul>
 <li><a href="/api/profile?lat=50.772&amp;lon=0.361&amp;name=Pevensey+Castle" target="_blank">Pevensey Castle</a> (just offshore; point_moved)</li>
