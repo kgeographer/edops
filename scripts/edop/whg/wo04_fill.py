@@ -84,6 +84,8 @@ def check_keys(text):
         from scripts.edop.whg import wo07_rivers
         required |= wo07_rivers.river_keys()
         known |= wo07_rivers.river_keys()
+    from scripts.edop.whg import locus        # the locus sentence (v26, POST /api/profile): optional
+    known |= locus.KEYS
     from scripts.edop.whg import wo08_units   # WO-08 units: each feature's keys are required once its trigger key is present
     required |= wo08_units.unit_keys(text)
     known |= wo08_units.all_keys()

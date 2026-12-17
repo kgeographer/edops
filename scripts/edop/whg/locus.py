@@ -1,0 +1,120 @@
+"""A WHG locus (several points for one place) for POST /api/profile (whgmodal WO-06).
+
+The profile is of the basin holding the locus's medoid: of the distinct points, the one with the least total geodesic
+distance (WGS84) to the others; ties go to the first in sorted order (lon, then lat).
+"""
+from pyproj import Geod
+
+_GEOD = Geod(ellps='WGS84')
+
+
+def distinct_points(points):
+    """The distinct (lon, lat) pairs, sorted by lon, then lat."""
+    return sorted({(float(lon), float(lat)) for lon, lat in points})
+
+
+def km(a, b):
+    """Geodesic distance in km between two (lon, lat) points."""
+    return _GEOD.inv(a[0], a[1], b[0], b[1])[2] / 1000.0
+
+
+def medoid(pts):
+    """The medoid of sorted distinct (lon, lat) points; the first in order wins a tie."""
+    best, best_total = None, None
+    for p in pts:
+        total = sum(km(p, q) for q in pts)
+        if best_total is None or total < best_total - 1e-9:
+            best, best_total = p, total
+    return best
+
+
+MAX_KM = 5.0       # points farther than this from the medoid are set aside, not resolved
+MAX_POINTS = 10    # at most this many points are used (the medoid among them), the nearest to the medoid
+
+
+def select(points):
+    """{'received', 'distinct', 'medoid', 'used', 'set_aside'}: the medoid and the points the profile uses, and the points
+    set aside, each {'lon', 'lat', 'km', 'reason'}. 'used' is in order of distance from the medoid, the medoid first."""
+    pts = distinct_points(points)
+    md = medoid(pts)
+    by_km = sorted(((km(md, p), p) for p in pts), key=lambda t: (t[0], t[1]))
+    near = [t for t in by_km if t[0] <= MAX_KM]
+    used, aside = near[:MAX_POINTS], []
+    aside += [dict(lon=p[0], lat=p[1], km=round(d, 2), reason=f'over the {MAX_POINTS}-point limit') for d, p in near[MAX_POINTS:]]
+    aside += [dict(lon=p[0], lat=p[1], km=round(d, 2), reason=f'over {MAX_KM:g} km from the medoid') for d, p in by_km if d > MAX_KM]
+    return dict(received=len(points), distinct=len(pts), medoid=md,
+                used=[dict(lon=p[0], lat=p[1], km=round(d, 2)) for d, p in used], set_aside=aside)
+
+
+SERVED_LEVEL = 6   # profiles are of Level 6 basins (a Level 8 request is served from its Level 6 parent)
+
+
+def _basin_of(conn, lon, lat):
+    """(hybas_id, point_moved or None) of the Level 6 basin for a point, as the routes resolve it; None if none within 5 km."""
+    from scripts.edop.areas.engine import NoBasinsError, resolve_point
+    try:
+        rl, ro, moved = resolve_point(lat, lon, SERVED_LEVEL, conn)
+    except NoBasinsError:
+        return None, None
+    row = conn.execute('SELECT hybas_id FROM public.basin06 WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1',
+                       (ro, rl)).fetchone()
+    return int(row[0]), moved
+
+
+def relations(conn, hid, others):
+    """{other: flow class} relative to basin `hid`: the store's `profile.flow` rows as they are (same, up1, upN, dn1, dnN,
+    other), 'none' for a basin not among them. Where the store has no rows for `hid`, the same classes are computed live."""
+    rows = conn.execute('SELECT nb_id, flow_class FROM profile.flow WHERE level = %s AND hybas_id = %s',
+                        (SERVED_LEVEL, int(hid))).fetchall()
+    if rows:
+        flow = {int(n): c for n, c in rows}
+    else:
+        from scripts.edop.whgmodal import flow_now, ring_now
+        flow = flow_now.flow(conn, hid, [h for h, _, _ in ring_now.neighbours(conn, hid)])
+    return {int(o): flow.get(int(o), 'none') for o in others}
+
+
+def other_basins(conn, sel, medoid_hid):
+    """Resolve the used points other than the medoid. Returns the other basins, [{'hybas_id', 'points', 'relation'}] in
+    order of points (most first, then hybas_id); a point with no basin within 5 km moves from sel['used'] to
+    sel['set_aside']; each used point gains 'hybas_id' (and 'point_moved' when moved)."""
+    counts, kept = {}, []
+    for i, p in enumerate(sel['used']):
+        if i == 0:                                   # the medoid: its basin is the profile's
+            kept.append(dict(p, hybas_id=int(medoid_hid)))
+            continue
+        hid, moved = _basin_of(conn, p['lon'], p['lat'])
+        if hid is None:
+            sel['set_aside'].append(dict(p, reason='no basin within 5 km'))
+            continue
+        kept.append(dict(p, hybas_id=hid, **({'point_moved': moved} if moved else {})))
+        if hid != int(medoid_hid):
+            counts[hid] = counts.get(hid, 0) + 1
+    sel['used'] = kept
+    rel = relations(conn, medoid_hid, counts)
+    return [dict(hybas_id=h, points=n, relation=rel[h]) for h, n in sorted(counts.items(), key=lambda t: (-t[1], t[0]))]
+
+
+RELATIONS = ('dn1', 'dnN', 'up1', 'upN', 'same', 'other')
+KEYS = ({'locus.one', 'locus.some', 'locus.only_nearby', 'locus.more_nearby', 'locus.nearby.one', 'locus.nearby.some',
+         'locus.item'} | {f'locus.rel.{r}' for r in RELATIONS})   # profile_templates.md, part "A locus" (v26); optional
+
+
+def sentence(name, others):
+    """The Surroundings sentence for the other basins (profile_templates.md, "A locus"), or None when there are none."""
+    from scripts.edop.whg import wo04_fill as W
+    if not others:
+        return None
+    around = [o for o in others if o['relation'] != 'none']
+    nearby = len(others) - len(around)
+    near = (W.fmt('locus.nearby.one', {}) if nearby == 1 else W.fmt('locus.nearby.some', {'n': W.numword(nearby)})) if nearby else ''
+    with W.nameless(name is None):
+        vals = {'name': name}
+        if len(around) == 1:
+            out = W.fmt('locus.one', dict(vals, rel=W.fmt(f"locus.rel.{around[0]['relation']}", {})))
+        elif around:
+            items = [W.fmt('locus.item', {'rel': W.fmt(f"locus.rel.{o['relation']}", {})}) for o in around]
+            out = W.fmt('locus.some', dict(vals, n=W.numword(len(around)), list=', '.join(items[:-1]) + ', and ' + items[-1]))
+        else:
+            return W.fmt('locus.only_nearby', dict(vals, nearby=near))
+    return out + (' ' + W.fmt('locus.more_nearby', {'nearby': near}) if nearby else '')

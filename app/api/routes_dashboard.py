@@ -12,9 +12,10 @@ import json
 import math
 from functools import lru_cache
 from pathlib import Path
-from typing import Optional
+from typing import List, Literal, Optional
 
-from fastapi import APIRouter, HTTPException, Query, Response
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request, Response
+from pydantic import BaseModel, Field, conlist, field_validator
 
 router = APIRouter(prefix="/api", tags=["api"])
 
@@ -143,9 +144,13 @@ def get_profile(level: int = Query(6, description="Basin hierarchy level of the 
         raise HTTPException(status_code=400, detail=f"Basin level {level} not available; supported levels: 6, 8")
     if lat is None or lon is None:
         raise HTTPException(status_code=422, detail="lat and lon are required.")
+    return _point_profile(lat, lon, level, (name or "").strip() or None, explain, response)
+
+
+def _point_profile(lat, lon, level, name, explain, response):
+    """The profile of one point, as GET gives it (the POST form uses it for the medoid)."""
     from app.db.connection import db_connect
     from scripts.edop.whg import profile_request
-    name = (name or "").strip() or None
     conn = db_connect()
     try:
         rec, moved = profile_request.build_profile(conn, lat, lon, level, name)
@@ -155,3 +160,103 @@ def get_profile(level: int = Query(6, description="Basin hierarchy level of the 
         response.headers["X-Accel-Expires"] = str(TIMEOUT_CACHE_S)
         response.headers["Cache-Control"] = f"max-age={TIMEOUT_CACHE_S}"
     return profile_request.to_route_response(rec, level, moved, name, explain)
+
+
+class LocusBody(BaseModel):
+    points: List[conlist(float, min_length=2, max_length=2)] = Field(..., min_length=1, description="The place's points, each [lon, lat] in decimal degrees (lon in [-180, 180], lat in [-90, 90]).", json_schema_extra={"doc_type": "array of [lon, lat]"})
+    level: Literal[6, 8] = Field(6, json_schema_extra={"doc_type": "integer (6 or 8)"}, description="Basin hierarchy level of the request: 6 or 8 (Level 8 is served from the Level 6 parent for now).")
+    name: Optional[str] = Field(None, max_length=200, description="The place's name, used in the profile text.")
+    explain: bool = Field(False, description="As for GET: adds `units` and `explain`.")
+
+    @field_validator("points")
+    @classmethod
+    def _in_range(cls, pts):
+        for lon, lat in pts:
+            if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+                raise ValueError(f"point [{lon}, {lat}] is out of range: each point is [lon, lat], lon in [-180, 180], lat in [-90, 90]")
+        return pts
+
+
+@router.post("/profile", summary="Environmental profile of a place given by several points")
+def post_profile(body: LocusBody, request: Request, background: BackgroundTasks, response: Response):
+    """Environmental profile of a place given by several points (for example a WHG locus): one profile, naming the other basins the points fall in.
+
+    Response
+    --------
+    **What EDOPS does with the points**
+
+    - Duplicate points are dropped. The medoid is the distinct point with the least total geodesic distance to the others
+      (a tie goes to the first by longitude, then latitude).
+    - Points more than 5 km from the medoid are set aside. Of the rest, the 10 nearest the medoid are used.
+    - The medoid is resolved as GET resolves a point (moved into a basin within 5 km if it lies in none). Its basin is the
+      profile's basin, and it gives the Setting facts.
+    - The other points are resolved the same way, at Level 6, the level served. A point with no basin within 5 km is set aside.
+    - When points fall in other basins, one sentence at the end of Surroundings says so, with each basin's relation to the
+      profile's basin.
+    - A body with one point gives the same profile as GET for that point, plus `locus`.
+
+    EDOPS describes the environment of the coordinates it receives; it does not determine which place they represent.
+
+    **What comes back**
+
+    The same as GET, plus `locus`:
+
+    - `points_received`, `points_distinct`
+    - `medoid`: `lon`, `lat`, `hybas_id` (the profile's basin)
+    - `points_used`: `lon`, `lat`, `km` (from the medoid), `hybas_id`, and `point_moved` where a point was moved
+    - `points_set_aside`: `lon`, `lat`, `km`, `reason` ("over 5 km from the medoid", "over the 10-point limit",
+      "no basin within 5 km")
+    - `other_basins`: `hybas_id`; `points`, how many used points lie in it; `relation` to the profile's basin: `dn1` (the
+      profile's basin drains into it), `dnN` (through others), `up1` (it drains into the profile's basin), `upN` (through
+      others), `same` (their water meets farther downstream), `other` (drains separately), `none` (does not meet the profile's
+      basin)
+
+    The request is not cached.
+
+    **Example: Koblenz, seven points**
+
+    ```json
+    {"points": [[7.576916, 50.34635], [7.57883, 50.35357], [7.58401, 50.346249], [7.594395, 50.353328],
+                [7.595885, 50.358468], [7.599486, 50.356728], [7.585528, 50.368806]], "level": 6}
+    ```
+
+    Response (abridged):
+
+    ```json
+    {
+      "hybas_id": 2060420340,
+      "sections": [{"id": "S6", "title": "Surroundings",
+                    "text": "The basin is one of seven that meet here. ... Some of the points given for the place lie in one of the basins around it, whose water meets this basin's farther downstream."}],
+      "locus": {
+        "points_received": 7, "points_distinct": 7,
+        "medoid": {"lon": 7.594395, "lat": 50.353328, "hybas_id": 2060420340},
+        "points_used": [{"lon": 7.594395, "lat": 50.353328, "km": 0.0, "hybas_id": 2060420340}, "..."],
+        "points_set_aside": [],
+        "other_basins": [{"hybas_id": 2060420240, "points": 4, "relation": "same"}]
+      }
+    }
+    ```
+    """
+    from app import query_log
+    from scripts.edop.whg import locus
+    sel = locus.select(body.points)
+    lon, lat = sel['medoid']
+    name = (body.name or "").strip() or None
+    out = _point_profile(lat, lon, body.level, name, body.explain, response)
+    from app.db.connection import db_connect
+    conn = db_connect()
+    try:
+        others = locus.other_basins(conn, sel, out['hybas_id'])
+    finally:
+        conn.close()
+    text = locus.sentence(name, others)
+    if text:
+        for sec in out['sections']:
+            if sec['id'] == 'S6':
+                sec['text'] = f"{sec['text']} {text}"
+                sec['runs'] = sec['runs'] + [{'t': ' ' + text}]
+    out['locus'] = dict(points_received=sel['received'], points_distinct=sel['distinct'],
+                        medoid=dict(lon=sel['medoid'][0], lat=sel['medoid'][1], hybas_id=out['hybas_id']),
+                        points_used=sel['used'], points_set_aside=sel['set_aside'], other_basins=others)
+    background.add_task(query_log._write, query_log.profile_row(request, lat, lon, body.level, name))
+    return out

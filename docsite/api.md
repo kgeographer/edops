@@ -221,6 +221,73 @@ Environmental profile of a place: rule-generated text in sections, each labelled
 }
 ```
 
+### `POST /api/profile`
+
+Environmental profile of a place given by several points (for example a WHG locus): one profile, naming the other basins the points fall in.
+
+| JSON body field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `points` | array of [lon, lat] | **yes** | — | The place's points, each [lon, lat] in decimal degrees (lon in [-180, 180], lat in [-90, 90]). |
+| `level` | integer (6 or 8) | no | `6` | Basin hierarchy level of the request: 6 or 8 (Level 8 is served from the Level 6 parent for now). |
+| `name` | str | no | — | The place's name, used in the profile text. |
+| `explain` | bool | no | `false` | As for GET: adds `units` and `explain`. |
+
+**Response**
+
+**What EDOPS does with the points**
+
+- Duplicate points are dropped. The medoid is the distinct point with the least total geodesic distance to the others
+  (a tie goes to the first by longitude, then latitude).
+- Points more than 5 km from the medoid are set aside. Of the rest, the 10 nearest the medoid are used.
+- The medoid is resolved as GET resolves a point (moved into a basin within 5 km if it lies in none). Its basin is the
+  profile's basin, and it gives the Setting facts.
+- The other points are resolved the same way, at Level 6, the level served. A point with no basin within 5 km is set aside.
+- When points fall in other basins, one sentence at the end of Surroundings says so, with each basin's relation to the
+  profile's basin.
+- A body with one point gives the same profile as GET for that point, plus `locus`.
+
+EDOPS describes the environment of the coordinates it receives; it does not determine which place they represent.
+
+**What comes back**
+
+The same as GET, plus `locus`:
+
+- `points_received`, `points_distinct`
+- `medoid`: `lon`, `lat`, `hybas_id` (the profile's basin)
+- `points_used`: `lon`, `lat`, `km` (from the medoid), `hybas_id`, and `point_moved` where a point was moved
+- `points_set_aside`: `lon`, `lat`, `km`, `reason` ("over 5 km from the medoid", "over the 10-point limit",
+  "no basin within 5 km")
+- `other_basins`: `hybas_id`; `points`, how many used points lie in it; `relation` to the profile's basin: `dn1` (the
+  profile's basin drains into it), `dnN` (through others), `up1` (it drains into the profile's basin), `upN` (through
+  others), `same` (their water meets farther downstream), `other` (drains separately), `none` (does not meet the profile's
+  basin)
+
+The request is not cached.
+
+**Example: Koblenz, seven points**
+
+```json
+{"points": [[7.576916, 50.34635], [7.57883, 50.35357], [7.58401, 50.346249], [7.594395, 50.353328],
+            [7.595885, 50.358468], [7.599486, 50.356728], [7.585528, 50.368806]], "level": 6}
+```
+
+Response (abridged):
+
+```json
+{
+  "hybas_id": 2060420340,
+  "sections": [{"id": "S6", "title": "Surroundings",
+                "text": "The basin is one of seven that meet here. ... Some of the points given for the place lie in one of the basins around it, whose water meets this basin's farther downstream."}],
+  "locus": {
+    "points_received": 7, "points_distinct": 7,
+    "medoid": {"lon": 7.594395, "lat": 50.353328, "hybas_id": 2060420340},
+    "points_used": [{"lon": 7.594395, "lat": 50.353328, "km": 0.0, "hybas_id": 2060420340}, "..."],
+    "points_set_aside": [],
+    "other_basins": [{"hybas_id": 2060420240, "points": 4, "relation": "same"}]
+  }
+}
+```
+
 ## Example requests
 
 **Bands A and B only — Athens**
