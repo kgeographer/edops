@@ -22,7 +22,8 @@ from scripts.edop.whg import missing
 
 BASE = 'http://localhost:8000'
 ROOT = Path(__file__).resolve().parents[3]
-TEMPLATES_PATH = ROOT / 'docs' / 'design' / 'dashboard' / 'profile_templates.md'
+PROFILE_DATA = ROOT / 'app' / 'data' / 'profile'   # templates and the wiki-link flags: server-side inputs, tracked in this repo
+TEMPLATES_PATH = PROFILE_DATA / 'profile_templates.md'
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
           'November', 'December']
 SECTIONS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9']
@@ -411,7 +412,7 @@ _SUSPECT = {}
 def suspect_wiki_ids():
     """Ids of the ecoregions whose Wikipedia link wo05_wikilinks.csv flags (a stopgap until the links are repaired)."""
     if not _SUSPECT:
-        with open(ROOT / 'docs' / 'design' / 'dashboard' / 'wo05_wikilinks.csv', newline='') as f:
+        with open(PROFILE_DATA / 'wo05_wikilinks.csv', newline='') as f:
             _SUSPECT['ids'] = {int(r['eco_id']) for r in csv.DictReader(f) if r['suspect'] == 'True'}
     return _SUSPECT['ids']
 
