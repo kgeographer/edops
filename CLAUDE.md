@@ -12,6 +12,8 @@ Session-by-session detail lives in `logs/session_log_YYYYMMDD.md`. Git commit no
 - `docs/cdop/pilot/CDOP_PILOT_tracker.md` — frozen reference (CDOP Pilot closed 2026-07-27)
 - `docs/edop/demo/DEMO_tracker.md` — frozen reference (DEMO closed 2026-07-18)
 - `docs/design/deferred_items_register.md` — cross-phase parked items
+- **Planning (since 2026-12-18):** GitHub Project board "Environmental Dimensions of Place" (project 3, `kgeographer`), linked to `edops` and `edop_design`. Planning issues go in `edop_design`, bugs in `edops`. Setup: `docs/design/plan_wo01_results.md`.
+- **`docs/design/` is a clone of the private repo `edop_design`**, ignored by this repo. Nothing the app needs at run time may live there.
 - `docs/{cdop|edop}/{phase}/wo{nn}_findings.md` — per-WO findings
 - **Latest phase — whgmodal (the public profile route for WHG; since 2026-12-01; WO-06a closed 2026-12-16):** `docs/edop/_v1/whgmodal/` (files `whgm_wo0N_*`; scripts in `scripts/edop/whgmodal/`). **Start with `whgm_wo06a_summary.md`**, then `whgm_wo06_summary.md`, `whgm_wo05_summary.md` and `whgm_wo05_cc_assessment.md` (locus queries); each WO has a spec, `_summary.md` and `_results.md`. Work is on `v1`. Detail: `logs/session_log_2026120{1,2,3,4,5}.md`, `logs/session_log_20261216.md`.
 - **Active phase — Regionality:** `docs/edop/_v1/regionality/` (files prefixed `reg_`; scripts, notebooks and tests under `regionality/` subfolders). **Start with `reg_post-wo05-cc.md` (status after WO-05) and `reg_wo06_summary.md` / `reg_wo06_summary02.md`**; per-WO records are `reg_wo0{4,5,6,7,8}_results.md` and `_summary.md`, each ending in a "Needs attention" list. **LBDA (WO-07, WO-08) closed 2026-11-20: start with `reg_wo08_summary.md` and `reg_wo07_summary.md`.**
@@ -78,7 +80,7 @@ WO-04 added the Level 6 profile store (schema `profile`; the route falls back to
 **Locus profiles (WO-05 to WO-06a, 2026-12-16; merged into `v1`, not yet on the alpha).** **POST `/api/profile`** takes several
 points for one place (a WHG locus): the medoid's basin is profiled, points over 5 km from it or past 10 are set aside, other basins
 are named with their flow relation in a sentence at the end of Surroundings, and a `locus` block reports it all
-(`scripts/edop/whg/locus.py`). Templates are v27 (`docs/design/dashboard/profile_templates.md`). GET and POST profile calls are now
+(`scripts/edop/whg/locus.py`). Templates are v27 (`app/data/profile/profile_templates.md`, with the wiki-link flags). GET and POST profile calls are now
 written to `public.query_log`. Koblenz is an 11th stored sample (the WHG tab of Using EDOPS; rebuild it with
 `scripts/edop/whgmodal/whgm_wo06a_koblenz_record.py` when the templates change). Unlisted example calls:
 `/static/profile-examples.html`. Alpha still at `4c6c0e3`; `v1` at `38e2b76`, not pushed.
@@ -154,8 +156,7 @@ Dashboard has a stub tab for it); the biggest polity slices (Canada-sized)
 are still over the 5 s ceiling (only the 20 s limit stops them; `dash_wo08_results.md`); the profile store (where the 16,000 Level 06 profiles live: a database table recommended); the About
 modal and the Computing Place tile still say v0.4.
 
-**Design material (tracked since 2026-10-31):** `docs/design/dashboard/` (text only; the PDF, the generated
-`edops_docs_for_opus.md` and `.DS_Store` stay ignored). `sandbox_cheatsheet.md` — the code-cited map of what the
+**Design material:** `docs/design/dashboard/` (in `edop_design`). `sandbox_cheatsheet.md` — the code-cited map of what the
 Sandbox does, written for Opus; reconciled with v0.4.2 on 2026-10-29 (`wo01_reconcile docs and cheat sheet.md`,
 `wo01_report.md`); **update it in the same step as any app change that alters documented behaviour.**
 `main_changes_log.md` is closed (that housekeeping shipped as v0.4.2). `examples/` — 9 trimmed responses; refresh
@@ -221,6 +222,7 @@ cut from `v1`) and are merged back into `v1` when accepted ("merge `X` back into
   deploying from a tag or a `release` branch so an accidental pull cannot ship unfinished work.
 - Commit, merge and push are separate asks. Tags: `v0.3`, `v0.4` (cutover marker), `v0.4.1` and `v0.4.2` (releases).
 - `whgmodal`, `riverfix`, `larder` (profile route work, December 2026): all inside `v1`; not used further.
+- `main`, `using` and `dashboard` still track `docs/design/`: merge `v1` into a branch before checking it out; do not check out `main` locally before the v1 deploy.
 - `loci` (whgm WO-05 to WO-06a, 16 Dec): merged back into `v1` (`38e2b76`); not used further. `using` (Using EDOPS material, cut from `v1` 16 Dec): not merged. Keep each phase's material on its own branch; commit stragglers before starting new work.
 - Branches as of 2026-11-20: `main` (v0.4.2 and later `main` commits; untouched by v1 work), `v1` (trunk; holds the whole Dashboard phase since 2026-11-18, and is what the v1 alpha runs), `dashboard` (Dashboard phase; behind `v1` by the `lbda` merge until `v1` is merged into it; on origin), `lbda` (reg WO-07 and WO-08; merged back into `v1` 2026-11-20; local, not pushed), `regionality`, `registry`, `geda` (history; all on origin) and
   the `claude/…` remote seed-docs branch. Retired (everything real in them is in `main`): the earlier `dashboard`, `mapfix`, `mapfix2`,
@@ -332,9 +334,8 @@ docs/edop/_v1/           #   V1 development (tracked): dashboard/ (the Dashboard
                           #   because code paths point there, see _INDEX.md), regionality/ (registry + GEDA, interim stop
                           #   2026-11-14; `reg_`-prefixed files; scripts/notebooks/tests use a `regionality/` subfolder).
                           #   Work lives on `v1`.
-docs/design/dashboard/   #   Dashboard design material (tracked since 2026-10-31, text only): Sandbox cheat sheet, WO-01/WO-02 files, examples
-docs/design/             #   deferred_items_register.md (tracked since 2026-12-03); scenarios.md (gitignored)
-docs/design/demo/        #   sandbox_v3 line specs + demo design notes (gitignored)
+docs/design/             #   clone of the private repo edop_design (ignored here): design docs, the deferred items register, the Dashboard cheat sheet
+docs/design/demo/        #   sandbox_v3 line specs + demo design notes (in edop_design)
 docs/edop/pageload_explorer.txt  # per-page pseudocode reference (gitignored) — Explorer done,
                           #   Sandbox/Workbench to follow; consult before re-deriving page behavior
 docs/edop/routes_audit.txt       # every live /api route classified by template/JS caller (gitignored);
