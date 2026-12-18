@@ -1,6 +1,7 @@
 """WO-08 new units: S2.1b when the rain falls, S3.4 lakes and wetlands, S1.4 the basin's other ecoregions, S8.3 the snap, S7.3 the seacoast. Wording lives in profile_templates.md; each feature switches on when the
 template has its trigger key (see KEYS_BY_TRIGGER, read by wo04_fill.check_keys)."""
 from scripts.edop.whg import missing
+from scripts.edop.whg import level as L
 
 # trigger key in the template -> every key the feature reads
 KEYS_BY_TRIGGER = {'S3.4.lakes': {'S3.4', 'S3.4.lakes', 'S3.4.wetlands'},
@@ -35,7 +36,7 @@ def all_keys():
 
 def lake_pct(conn, hid):
     """Lake share of the basin in percent (HydroLAKES limnicity, stored x 10), or None where missing."""
-    v = missing.clean(conn.execute('SELECT lka_pc_sse FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone()[0])
+    v = missing.clean(conn.execute(L.q('SELECT lka_pc_sse FROM public.basin06 WHERE hybas_id = %s'), (hid,)).fetchone()[0])
     return None if v is None else v / 10
 
 
@@ -125,7 +126,7 @@ WHERE b.hybas_id = %s AND ST_Intersects(e.geom_valid, b.geom)"""
 def eco_shares(conn, hid):
     """[(eco_id, name, share of the basin's area)] for every ecoregion that has area in the basin, largest first. The
     shares do not sum to 1 where part of the basin lies outside every ecoregion polygon (coasts, lakes)."""
-    rows = conn.execute(SHARES_SQL, (int(hid),)).fetchall()
+    rows = conn.execute(L.q(SHARES_SQL), (int(hid),)).fetchall()
     return sorted(((int(a), b, float(c)) for a, b, c in rows if c and c > 0), key=lambda r: -r[2])
 
 
@@ -192,21 +193,21 @@ def basin_coast(conn, hid, lat, lon, caspian=None):
     coastline); each None when the coastline is further than COAST_NEAR_DEG. The first says the basin touches the coast
     (S7.2); the second that the edge of the basin nearest the point is the coast (S7.3)."""
     caspian = CASPIAN_IS_COAST if caspian is None else caspian
-    r = conn.execute(f"""WITH b AS (SELECT ST_Boundary(geom) AS o FROM public.basin06 WHERE hybas_id = %s),
+    r = conn.execute(L.q(f"""WITH b AS (SELECT ST_Boundary(geom) AS o FROM public.basin06 WHERE hybas_id = %s),
         n AS (SELECT ST_ClosestPoint(b.o, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) AS g, b.o FROM b)
         SELECT (SELECT min(ST_Distance(k.geom::geography, n.o::geography)) / 1000.0 FROM gaz.ne_coastline_10m k WHERE ST_DWithin(k.geom, n.o, %s) AND {COAST_WHERE[caspian]}),
                (SELECT min(ST_Distance(k.geom::geography, n.g::geography)) / 1000.0 FROM gaz.ne_coastline_10m k WHERE ST_DWithin(k.geom, n.g, %s) AND {COAST_WHERE[caspian]})
-        FROM n""", (int(hid), lon, lat, COAST_NEAR_DEG, COAST_NEAR_DEG)).fetchone()
+        FROM n"""), (int(hid), lon, lat, COAST_NEAR_DEG, COAST_NEAR_DEG)).fetchone()
     return tuple(None if v is None else float(v) for v in r)
 
 
 def point_coast(conn, hid, lat, lon, caspian=None):
     """The second of basin_coast's two distances alone, for a caller that has the outline's distance stored."""
     caspian = CASPIAN_IS_COAST if caspian is None else caspian
-    v = conn.execute(f"""WITH n AS (SELECT ST_ClosestPoint(ST_Boundary(geom), ST_SetSRID(ST_MakePoint(%s, %s), 4326)) AS g
+    v = conn.execute(L.q(f"""WITH n AS (SELECT ST_ClosestPoint(ST_Boundary(geom), ST_SetSRID(ST_MakePoint(%s, %s), 4326)) AS g
                   FROM public.basin06 WHERE hybas_id = %s)
         SELECT (SELECT min(ST_Distance(k.geom::geography, n.g::geography)) / 1000.0 FROM gaz.ne_coastline_10m k WHERE ST_DWithin(k.geom, n.g, %s) AND {COAST_WHERE[caspian]})
-        FROM n""", (lon, lat, int(hid), COAST_NEAR_DEG)).fetchone()[0]
+        FROM n"""), (lon, lat, int(hid), COAST_NEAR_DEG)).fetchone()[0]
     return None if v is None else float(v)
 
 

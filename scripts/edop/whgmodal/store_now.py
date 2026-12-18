@@ -13,10 +13,10 @@ import psycopg
 
 from app.db import signature as S
 from scripts.edop.whg import wo07_rivers as RV
+from scripts.edop.whg import level as L
 
 log = logging.getLogger(__name__)
 
-LEVEL = 6
 FACTS = ('sig', 'row_status', 'land_cover_name', 'ring', 'sub_area', 'up_area', 'lake_pct', 'glc_shares', 'zone_code',
          'zone_name', 'coast_outline_km')
 
@@ -24,7 +24,7 @@ FACTS = ('sig', 'row_status', 'land_cover_name', 'ring', 'sub_area', 'up_area', 
 def load(conn, hid):
     """Everything stored for one Level 06 basin, or None where the basin (or the store) is not there."""
     hid = int(hid)
-    key = (LEVEL, hid)
+    key = (L.get(), hid)
     try:
         row = conn.execute(f'SELECT {", ".join(FACTS)} FROM profile.basin_facts WHERE level = %s AND hybas_id = %s', key).fetchone()
         if row is None:
@@ -37,12 +37,12 @@ def load(conn, hid):
                                        'ORDER BY ord', key).fetchall()
         ids = [n[0] for n in b['neighbours']]
         rings = dict(conn.execute('SELECT hybas_id, ring FROM profile.basin_facts WHERE level = %s AND hybas_id = ANY(%s)',
-                                  (LEVEL, ids)).fetchall())
+                                  (L.get(), ids)).fetchall())
         if len(rings) != len(ids):
             log.warning('profile store: neighbours of basin %s are missing; computing live', hid)
             return None
         b['rings'] = {hid: b['ring'], **rings}
-        built = conn.execute('SELECT min(built_at) FROM profile.build WHERE level = %s', (LEVEL,)).fetchone()[0]
+        built = conn.execute('SELECT min(built_at) FROM profile.build WHERE level = %s', (L.get(),)).fetchone()[0]
         b['built'] = None if built is None else built.astimezone(timezone.utc).date().isoformat()      # the oldest table's
         return b
     except (psycopg.errors.UndefinedTable, psycopg.errors.UndefinedColumn, psycopg.errors.InsufficientPrivilege):
@@ -95,7 +95,7 @@ def basin_lookups(b):
 
 def own_river_order(conn, hid):
     """The largest river class in a basin (wo07_rivers.OWN_SQL's answer) from the stored lengths; live for a basin not stored."""
-    if conn.execute('SELECT 1 FROM profile.basin_facts WHERE level = %s AND hybas_id = %s', (LEVEL, hid)).fetchone() is None:
+    if conn.execute('SELECT 1 FROM profile.basin_facts WHERE level = %s AND hybas_id = %s', (L.get(), hid)).fetchone() is None:
         return RV.own_order(conn, hid)
     return conn.execute('SELECT min(ord_flow)::int FROM profile.river_lengths WHERE level = %s AND hybas_id = %s AND max_km > %s',
-                        (LEVEL, hid, RV.OWN_MIN_KM)).fetchone()[0]
+                        (L.get(), hid, RV.OWN_MIN_KM)).fetchone()[0]

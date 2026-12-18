@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts.edop.whg import missing
+from scripts.edop.whg import level as L
 
 BASE = 'http://localhost:8000'
 ROOT = Path(__file__).resolve().parents[3]
@@ -300,8 +301,8 @@ def get_json(path, **params):
 
 
 def fetch_point(lat, lon):
-    pub = get_json('/api/signature', scope='basin', lat=lat, lon=lon, bands='ABCDE', level=6)
-    ar = get_json('/api/areas', scope='single_basin', lat=lat, lon=lon, level=6, bands='ABCDE', detail='false')
+    pub = get_json('/api/signature', scope='basin', lat=lat, lon=lon, bands='ABCDE', level=L.get())
+    ar = get_json('/api/areas', scope='single_basin', lat=lat, lon=lon, level=L.get(), bands='ABCDE', detail='false')
     return pub, ar
 
 
@@ -349,7 +350,7 @@ def build_facts(lat, lon, conn, pairs, flow, ring=None, rivers=None, fetch=None,
     F['hid'] = hid
     F['rows'] = {r['variable']: r for r in ar['rows']}
     sub = ((basin['sub_area'], basin['up_area']) if basin else
-           conn.execute('SELECT sub_area::float8, up_area::float8 FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone())
+           conn.execute(L.q('SELECT sub_area::float8, up_area::float8 FROM public.basin06 WHERE hybas_id = %s'), (hid,)).fetchone())
     F['sub_area'], F['up_area'] = sub
     p = pairs[pairs['core_id'] == hid].drop_duplicates('nb_id')
     F['n_nb'] = int((p['shared_km'] > 0).sum())

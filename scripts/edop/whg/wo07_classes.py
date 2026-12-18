@@ -3,6 +3,7 @@ land cover (S5.1c) and the aridity class (S2.4). Wording lives in profile_templa
 import math
 
 from scripts.edop.whg import missing
+from scripts.edop.whg import level as L
 
 # FAO Guidelines for soil description (2006), Table 7, slope gradient classes: (upper limit in percent, name).
 # The table's three classes under 1% (flat, level, nearly level) are merged into 'level': the words are near-synonyms and slope is stored only to 0.1 degree (0.17%)
@@ -93,7 +94,7 @@ def texture(sa, si, cl):
 def glc_shares(conn, hid):
     """[(share %, GLC2000 label)] for the basin, largest first."""
     cols = ', '.join(f'glc_pc_s{i:02d}' for i in range(1, 23))
-    row = conn.execute(f'SELECT {cols} FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone()
+    row = conn.execute(L.q(f'SELECT {cols} FROM public.basin06 WHERE hybas_id = %s'), (hid,)).fetchone()
     row = None if row is None else [missing.clean(v) for v in row]
     lab = dict(conn.execute('SELECT * FROM public.lu_glc').fetchall())
     return sorted(((row[i], int(i + 1), lab[str(i + 1)]) for i in range(22) if row[i]), reverse=True) if row else []
@@ -101,7 +102,7 @@ def glc_shares(conn, hid):
 
 def zone(conn, hid):
     """(GEnS zone code, name) of the basin, or (None, None) where missing."""
-    code = missing.clean(conn.execute('SELECT clz_cl_smj FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone()[0])
+    code = missing.clean(conn.execute(L.q('SELECT clz_cl_smj FROM public.basin06 WHERE hybas_id = %s'), (hid,)).fetchone()[0])
     name = conn.execute('SELECT genz_name FROM public.lu_clz WHERE genz_id = %s', (int(code),)).fetchone() if code is not None else None
     return (int(code), name[0]) if name else (None, None)
 

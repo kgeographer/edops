@@ -26,6 +26,7 @@ from scripts.edop.areas import engine as E
 from scripts.edop.whg import wo07_classes, wo08_units
 from scripts.edop.whgmodal import flow_now, ring_now
 from scripts.shared.db_utils import db_connect
+from scripts.edop.whg import level as L
 
 POINT_ONLY = ('elev_point', 'relief_range_m', 'relief_position')
 POINTS_CSV = 'output/edop/whgmodal/wo04/points.csv'
@@ -111,7 +112,7 @@ def ring_values(conn, hid):
 def facts_row(conn, level, hid, lat, lon, engine_rows):
     rows = engine_rows.rows(hid)
     lc = next((r['representative_raw'] for r in rows if r['variable'] == 'land_cover_name'), None)
-    sub, up = conn.execute('SELECT sub_area::float8, up_area::float8 FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone()
+    sub, up = conn.execute(L.q('SELECT sub_area::float8, up_area::float8 FROM public.basin06 WHERE hybas_id = %s'), (hid,)).fetchone()
     code, name = wo07_classes.zone(conn, hid)
     return (level, hid, json.dumps(stored_signature(lat, lon, level)), json.dumps([[r['variable'], r['status']] for r in rows]), lc,
             json.dumps(ring_values(conn, hid)), sub, up, wo08_units.lake_pct(conn, hid), json.dumps(wo07_classes.glc_shares(conn, hid)),
@@ -120,14 +121,14 @@ def facts_row(conn, level, hid, lat, lon, engine_rows):
 
 def basin_points(conn, trial):
     """[(hybas_id, lat, lon)] with a point inside each basin; a trial takes the WO-01 sample first, then by md5 of the id."""
-    d = pd.DataFrame(conn.execute('SELECT hybas_id, ST_Y(ST_PointOnSurface(geom)), ST_X(ST_PointOnSurface(geom)), md5(hybas_id::text) '
-                                  'FROM public.basin06').fetchall(), columns=['hid', 'lat', 'lon', 'md5'])
+    d = pd.DataFrame(conn.execute(L.q('SELECT hybas_id, ST_Y(ST_PointOnSurface(geom)), ST_X(ST_PointOnSurface(geom)), md5(hybas_id::text) '
+                                  'FROM public.basin06')).fetchall(), columns=['hid', 'lat', 'lon', 'md5'])
     if trial:
         p = pd.read_csv(POINTS_CSV, dtype={'label': str})
         first = [int(x) for x in p['label'] if x.isdigit()]
         named = p[~p['label'].str.isdigit()]          # the slow river cases (Cusco, Iquitos)
         first += [int(r[0]) for q in named.itertuples() for r in conn.execute(
-            'SELECT hybas_id FROM public.basin06 WHERE ST_Intersects(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1',
+            L.q('SELECT hybas_id FROM public.basin06 WHERE ST_Intersects(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1'),
             (q.lon, q.lat)).fetchall()]
         d['first'] = ~d['hid'].isin(first)
         d = d.sort_values(['first', 'md5']).head(trial)
@@ -138,7 +139,7 @@ def stamp(conn, table, level, n_rows, sources):
     commit = subprocess.run(['git', 'log', '-1', '--format=%h', '--', 'scripts', 'app'], capture_output=True, text=True).stdout.strip()
     conn.execute(f'INSERT INTO {SCHEMA}.build VALUES (%s,%s,now(),%s,%s,%s) ON CONFLICT (table_name, level) DO UPDATE '
                  'SET built_at = now(), n_rows = excluded.n_rows, code_commit = excluded.code_commit, sources = excluded.sources',
-                 (table, level, n_rows, commit, sources))
+                 (table, level, n_rows, commit, sources.replace('basin06', f'basin0{level}')))
     conn.commit()
 
 
@@ -168,7 +169,7 @@ WHERE b.hybas_id = %s GROUP BY r.ord_flow ORDER BY r.ord_flow
 
 
 def river_rows(conn, level, hid):
-    return [(level, hid, c, km) for c, km in conn.execute(RIVER_SQL, (hid,)).fetchall()]
+    return [(level, hid, c, km) for c, km in conn.execute(L.q(RIVER_SQL), (hid,)).fetchall()]
 
 
 SIMPLE = {'neighbours': (neighbour_rows, 6, 'BasinATLAS v1.0 (basin06)'),
@@ -202,8 +203,11 @@ def build_simple(conn, table, level, points):
 
 
 def build(conn, level=6, tables=TABLES, trial=None):
-    if level != 6:
-        raise SystemExit('Only Level 6 so far: the lookups reused here name public.basin06.')
+    with L.at(level):          # every lookup reused here reads the level's own basin table
+        _build(conn, level, tables, trial)
+
+
+def _build(conn, level, tables, trial):
     conn.execute(DDL.replace('profile.', f'{SCHEMA}.').replace('EXISTS profile;', f'EXISTS {SCHEMA};'))
     conn.commit()
     for table in [t for t in TABLES if t in tables]:       # neighbours before flow

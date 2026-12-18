@@ -6,16 +6,18 @@ topological link, not surface flow). The neighbour is dn1/dnN if it is on the co
 the core is on its chain, otherwise same (both chains end at the same basin) or other. The Level 06 topology (16,397 rows)
 is read once and kept in memory. Checked against the saved table: whgm_wo01_flow_compare.py.
 """
+from scripts.edop.whg import level as L
 _TOPO = {}
 LIMIT = 5000
 
 
 def topology(conn):
-    """{hybas_id: (next_down, endo)} for every Level 06 basin, read once."""
-    if not _TOPO:
-        _TOPO.update({int(h): (int(n), int(e)) for h, n, e in
-                      conn.execute('SELECT hybas_id, next_down, endo FROM public.basin06').fetchall()})
-    return _TOPO
+    """{hybas_id: (next_down, endo)} for every basin of the current level, read once per level."""
+    n = L.get()
+    if n not in _TOPO:
+        _TOPO[n] = {int(h): (int(d), int(e)) for h, d, e in
+                    conn.execute(L.q('SELECT hybas_id, next_down, endo FROM public.basin06')).fetchall()}
+    return _TOPO[n]
 
 
 def _chain(h, topo):
