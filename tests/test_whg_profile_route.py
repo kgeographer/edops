@@ -319,3 +319,16 @@ def test_a_large_catchment_ratio_has_a_thousands_separator():
     """Templates v28 (whgm WO-08): Koblenz's Level 8 basin, 34 km², under a catchment 3,204 times its size."""
     s3 = next(s["text"] for s in _get(lat=50.353328, lon=7.594395, level=8, name="Koblenz").json()["sections"] if s["id"] == "S3")
     assert "3,204 times the size of the local basin" in s3
+
+
+def test_swagger_shows_real_level_8_examples_for_get_and_post():
+    """whgm WO-08a item 4: real responses, not "string"; rebuild them with whgm_wo08a_swagger_examples.py if this fails."""
+    p = app.openapi()["paths"]["/api/profile"]
+    for m, hid in (("get", 2080616700), ("post", 2080420340)):
+        (ex,) = p[m]["responses"]["200"]["content"]["application/json"]["examples"].values()
+        v = ex["value"]
+        assert v["hybas_id"] == hid and v["level_requested"] == v["level_served"] == 8 and v["name_given"] is False
+        assert v["sections"][0]["text"].startswith("This place sits")
+    got = client.get("/api/profile", params=dict(lat=41.72, lon=44.79, level=8)).json()
+    (ex,) = p["get"]["responses"]["200"]["content"]["application/json"]["examples"].values()
+    assert got["template_version"] == ex["value"]["template_version"] and [s["id"] for s in got["sections"]] == [s["id"] for s in ex["value"]["sections"]]

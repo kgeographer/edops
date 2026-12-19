@@ -41,7 +41,16 @@ def _by_basin(stamp: int) -> dict:
     return out
 
 
-@router.get("/profile", summary="Environmental profile of a place")
+_EXAMPLES = Path(__file__).resolve().parents[1] / "data" / "profile" / "examples"
+
+
+def _example(name, summary):
+    """A real response for Swagger (scripts/edop/whgmodal/whgm_wo08a_swagger_examples.py)."""
+    return {200: {"content": {"application/json": {"examples": {name: {"summary": summary, "value": json.loads((_EXAMPLES / f"{name}.json").read_text())}}}}}}
+
+
+@router.get("/profile", summary="Environmental profile of a place",
+            responses=_example("get_tbilisi_l8", "Tbilisi at Level 8, no name (as WHG calls it)"))
 def get_profile(level: int = Query(6, description="Basin hierarchy level: 6 (the default) or 8. A Level 8 basin is about a tenth the size of a Level 6 one (medians about 480 and 5,300 km²), so the profile describes the ground closer to the place and compares it with its own, smaller neighbours."),
                 lat: Optional[float] = Query(None, ge=-90, le=90, description="Latitude of the place, decimal degrees, in [-90, 90]. Required (with lon)."),
                 lon: Optional[float] = Query(None, ge=-180, le=180, description="Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat)."),
@@ -176,7 +185,8 @@ class LocusBody(BaseModel):
         return pts
 
 
-@router.post("/profile", summary="Environmental profile of a place given by several points")
+@router.post("/profile", summary="Environmental profile of a place given by several points",
+             responses=_example("post_koblenz_l8", "Koblenz, seven points, Level 8, no name (as WHG calls it)"))
 def post_profile(body: LocusBody, request: Request, background: BackgroundTasks, response: Response):
     """Environmental profile of a place given by several points (for example a WHG locus): one profile, naming the other basins the points fall in.
 
