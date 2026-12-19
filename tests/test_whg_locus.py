@@ -177,14 +177,21 @@ def test_bangor_post_matches_its_get():
     assert {k: v for k, v in p.items() if k not in drop} == {k: v for k, v in g.items() if k not in drop}
 
 
-def test_a_level_8_post_resolves_its_points_at_level_8():
-    """whgm WO-08; the expected basins are WO-07a's."""
-    d = _post(points=_points("koblenz"), level=8).json()
-    assert d["level_requested"] == d["level_served"] == 8 and d["hybas_id"] == d["locus"]["medoid"]["hybas_id"] == 2080420340
-    o = d["locus"]["other_basins"]
-    assert [(b["hybas_id"], b["points"], b["relation"]) for b in o] == [(2080420240, 4, "same")]
-    assert all(str(p["hybas_id"])[1:3] == "08" for p in d["locus"]["points_used"])   # the level is digits 2 and 3 of a HydroBASINS id
-    assert "points given for" in _s6(d)["text"]
+@pytest.mark.parametrize("key, basin, used, set_aside, others", [
+    ("koblenz", 2080420340, 7, 0, [(2080420240, 4, "same")]),
+    ("khartoum", 1080601190, 5, 1, [(1080601200, 2, "same")]),     # one point over 5 km from the medoid
+    ("porto", 2080019150, 5, 0, []),
+    ("bangor", 2080050340, 1, 0, []),                               # two points, one distinct
+])
+def test_a_level_8_post_resolves_its_points_at_level_8(key, basin, used, set_aside, others):
+    """whgm WO-08; the expected values are WO-07a's (and the alpha's, 19 Dec). No name, as WHG sends."""
+    d = _post(points=_points(key), level=8).json()
+    L = d["locus"]
+    assert d["level_requested"] == d["level_served"] == 8 and d["hybas_id"] == L["medoid"]["hybas_id"] == basin
+    assert (len(L["points_used"]), len(L["points_set_aside"])) == (used, set_aside)
+    assert [(b["hybas_id"], b["points"], b["relation"]) for b in L["other_basins"]] == others
+    assert all(str(p["hybas_id"])[1:3] == "08" for p in L["points_used"])   # the level is digits 2 and 3 of a HydroBASINS id
+    assert ("points given for the place" in _s6(d)["text"]) == bool(others)
 
 
 @pytest.mark.parametrize("body", [
