@@ -10,13 +10,20 @@ Values and statuses come from the code that produces them today, not from copies
   river_lengths   per river class (ord_flow), the longest length of one reach inside the basin; the cutoff
                   (wo07_rivers.OWN_MIN_KM) is applied when read: min(ord_flow) WHERE max_km > cutoff is OWN_SQL's answer
 
-Usage: python -m scripts.edop.whgmodal.whgm_wo04_build_store [--level 6] [--table NAME ...] [--trial N]
-No --table builds every table. --trial N builds N basins only (the WO-01 sample first); it replaces the level's rows.
+Usage: python -m scripts.edop.whgmodal.whgm_wo04_build_store [--level 6] [--table NAME ...] [--trial N | --basins FILE]
+       [--schema NAME] [--resume] [--limit N] [--log FILE]
+No --table builds every table. --trial N builds N basins only (the WO-01 sample first); --basins FILE the ids listed.
+A table is built in chunks of CHUNK basins, each committed with a record in `progress`: --resume carries on from there
+(without it the level's rows are replaced); --limit N stops a table after N basins (to show the resume). --log writes
+timings and the CPU and memory of this process and its database backend, sampled every few seconds (whgm WO-07).
 """
 import argparse
 import json
 import subprocess
+import threading
 import time
+
+import psutil
 
 import pandas as pd
 from fastapi.encoders import jsonable_encoder
@@ -54,6 +61,8 @@ CREATE TABLE IF NOT EXISTS profile.river_lengths (
 CREATE TABLE IF NOT EXISTS profile.point_elevation (   -- a cache the app fills (app/db/signature.py); never rebuilt or emptied
   lat numeric(8,5), lon numeric(8,5), elev float8, source text, dataset text, resolution_m int,
   fetched_at timestamptz DEFAULT now(), PRIMARY KEY (lat, lon));
+CREATE TABLE IF NOT EXISTS profile.progress (   -- basins done, per table and level: what --resume skips
+  table_name text, level smallint, hybas_id bigint, PRIMARY KEY (table_name, level, hybas_id));
 CREATE TABLE IF NOT EXISTS profile.build (
   table_name text, level smallint, built_at timestamptz, n_rows int, code_commit text, sources text,
   PRIMARY KEY (table_name, level));
@@ -119,8 +128,20 @@ def facts_row(conn, level, hid, lat, lon, engine_rows):
             code, name, wo08_units.basin_coast(conn, hid, lat, lon)[0])
 
 
+BASINS = None       # --basins: the ids to build (in this order)
+
+
 def basin_points(conn, trial):
-    """[(hybas_id, lat, lon)] with a point inside each basin; a trial takes the WO-01 sample first, then by md5 of the id."""
+    """[(hybas_id, lat, lon)] with a point inside each basin; a trial takes the WO-01 sample first, then by md5 of the id;
+    with BASINS, exactly those basins."""
+    if BASINS:
+        got = {int(h): (float(a), float(o)) for h, a, o in conn.execute(L.q(
+            'SELECT hybas_id::bigint, ST_Y(ST_PointOnSurface(geom)), ST_X(ST_PointOnSurface(geom)) FROM public.basin06 '
+            'WHERE hybas_id = ANY(%s)'), (BASINS,)).fetchall()}
+        missing_ids = [h for h in BASINS if h not in got]
+        if missing_ids:
+            raise SystemExit(f'not Level {L.get()} basins: {missing_ids[:5]}')
+        return [(h, *got[h]) for h in BASINS]
     d = pd.DataFrame(conn.execute(L.q('SELECT hybas_id, ST_Y(ST_PointOnSurface(geom)), ST_X(ST_PointOnSurface(geom)), md5(hybas_id::text) '
                                   'FROM public.basin06')).fetchall(), columns=['hid', 'lat', 'lon', 'md5'])
     if trial:
@@ -179,24 +200,63 @@ SIMPLE = {'neighbours': (neighbour_rows, 6, 'BasinATLAS v1.0 (basin06)'),
 TABLES = ['basin_facts', *SIMPLE]
 
 
+CHUNK = 50          # basins per commit
+RESUME, LIMIT = False, None
+
+
+def todo(conn, table, level, points):
+    """The points still to build: all (and the level's rows and progress cleared), or with RESUME those not recorded."""
+    if RESUME:
+        done = {r[0] for r in conn.execute(f'SELECT hybas_id FROM {SCHEMA}.progress WHERE table_name = %s AND level = %s',
+                                           (table, level)).fetchall()}
+        points = [p for p in points if p[0] not in done]
+        print(f'{table}: resuming, {len(done)} done, {len(points)} to do', flush=True)
+    else:
+        conn.execute(f'DELETE FROM {SCHEMA}.{table} WHERE level = %s', (level,))
+        conn.execute(f'DELETE FROM {SCHEMA}.progress WHERE table_name = %s AND level = %s', (table, level))
+        conn.commit()
+    return points[:LIMIT] if LIMIT else points
+
+
+def chunks(conn, table, level, points, insert_rows):
+    """Build points in chunks; each chunk's rows and its progress records are committed together. (n_rows, failed)."""
+    n, failed, t0 = 0, [], time.perf_counter()
+    for i in range(0, len(points), CHUNK):
+        part = points[i:i + CHUNK]
+        for hid, lat, lon in part:
+            try:
+                with conn.transaction():
+                    n += insert_rows(hid, lat, lon)
+            except Exception as e:
+                failed.append((hid, f'{type(e).__name__}: {e}'[:200]))
+        conn.cursor().executemany(f'INSERT INTO {SCHEMA}.progress VALUES (%s, %s, %s) ON CONFLICT DO NOTHING',
+                                  [(table, level, h) for h, _, _ in part])
+        conn.commit()
+        if (i // CHUNK + 1) % 80 == 0:
+            print(f'  {table}: {i + len(part)} of {len(points)} | {time.perf_counter() - t0:.0f}s | failed {len(failed)}', flush=True)
+    return n, failed
+
+
+def level_rows(conn, table, level):
+    return conn.execute(f'SELECT count(*) FROM {SCHEMA}.{table} WHERE level = %s', (level,)).fetchone()[0]
+
+
 def build_simple(conn, table, level, points):
-    """One of the per-basin list tables, replaced for the level."""
+    """One of the per-basin list tables, for the level (replaced, or resumed)."""
     make, n_cols, sources = SIMPLE[table]
     t0 = time.perf_counter()
-    conn.execute(f'DELETE FROM {SCHEMA}.{table} WHERE level = %s', (level,))
-    n, failed = 0, []
-    for i, (hid, _, _) in enumerate(points, 1):
-        try:
-            with conn.transaction(), conn.cursor() as cur:
-                rows = make(conn, level, hid)
-                cur.executemany(f'INSERT INTO {SCHEMA}.{table} VALUES ({",".join(["%s"] * n_cols)})', rows)
-            n += len(rows)
-        except Exception as e:
-            failed.append((hid, f'{type(e).__name__}: {e}'[:200]))
-        if i % 4000 == 0:
-            print(f'  {table}: {i} of {len(points)} | {time.perf_counter() - t0:.0f}s | failed {len(failed)}', flush=True)
-    stamp(conn, table, level, n, sources)
-    print(f'{table}: {n} rows, {len(failed)} failed | total {time.perf_counter() - t0:.1f}s | size {size_of(conn, table)}', flush=True)
+    points = todo(conn, table, level, points)
+
+    def insert(hid, lat, lon):
+        rows = make(conn, level, hid)
+        with conn.cursor() as cur:
+            cur.executemany(f'INSERT INTO {SCHEMA}.{table} VALUES ({",".join(["%s"] * n_cols)})', rows)
+        return len(rows)
+    n, failed = chunks(conn, table, level, points, insert)
+    stamp(conn, table, level, level_rows(conn, table, level), sources)
+    PHASES.append(dict(table=table, basins=len(points), rows=n, failed=len(failed), seconds=time.perf_counter() - t0))
+    print(f'{table}: {len(points)} basins, {n} rows, {len(failed)} failed | total {time.perf_counter() - t0:.1f}s | '
+          f'size {size_of(conn, table)}', flush=True)
     for f in failed[:10]:
         print('  failed', *f)
     return failed
@@ -220,20 +280,18 @@ def _build(conn, level, tables, trial):
 def build_basin_facts(conn, level=6, trial=None):
     points = basin_points(conn, trial)
     t0 = time.perf_counter()
+    points = todo(conn, 'basin_facts', level, points)
     engine_rows = EngineRows(conn, level, [h for h, _, _ in points])
     t_load = time.perf_counter() - t0
-    conn.execute(f'DELETE FROM {SCHEMA}.basin_facts WHERE level = %s', (level,))
-    failed = []
-    for i, (hid, lat, lon) in enumerate(points, 1):
-        try:
-            with conn.transaction():
-                conn.execute(f'INSERT INTO {SCHEMA}.basin_facts VALUES ({",".join(["%s"] * 13)})',
-                             facts_row(conn, level, hid, lat, lon, engine_rows))
-        except Exception as e:
-            failed.append((hid, f'{type(e).__name__}: {e}'[:200]))
-        if i % 1000 == 0:
-            print(f'  {i} of {len(points)} | {time.perf_counter() - t0:.0f}s | failed {len(failed)}', flush=True)
-    stamp(conn, 'basin_facts', level, len(points) - len(failed), 'BasinATLAS v1.0 (basin06); Natural Earth 10m coastline')
+    PHASES.append(dict(table='basin_facts: load and rank', basins=len(points), seconds=t_load))
+
+    def insert(hid, lat, lon):
+        conn.execute(f'INSERT INTO {SCHEMA}.basin_facts VALUES ({",".join(["%s"] * 13)})', facts_row(conn, level, hid, lat, lon, engine_rows))
+        return 1
+    _, failed = chunks(conn, 'basin_facts', level, points, insert)
+    stamp(conn, 'basin_facts', level, level_rows(conn, 'basin_facts', level), 'BasinATLAS v1.0 (basin06); Natural Earth 10m coastline')
+    PHASES.append(dict(table='basin_facts: rows', basins=len(points), rows=len(points) - len(failed), failed=len(failed),
+                       seconds=time.perf_counter() - t0 - t_load))
     print(f'basin_facts: {len(points) - len(failed)} rows, {len(failed)} failed | load and rank {t_load:.1f}s | '
           f'total {time.perf_counter() - t0:.1f}s | size {size_of(conn, "basin_facts")}')
     for f in failed[:10]:
@@ -241,11 +299,55 @@ def build_basin_facts(conn, level=6, trial=None):
     return points, failed
 
 
+PHASES = []          # per table: basins, rows, seconds (for --log)
+
+
+class Sampler(threading.Thread):
+    """CPU (% of one core) and resident memory of this process and of its database backend, every `every` seconds."""
+
+    def __init__(self, backend_pid, every=2.0):
+        super().__init__(daemon=True)
+        self.procs = {'python': psutil.Process(), 'backend': psutil.Process(backend_pid)}
+        self.every, self.samples, self.stop = every, [], threading.Event()
+        for p in self.procs.values():
+            p.cpu_percent(None)
+
+    def run(self):
+        while not self.stop.wait(self.every):
+            row = dict(t=time.time(), phase=len(PHASES))
+            for k, p in self.procs.items():
+                with p.oneshot():
+                    row[f'{k}_cpu'], row[f'{k}_rss_mb'] = p.cpu_percent(None), p.memory_info().rss / 2 ** 20
+            self.samples.append(row)
+
+
+def machine():
+    vm = psutil.virtual_memory()
+    return dict(cores=psutil.cpu_count(), cores_physical=psutil.cpu_count(logical=False), mem_gb=round(vm.total / 2 ** 30, 1),
+                mem_available_gb=round(vm.available / 2 ** 30, 1), load_avg=[round(x, 2) for x in psutil.getloadavg()])
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--level', type=int, default=6)
     ap.add_argument('--trial', type=int)
+    ap.add_argument('--basins')
+    ap.add_argument('--schema', default='profile')
+    ap.add_argument('--resume', action='store_true')
+    ap.add_argument('--limit', type=int)
+    ap.add_argument('--log')
     ap.add_argument('--table', action='append', choices=TABLES)
     a = ap.parse_args()
+    SCHEMA, RESUME, LIMIT = a.schema, a.resume, a.limit
+    if a.basins:
+        BASINS = [int(x) for x in open(a.basins).read().split()]
     with db_connect() as conn:
+        sampler = Sampler(conn.info.backend_pid) if a.log else None   # the backend is local (same machine) in both places
+        if sampler:
+            sampler.start()
+        t0, start = time.perf_counter(), machine()
         build(conn, a.level, a.table or TABLES, a.trial)
+        if sampler:
+            sampler.stop.set(); sampler.join()
+            json.dump(dict(machine=start, level=a.level, schema=SCHEMA, resume=RESUME, limit=LIMIT, total_seconds=time.perf_counter() - t0,
+                           phases=PHASES, samples=sampler.samples), open(a.log, 'w'), indent=1)

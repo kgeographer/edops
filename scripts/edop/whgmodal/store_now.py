@@ -17,6 +17,7 @@ from scripts.edop.whg import level as L
 
 log = logging.getLogger(__name__)
 
+SCHEMA = 'profile'   # the store's schema; whgm WO-07 reads its trial schema
 FACTS = ('sig', 'row_status', 'land_cover_name', 'ring', 'sub_area', 'up_area', 'lake_pct', 'glc_shares', 'zone_code',
          'zone_name', 'coast_outline_km')
 
@@ -26,23 +27,23 @@ def load(conn, hid):
     hid = int(hid)
     key = (L.get(), hid)
     try:
-        row = conn.execute(f'SELECT {", ".join(FACTS)} FROM profile.basin_facts WHERE level = %s AND hybas_id = %s', key).fetchone()
+        row = conn.execute(f'SELECT {", ".join(FACTS)} FROM {SCHEMA}.basin_facts WHERE level = %s AND hybas_id = %s', key).fetchone()
         if row is None:
             return None
         b = dict(zip(FACTS, row), hybas_id=hid)
-        b['neighbours'] = conn.execute('SELECT nb_id, nb_area_km2, shared_km FROM profile.neighbours WHERE level = %s AND hybas_id = %s '
+        b['neighbours'] = conn.execute(f'SELECT nb_id, nb_area_km2, shared_km FROM {SCHEMA}.neighbours WHERE level = %s AND hybas_id = %s '
                                        'ORDER BY ord', key).fetchall()
-        b['flow'] = dict(conn.execute('SELECT nb_id, flow_class FROM profile.flow WHERE level = %s AND hybas_id = %s', key).fetchall())
-        b['eco_shares'] = conn.execute('SELECT eco_id, eco_name, share FROM profile.eco_shares WHERE level = %s AND hybas_id = %s '
+        b['flow'] = dict(conn.execute(f'SELECT nb_id, flow_class FROM {SCHEMA}.flow WHERE level = %s AND hybas_id = %s', key).fetchall())
+        b['eco_shares'] = conn.execute(f'SELECT eco_id, eco_name, share FROM {SCHEMA}.eco_shares WHERE level = %s AND hybas_id = %s '
                                        'ORDER BY ord', key).fetchall()
         ids = [n[0] for n in b['neighbours']]
-        rings = dict(conn.execute('SELECT hybas_id, ring FROM profile.basin_facts WHERE level = %s AND hybas_id = ANY(%s)',
+        rings = dict(conn.execute(f'SELECT hybas_id, ring FROM {SCHEMA}.basin_facts WHERE level = %s AND hybas_id = ANY(%s)',
                                   (L.get(), ids)).fetchall())
         if len(rings) != len(ids):
             log.warning('profile store: neighbours of basin %s are missing; computing live', hid)
             return None
         b['rings'] = {hid: b['ring'], **rings}
-        built = conn.execute('SELECT min(built_at) FROM profile.build WHERE level = %s', (L.get(),)).fetchone()[0]
+        built = conn.execute(f'SELECT min(built_at) FROM {SCHEMA}.build WHERE level = %s', (L.get(),)).fetchone()[0]
         b['built'] = None if built is None else built.astimezone(timezone.utc).date().isoformat()      # the oldest table's
         return b
     except (psycopg.errors.UndefinedTable, psycopg.errors.UndefinedColumn, psycopg.errors.InsufficientPrivilege):
@@ -95,7 +96,7 @@ def basin_lookups(b):
 
 def own_river_order(conn, hid):
     """The largest river class in a basin (wo07_rivers.OWN_SQL's answer) from the stored lengths; live for a basin not stored."""
-    if conn.execute('SELECT 1 FROM profile.basin_facts WHERE level = %s AND hybas_id = %s', (L.get(), hid)).fetchone() is None:
+    if conn.execute(f'SELECT 1 FROM {SCHEMA}.basin_facts WHERE level = %s AND hybas_id = %s', (L.get(), hid)).fetchone() is None:
         return RV.own_order(conn, hid)
-    return conn.execute('SELECT min(ord_flow)::int FROM profile.river_lengths WHERE level = %s AND hybas_id = %s AND max_km > %s',
+    return conn.execute(f'SELECT min(ord_flow)::int FROM {SCHEMA}.river_lengths WHERE level = %s AND hybas_id = %s AND max_km > %s',
                         (L.get(), hid, RV.OWN_MIN_KM)).fetchone()[0]
