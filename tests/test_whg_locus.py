@@ -177,9 +177,14 @@ def test_bangor_post_matches_its_get():
     assert {k: v for k, v in p.items() if k not in drop} == {k: v for k, v in g.items() if k not in drop}
 
 
-def test_a_level_8_post_is_served_from_level_6():
+def test_a_level_8_post_resolves_its_points_at_level_8():
+    """whgm WO-08; the expected basins are WO-07a's."""
     d = _post(points=_points("koblenz"), level=8).json()
-    assert d["level_requested"] == 8 and d["level_served"] == 6 and d["locus"]["medoid"]["hybas_id"] == d["hybas_id"]
+    assert d["level_requested"] == d["level_served"] == 8 and d["hybas_id"] == d["locus"]["medoid"]["hybas_id"] == 2080420340
+    o = d["locus"]["other_basins"]
+    assert [(b["hybas_id"], b["points"], b["relation"]) for b in o] == [(2080420240, 4, "same")]
+    assert all(str(p["hybas_id"])[1:3] == "08" for p in d["locus"]["points_used"])   # the level is digits 2 and 3 of a HydroBASINS id
+    assert "points given for" in _s6(d)["text"]
 
 
 @pytest.mark.parametrize("body", [

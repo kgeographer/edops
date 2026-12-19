@@ -55,13 +55,24 @@ def test_a_place_in_no_basin_is_a_404_with_a_reason():
     assert sea.status_code == 404 and sea.json()["reason"] == "no_basin_nearby" and sea.json()["nearest_basin_km"] > 5
 
 
-def test_a_level_8_request_gets_the_level_6_parent():
+def test_a_level_8_request_gets_its_level_8_basin():
     rec = STORED["tbilisi"]
     r8 = _get(lat=rec["lat"], lon=rec["lon"], level=8, name="Tbilisi").json()
-    r6 = _get(lat=rec["lat"], lon=rec["lon"], level=6, name="Tbilisi").json()
-    assert r8["level_requested"] == 8 and r8["level_served"] == 6 and "Level 6 parent" in r8["level_note"]
-    assert r8["hybas_id"] == r6["hybas_id"] == rec["hybas_id"]
-    assert "level_note" not in r6
+    r6 = _get(lat=rec["lat"], lon=rec["lon"], name="Tbilisi").json()
+    assert r8["level_requested"] == r8["level_served"] == 8 and r8["hybas_id"] == 2080616700 and not r8["store_fallback"]
+    assert r6["level_requested"] == r6["level_served"] == 6 and r6["hybas_id"] == rec["hybas_id"]
+    assert "level_note" not in r8 and "level_note" not in r6
+    assert {s["id"]: s["text"] for s in r8["sections"]} != {s["id"]: s["text"] for s in r6["sections"]}
+
+
+def test_a_level_8_basin_not_in_the_store_is_computed_live_and_says_so(monkeypatch):
+    rec = STORED["tbilisi"]
+    stored = _get(lat=rec["lat"], lon=rec["lon"], level=8, name="Tbilisi").json()
+    monkeypatch.setattr(settings, "EDOPS_PROFILE_STORE", False)
+    live = _get(lat=rec["lat"], lon=rec["lon"], level=8, name="Tbilisi").json()
+    assert live["store_fallback"] and live["store_built"] is None and live["hybas_id"] == stored["hybas_id"]
+    drop = ("Setting",)    # the point elevation is looked up anew
+    assert [s["text"] for s in live["sections"] if s["title"] not in drop] == [s["text"] for s in stored["sections"] if s["title"] not in drop]
 
 
 def test_a_point_just_off_the_coast_is_moved_and_says_so():
@@ -289,3 +300,22 @@ def test_the_signature_link_points_at_the_site_the_setting_names(monkeypatch):
     assert _get(**p).json()["links"]["signature"].startswith("https://edops.computingplace.org/api/signature?scope=basin")
     monkeypatch.setattr(settings, "EDOPS_PUBLIC_URL", "https://edopsv1a.computingplace.org")
     assert _get(**p).json()["links"]["signature"].startswith("https://edopsv1a.computingplace.org/api/signature?scope=basin")
+
+
+def test_a_water_bodies_basin_with_few_lakes_names_no_rock():
+    """Templates v28 (whgm WO-08): GLiM "Water Bodies" as the main lithology but 0.6% lakes (Alexandria's Level 8 basin)."""
+    s4 = next(s["text"] for s in _get(lat=31.2, lon=29.92, level=8, name="Alexandria").json()["sections"] if s["id"] == "S4")
+    assert "No rock type is mapped for most of the basin." in s4 and "underlying rock" not in s4 and "open water" not in s4
+
+
+def test_a_water_bodies_basin_mostly_under_lakes_says_open_water():
+    """Templates v28: Level 8 basin 1080349680 on Lake Nasser, 62.8% lakes."""
+    d = _get(lat=23.0155, lon=32.8957, level=8).json()
+    s4 = next(s["text"] for s in d["sections"] if s["id"] == "S4")
+    assert d["hybas_id"] == 1080349680 and "Much of the basin is open water, with no rock mapped beneath it." in s4 and "underlying rock" not in s4
+
+
+def test_a_large_catchment_ratio_has_a_thousands_separator():
+    """Templates v28 (whgm WO-08): Koblenz's Level 8 basin, 34 km², under a catchment 3,204 times its size."""
+    s3 = next(s["text"] for s in _get(lat=50.353328, lon=7.594395, level=8, name="Koblenz").json()["sections"] if s["id"] == "S3")
+    assert "3,204 times the size of the local basin" in s3

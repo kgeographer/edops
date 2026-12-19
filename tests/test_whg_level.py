@@ -41,14 +41,13 @@ def test_flow_topology_is_read_per_level(conn):
     assert len(flow_now.topology(conn)) == n6
 
 
-def test_a_level_8_request_is_still_served_from_its_level_6_parent(conn):
+def test_a_level_8_request_profiles_the_level_8_basin_from_the_store(conn):
+    """whgm WO-08: no longer the Level 6 parent."""
     rec, _ = PR.build_profile(conn, *TBILISI, level=8, name='Tbilisi')
-    assert conn.execute('SELECT 1 FROM public.basin06 WHERE hybas_id = %s', (rec['hybas_id'],)).fetchone()
-
-
-def test_the_trial_profiles_the_level_8_basin_itself(conn):
-    rec, _ = PR.build_profile(conn, *TBILISI, name='Tbilisi', profile_level=8)
-    hid = rec['hybas_id']
-    assert conn.execute('SELECT 1 FROM public.basin08 WHERE hybas_id = %s', (hid,)).fetchone()
-    assert not conn.execute('SELECT 1 FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone()
+    assert rec['hybas_id'] == 2080616700 and not rec['store_fallback']
     assert rec['sections'] and L.get() == 6
+
+
+def test_level_6_is_still_the_default(conn):
+    rec, _ = PR.build_profile(conn, *TBILISI, name='Tbilisi')
+    assert rec['hybas_id'] == 2060616700

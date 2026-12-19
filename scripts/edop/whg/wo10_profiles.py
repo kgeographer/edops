@@ -67,6 +67,8 @@ def frame_key(sec, U):
         return 'S1.frame.nogist'
     if sec == 'S8' and not U.get('S8.1b', {}).get('ok') and 'S8.frame.noyears' in text:
         return 'S8.frame.noyears'
+    if sec == 'S4' and W.s4_frame(U, lambda k: k in text):
+        return W.s4_frame(U, lambda k: k in text)
     return sec + '.frame'
 
 

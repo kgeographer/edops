@@ -5,6 +5,9 @@ distance (WGS84) to the others; ties go to the first in sorted order (lon, then 
 """
 from pyproj import Geod
 
+from scripts.edop.whg import level as L
+from scripts.edop.whgmodal import store_now
+
 _GEOD = Geod(ellps='WGS84')
 
 
@@ -46,26 +49,25 @@ def select(points):
                 used=[dict(lon=p[0], lat=p[1], km=round(d, 2)) for d, p in used], set_aside=aside)
 
 
-SERVED_LEVEL = 6   # profiles are of Level 6 basins (a Level 8 request is served from its Level 6 parent)
 
 
 def _basin_of(conn, lon, lat):
-    """(hybas_id, point_moved or None) of the Level 6 basin for a point, as the routes resolve it; None if none within 5 km."""
+    """(hybas_id, point_moved or None) of the basin at the current level for a point, as the routes resolve it; None if none within 5 km."""
     from scripts.edop.areas.engine import NoBasinsError, resolve_point
     try:
-        rl, ro, moved = resolve_point(lat, lon, SERVED_LEVEL, conn)
+        rl, ro, moved = resolve_point(lat, lon, L.get(), conn)
     except NoBasinsError:
         return None, None
-    row = conn.execute('SELECT hybas_id FROM public.basin06 WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1',
+    row = conn.execute(L.q('SELECT hybas_id FROM public.basin06 WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1'),
                        (ro, rl)).fetchone()
     return int(row[0]), moved
 
 
 def relations(conn, hid, others):
-    """{other: flow class} relative to basin `hid`: the store's `profile.flow` rows as they are (same, up1, upN, dn1, dnN,
+    """{other: flow class} relative to basin `hid`: the store's flow rows at the current level as they are (same, up1, upN, dn1, dnN,
     other), 'none' for a basin not among them. Where the store has no rows for `hid`, the same classes are computed live."""
-    rows = conn.execute('SELECT nb_id, flow_class FROM profile.flow WHERE level = %s AND hybas_id = %s',
-                        (SERVED_LEVEL, int(hid))).fetchall()
+    rows = conn.execute(f'SELECT nb_id, flow_class FROM {store_now.SCHEMA}.flow WHERE level = %s AND hybas_id = %s',
+                        (L.get(), int(hid))).fetchall()
     if rows:
         flow = {int(n): c for n, c in rows}
     else:
@@ -74,10 +76,15 @@ def relations(conn, hid, others):
     return {int(o): flow.get(int(o), 'none') for o in others}
 
 
-def other_basins(conn, sel, medoid_hid):
+def other_basins(conn, sel, medoid_hid, level=6):
     """Resolve the used points other than the medoid. Returns the other basins, [{'hybas_id', 'points', 'relation'}] in
     order of points (most first, then hybas_id); a point with no basin within 5 km moves from sel['used'] to
-    sel['set_aside']; each used point gains 'hybas_id' (and 'point_moved' when moved)."""
+    sel['set_aside']; each used point gains 'hybas_id' (and 'point_moved' when moved). Points resolve at `level` (6 or 8)."""
+    with L.at(level):
+        return _other_basins(conn, sel, medoid_hid)
+
+
+def _other_basins(conn, sel, medoid_hid):
     counts, kept = {}, []
     for i, p in enumerate(sel['used']):
         if i == 0:                                   # the medoid: its basin is the profile's
@@ -92,7 +99,7 @@ def other_basins(conn, sel, medoid_hid):
             counts[hid] = counts.get(hid, 0) + 1
     sel['used'] = kept
     rel = relations(conn, medoid_hid, counts)
-    nd = dict(conn.execute('SELECT hybas_id::bigint, next_down::bigint FROM public.basin06 WHERE hybas_id = ANY(%s)',
+    nd = dict(conn.execute(L.q('SELECT hybas_id::bigint, next_down::bigint FROM public.basin06 WHERE hybas_id = ANY(%s)'),
                            ([int(medoid_hid)] + [int(h) for h in counts],)).fetchall())
     return [dict(hybas_id=h, points=n, relation=rel[h],
                  same_next_basin=rel[h] == 'same' and nd.get(h) is not None and nd.get(h) == nd.get(int(medoid_hid)))

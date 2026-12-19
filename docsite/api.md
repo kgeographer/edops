@@ -139,7 +139,7 @@ Environmental profile of a place: rule-generated text in sections, each labelled
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `level` | int | no | `6` | Basin hierarchy level of the request: 6 or 8. A Level 8 request gets the profile of its Level 6 parent basin (an interim arrangement), and the response says so. |
+| `level` | int | no | `6` | Basin hierarchy level: 6 (the default) or 8. A Level 8 basin is about a tenth the size of a Level 6 one (medians about 480 and 5,300 km²), so the profile describes the ground closer to the place and compares it with its own, smaller neighbours. |
 | `lat` | float (-90 to 90) | no | — | Latitude of the place, decimal degrees, in [-90, 90]. Required (with lon). |
 | `lon` | float (-180 to 180) | no | — | Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat). |
 | `name` | str | no | — | The place's name, used in the profile text. Without it the text is name-free ("This place sits at about…"). |
@@ -173,8 +173,7 @@ Environmental profile of a place: rule-generated text in sections, each labelled
 - `place`, `name_given`: the name passed in, and whether one was
 - `lat`, `lon`: the point profiled
 - `hybas_id`: the basin the profile is for
-- `level_requested`, `level_served`: the level asked for and the level answered (always 6 for now)
-- `level_note`: present on a Level 8 request
+- `level_requested`, `level_served`: the level asked for and the level answered (the same)
 - `point_moved`: present when a point within 5 km of a basin but in none (the sea just off a coast) was moved to
   the nearest basin: `distance_m`, `from`, `to`
 - `no_basin`: false on every profile returned
@@ -228,7 +227,7 @@ Environmental profile of a place given by several points (for example a WHG locu
 | JSON body field | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `points` | array of [lon, lat] | **yes** | — | The place's points, each [lon, lat] in decimal degrees (lon in [-180, 180], lat in [-90, 90]). |
-| `level` | integer (6 or 8) | no | `6` | Basin hierarchy level of the request: 6 or 8 (Level 8 is served from the Level 6 parent for now). |
+| `level` | integer (6 or 8) | no | `6` | Basin hierarchy level: 6 (the default) or 8. The medoid, the other points and the other basins are all resolved at this level. |
 | `name` | str | no | — | The place's name, used in the profile text. |
 | `explain` | bool | no | `false` | As for GET: adds `units` and `explain`. |
 
@@ -241,7 +240,7 @@ Environmental profile of a place given by several points (for example a WHG locu
 - Points more than 5 km from the medoid are set aside. Of the rest, the 10 nearest the medoid are used.
 - The medoid is resolved as GET resolves a point (moved into a basin within 5 km if it lies in none). Its basin is the
   profile's basin, and it gives the Setting facts.
-- The other points are resolved the same way, at Level 6, the level served. A point with no basin within 5 km is set aside.
+- The other points are resolved the same way, at the level requested. A point with no basin within 5 km is set aside.
 - When points fall in other basins, one sentence at the end of Surroundings says so, with each basin's relation to the
   profile's basin.
 - A body with one point gives the same profile as GET for that point, plus `locus`.
@@ -334,8 +333,10 @@ curl "https://edops.computingplace.org/api/profile?lat=41.72&lon=44.79&name=Tbil
   the distance to the nearest basin (`nearest_basin_km`) and a `sources` block.
 - **Profiles:** `/profile` returns rule-generated text about a place, generated when asked,
   so allow for a delay of a few seconds. Each statement is labelled with the scale it speaks for
-  (the point, its basin, or the basins that touch it). A Level 8 request gets the profile of
-  its Level 6 parent basin, and says so. Pass `name` to have the place named in the text.
+  (the point, its basin, or the basins that touch it). Pass `level=8` for the smaller Level 8
+  basin around the place: the basin described and its neighbours change, and so does the text
+  about them; the facts about the point itself (its elevation, ecoregion and nearest river) do
+  not. Pass `name` to have the place named in the text.
 - **Response modes:** By default, environmental variables are grouped under
   `signature_bands`. Pass `&flat=true` on `/signature` to receive all variable values
   as flat top-level keys instead.

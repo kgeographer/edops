@@ -9,7 +9,7 @@ database (scripts/edop/whgmodal/ring_now.py, flow_now.py), and the generator (wo
 sentences (S3.1, S3.3) come from a lookup made now for the resolved point (wo07_rivers.point_row); the setting
 EDOPS_PROFILE_RIVERS ("off") switches them off. With no `name` the template's name-free lines are used.
 
-A Level 08 request gets the profile of its Level 06 parent basin (an interim arrangement). A point within SNAP_M of a basin is
+The basin profiled is the point's own at the level requested (6 or 8; whgm WO-08). A point within SNAP_M of a basin is
 moved to it and the response says so (`point_moved`); a point farther from every basin raises NoBasinsError (a 404 with a reason).
 """
 import json
@@ -114,36 +114,30 @@ def request_tables(conn, hid, rivers=None):
     return pairs, flow, {hid: ring_now.ring_rows(conn, hid, nbs)}, rivers
 
 
-def build_profile(conn, lat, lon, level=6, name=None, profile_level=6):
+def build_profile(conn, lat, lon, level=6, name=None):
     """(record, moved): the stored-record shape of wo10_profiles.build_record, and the `point_moved` dict or None.
-    Raises NoBasinsError where no basin of that level lies within SNAP_M of the point. `level` is the level requested
-    (Level 8 is served from its Level 6 parent); `profile_level` is the level of the basin profiled, 8 only for the
-    whgm WO-07 trial, never set by the route."""
-    if profile_level != 6:
-        with L.at(profile_level):
-            return _build_profile(conn, lat, lon, profile_level, name)
-    return _build_profile(conn, lat, lon, level, name)
+    Raises NoBasinsError where no basin of that level lies within SNAP_M of the point. The basin profiled is the point's
+    own at `level` (6 or 8)."""
+    with L.at(level):
+        return _build_profile(conn, lat, lon, name)
 
 
-def _build_profile(conn, lat, lon, level, name):
-    rl, ro, moved = resolve_point(lat, lon, level, conn)
-    # the basin the profile is for: the point's own at the profiled level; at Level 6, a Level 8 request uses the parent
-    pl, po = (lat, lon) if level == L.get() else (rl, ro)
-    l6 = resolve_point(pl, po, L.get(), conn)
+def _build_profile(conn, lat, lon, name):
+    rl, ro, moved = resolve_point(lat, lon, L.get(), conn)
     row = conn.execute(L.q('SELECT hybas_id FROM public.basin06 WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1'),
-                       (l6[1], l6[0])).fetchone()
+                       (ro, rl)).fetchone()
     from app.settings import settings
     stored = store_now.load(conn, row[0]) if settings.EDOPS_PROFILE_STORE else None
     if stored:
         pairs, flow, ring = store_now.request_tables(stored)
-        fetch, basin = store_now.fetch(stored, *l6), store_now.basin_lookups(stored)
+        fetch, basin = store_now.fetch(stored, rl, ro, moved), store_now.basin_lookups(stored)
     else:
         pairs, flow, ring, _ = request_tables(conn, row[0])
         fetch, basin = fetch_in_process, None
     own = store_now.own_river_order if stored else None
     rivers = _LiveRivers(conn, rl, ro, own) if settings.EDOPS_PROFILE_RIVERS else None
-    F = W.build_facts(pl, po, conn, pairs, flow, ring=ring, rivers=rivers, fetch=fetch, basin=basin)
-    if level == 8 and moved:
+    F = W.build_facts(lat, lon, conn, pairs, flow, ring=ring, rivers=rivers, fetch=fetch, basin=basin)
+    if moved and F.get('snap_m') is None:
         F['snap_m'] = moved['distance_m']
     generated = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     with W.nameless(name is None):          # no name: the template's name-free lines (v24) are used where it has them
@@ -186,13 +180,11 @@ def to_route_response(rec, level, moved, name, explain=False):
     move, each section's scope, the generated-text labels, and (explain) the units and the generator's working."""
     from app.settings import settings
     out = P.to_response(rec, settings.EDOPS_PUBLIC_URL)
-    out.update(place=name, name_given=bool(name), level_requested=level, level_served=6, sources=sources_for(rec, out['links']))
+    out.update(place=name, name_given=bool(name), level_requested=level, level_served=level, sources=sources_for(rec, out['links']))
     out['sections'] = [dict(s, scope=SECTION_SCOPES[s['id']]) for s in out['sections']]
     out.update(generated_text=True, generated_by=GENERATED_BY,
                citation=CITATION.format(label=settings.EDOPS_VERSION_LABEL, url=settings.EDOPS_PUBLIC_URL, year=rec['generated'][:4],
                                         date=rec['generated'][:10], version=rec['template_version']))
-    if level == 8:
-        out['level_note'] = 'Level 8 request: this is the profile of the Level 6 parent basin (hybas_id), an interim arrangement.'
     if moved:
         out['point_moved'] = moved
     out.update(store_fallback=rec['store_fallback'], store_built=rec['store_built'])

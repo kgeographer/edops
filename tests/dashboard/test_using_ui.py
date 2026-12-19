@@ -55,6 +55,19 @@ def test_the_whg_tab_lists_the_sample_places(dashboard_server, page):
     page.wait_for_function("new URLSearchParams(location.search).get('tab') === 'whg' && new URLSearchParams(location.search).has('place')")
 
 
+def test_the_whg_tab_switches_between_level_6_and_level_8(dashboard_server, page):
+    """whgm WO-08: Koblenz at Level 8 is its 34 km² basin; the level is kept in the address; Tristan da Cunha has no Level 8."""
+    page.goto(dashboard_server + "/using?tab=whg&place=koblenz", wait_until="load")
+    page.wait_for_function("document.getElementById('pf-meta').textContent.startsWith('Level 6')", timeout=30000)
+    page.click("#pf-levels button[data-level='8']")
+    page.wait_for_function("document.getElementById('pf-meta').textContent.startsWith('Level 8 basin of about 34 km²')", timeout=30000)
+    assert "3,204 times" in page.inner_text("#pf-profile")
+    assert page.evaluate("new URLSearchParams(location.search).get('level')") == "8"
+    page.click("#pf-places .nav-link:has-text('Tristan da Cunha')")
+    page.wait_for_function("document.querySelector(\"#pf-levels button[data-level='8']\").disabled", timeout=30000)
+    assert page.evaluate("new URLSearchParams(location.search).get('level')") is None
+
+
 def test_the_old_profiles_address_redirects_to_the_whg_tab():
     from app.main import app
     r = TestClient(app, follow_redirects=False).get("/profiles?place=tbilisi&view=template")

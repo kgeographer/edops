@@ -1,10 +1,11 @@
 """whgm WO-07: Level 6 same-text check. Saves (--save) or compares the profiles of a fixed set of requests against the local
 server: the ten stored places by GET, the WO-06 locus bodies by POST, a Level 8 request, an offshore point and open water."""
-import glob, json, os, sys, urllib.parse, urllib.request
+import glob, json, os, re, sys, urllib.parse, urllib.request
 
 B = 'http://localhost:8000/api/profile'
 OUT = 'output/edop/whgmodal/wo07/baseline'
 VOLATILE = {'generated', 'provenance'}   # a timestamp, and the scripts' git state (changes with any edit or commit)
+DATE = re.compile(r'\d{4}-\d{2}-\d{2}')
 
 
 def call(q=None, body=None):
@@ -42,6 +43,9 @@ def diff(a, b, path=''):
     elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
         for i, (x, y) in enumerate(zip(a, b)):
             yield from diff(x, y, f'{path}[{i}]')
+    elif path.endswith('.citation') and isinstance(a, str) and isinstance(b, str):
+        if DATE.sub('', a) != DATE.sub('', b):      # the citation carries the generation date
+            yield path
     elif a != b:
         yield path
 

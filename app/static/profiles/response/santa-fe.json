@@ -3,17 +3,17 @@
  "lat": 35.69,
  "lon": -105.94,
  "hybas_id": 7060674070,
- "generated": "2026-12-03",
- "template_version": 25,
+ "generated": "2026-12-19T16:44:35Z",
+ "template_version": 28,
  "no_basin": false,
  "sections": [
   {
    "id": "S1",
    "title": "Setting",
-   "text": "Santa Fe sits at about 2,128 m above sea level, in a basin that runs from about 1,436 m to 3,936 m. It lies in the Colorado Plateau shrublands ecoregion. Its basin also takes in parts of the Colorado Rockies forests and Arizona Mountains forests ecoregions.",
+   "text": "Santa Fe sits at about 2,133 m above sea level, in a basin that runs from about 1,436 m to 3,936 m. It lies in the Colorado Plateau shrublands ecoregion. Its basin also takes in parts of the Colorado Rockies forests and Arizona Mountains forests ecoregions.",
    "runs": [
     {
-     "t": "Santa Fe sits at about 2,128 m above sea level, in a basin that runs from about 1,436 m to 3,936 m. It lies in the "
+     "t": "Santa Fe sits at about 2,133 m above sea level, in a basin that runs from about 1,436 m to 3,936 m. It lies in the "
     },
     {
      "t": "Colorado Plateau shrublands",

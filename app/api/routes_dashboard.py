@@ -42,7 +42,7 @@ def _by_basin(stamp: int) -> dict:
 
 
 @router.get("/profile", summary="Environmental profile of a place")
-def get_profile(level: int = Query(6, description="Basin hierarchy level of the request: 6 or 8. A Level 8 request gets the profile of its Level 6 parent basin (an interim arrangement), and the response says so."),
+def get_profile(level: int = Query(6, description="Basin hierarchy level: 6 (the default) or 8. A Level 8 basin is about a tenth the size of a Level 6 one (medians about 480 and 5,300 km²), so the profile describes the ground closer to the place and compares it with its own, smaller neighbours."),
                 lat: Optional[float] = Query(None, ge=-90, le=90, description="Latitude of the place, decimal degrees, in [-90, 90]. Required (with lon)."),
                 lon: Optional[float] = Query(None, ge=-180, le=180, description="Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat)."),
                 name: Optional[str] = Query(None, max_length=200, description="The place's name, used in the profile text. Without it the text is name-free (\"This place sits at about…\")."),
@@ -81,8 +81,7 @@ def get_profile(level: int = Query(6, description="Basin hierarchy level of the 
     - `place`, `name_given`: the name passed in, and whether one was
     - `lat`, `lon`: the point profiled
     - `hybas_id`: the basin the profile is for
-    - `level_requested`, `level_served`: the level asked for and the level answered (always 6 for now)
-    - `level_note`: present on a Level 8 request
+    - `level_requested`, `level_served`: the level asked for and the level answered (the same)
     - `point_moved`: present when a point within 5 km of a basin but in none (the sea just off a coast) was moved to
       the nearest basin: `distance_m`, `from`, `to`
     - `no_basin`: false on every profile returned
@@ -164,7 +163,7 @@ def _point_profile(lat, lon, level, name, explain, response):
 
 class LocusBody(BaseModel):
     points: List[conlist(float, min_length=2, max_length=2)] = Field(..., min_length=1, description="The place's points, each [lon, lat] in decimal degrees (lon in [-180, 180], lat in [-90, 90]).", json_schema_extra={"doc_type": "array of [lon, lat]"})
-    level: Literal[6, 8] = Field(6, json_schema_extra={"doc_type": "integer (6 or 8)"}, description="Basin hierarchy level of the request: 6 or 8 (Level 8 is served from the Level 6 parent for now).")
+    level: Literal[6, 8] = Field(6, json_schema_extra={"doc_type": "integer (6 or 8)"}, description="Basin hierarchy level: 6 (the default) or 8. The medoid, the other points and the other basins are all resolved at this level.")
     name: Optional[str] = Field(None, max_length=200, description="The place's name, used in the profile text.")
     explain: bool = Field(False, description="As for GET: adds `units` and `explain`.")
 
@@ -190,7 +189,7 @@ def post_profile(body: LocusBody, request: Request, background: BackgroundTasks,
     - Points more than 5 km from the medoid are set aside. Of the rest, the 10 nearest the medoid are used.
     - The medoid is resolved as GET resolves a point (moved into a basin within 5 km if it lies in none). Its basin is the
       profile's basin, and it gives the Setting facts.
-    - The other points are resolved the same way, at Level 6, the level served. A point with no basin within 5 km is set aside.
+    - The other points are resolved the same way, at the level requested. A point with no basin within 5 km is set aside.
     - When points fall in other basins, one sentence at the end of Surroundings says so, with each basin's relation to the
       profile's basin.
     - A body with one point gives the same profile as GET for that point, plus `locus`.
@@ -248,7 +247,7 @@ def post_profile(body: LocusBody, request: Request, background: BackgroundTasks,
     from app.db.connection import db_connect
     conn = db_connect()
     try:
-        others = locus.other_basins(conn, sel, out['hybas_id'])
+        others = locus.other_basins(conn, sel, out['hybas_id'], body.level)
     finally:
         conn.close()
     ex = locus.explained(name, others)

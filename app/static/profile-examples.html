@@ -18,7 +18,7 @@ The fields are described in the <a href="/docs/api/" target="_blank">API guide</
 <li><a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi" target="_blank">Tbilisi</a></li>
 <li><a href="/api/profile?lat=41.72&amp;lon=44.79" target="_blank">The same place without a name</a> (reads "This place…")</li>
 <li><a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi&amp;explain=true" target="_blank">Tbilisi with the generator's working</a> (explain=true)</li>
-<li><a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi&amp;level=8" target="_blank">A Level 8 request</a> (for now, returns the profile of its Level 6 parent basin, and says so)</li>
+<li><a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi&amp;level=8" target="_blank">Tbilisi at Level 8</a> (a smaller basin, compared with its own neighbours)</li>
 </ul>
 <h3>Places that are not samples</h3>
 <ul>
@@ -28,15 +28,23 @@ The fields are described in the <a href="/docs/api/" target="_blank">API guide</
 <li><a href="/api/profile?lat=39.65&amp;lon=66.96&amp;name=Samarkand" target="_blank">Samarkand</a></li>
 <li><a href="/api/profile?lat=25.32&amp;lon=82.97&amp;name=Varanasi" target="_blank">Varanasi</a></li>
 </ul>
-<h3>Samples</h3>
+<h3>Samples, at Level 6 and Level 8</h3>
+<p>The same place at both levels: Level 8 describes a smaller basin, and compares it with its own neighbours.</p>
 <ul>
-<li><a href="/api/profile?lat=16.8167&amp;lon=-2.9833&amp;name=Timbuktu" target="_blank">Timbuktu</a></li>
-<li><a href="/api/profile?lat=71.29&amp;lon=-156.79&amp;name=Utqiagvik" target="_blank">Utqiagvik</a></li>
+<li>Timbuktu: <a href="/api/profile?lat=16.8167&amp;lon=-2.9833&amp;name=Timbuktu&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=16.8167&amp;lon=-2.9833&amp;name=Timbuktu&amp;level=8" target="_blank">Level 8</a></li>
+<li>Tbilisi: <a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=41.72&amp;lon=44.79&amp;name=Tbilisi&amp;level=8" target="_blank">Level 8</a></li>
+<li>Santa Fe: <a href="/api/profile?lat=35.69&amp;lon=-105.94&amp;name=Santa+Fe&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=35.69&amp;lon=-105.94&amp;name=Santa+Fe&amp;level=8" target="_blank">Level 8</a></li>
+<li>Kaifeng: <a href="/api/profile?lat=34.8&amp;lon=114.31&amp;name=Kaifeng&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=34.8&amp;lon=114.31&amp;name=Kaifeng&amp;level=8" target="_blank">Level 8</a></li>
+<li>Lviv: <a href="/api/profile?lat=49.84&amp;lon=24.03&amp;name=Lviv&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=49.84&amp;lon=24.03&amp;name=Lviv&amp;level=8" target="_blank">Level 8</a></li>
+<li>Poltava: <a href="/api/profile?lat=49.59&amp;lon=34.55&amp;name=Poltava&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=49.59&amp;lon=34.55&amp;name=Poltava&amp;level=8" target="_blank">Level 8</a></li>
+<li>Chaco Canyon: <a href="/api/profile?lat=36.06&amp;lon=-107.96&amp;name=Chaco+Canyon&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=36.06&amp;lon=-107.96&amp;name=Chaco+Canyon&amp;level=8" target="_blank">Level 8</a></li>
+<li>Alexandria: <a href="/api/profile?lat=31.2&amp;lon=29.92&amp;name=Alexandria&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=31.2&amp;lon=29.92&amp;name=Alexandria&amp;level=8" target="_blank">Level 8</a></li>
+<li>Utqiagvik: <a href="/api/profile?lat=71.29&amp;lon=-156.79&amp;name=Utqiagvik&amp;level=6" target="_blank">Level 6</a> · <a href="/api/profile?lat=71.29&amp;lon=-156.79&amp;name=Utqiagvik&amp;level=8" target="_blank">Level 8</a></li>
 </ul>
 <h3>Several points for one place (POST)</h3>
 <ul>
-<li><a href="/static/profiles/response/koblenz.json" target="_blank">Koblenz</a>: seven points that fall in two basins; the stored response, with its <code>locus</code> block. To post the same body yourself:<br>
-<code>curl -s -X POST https://edopsv1a.computingplace.org/api/profile -H 'Content-Type: application/json' -d '{"points": [[7.576916, 50.34635], [7.57883, 50.35357], [7.58401, 50.346249], [7.594395, 50.353328], [7.595885, 50.358468], [7.599486, 50.356728], [7.585528, 50.368806]]}'</code></li>
+<li>Koblenz: seven points for one place; the stored responses, with their <code>locus</code> block: <a href="/static/profiles/response/koblenz.json" target="_blank">Level 6</a> · <a href="/static/profiles/response/koblenz-l8.json" target="_blank">Level 8</a>. To post the same body yourself (<code>"level": 8</code> for Level 8):<br>
+<code>curl -s -X POST https://edopsv1a.computingplace.org/api/profile -H 'Content-Type: application/json' -d '{"points": [[7.576916, 50.34635], [7.57883, 50.35357], [7.58401, 50.346249], [7.594395, 50.353328], [7.595885, 50.358468], [7.599486, 50.356728], [7.585528, 50.368806]], "level": 6}'</code></li>
 </ul>
 <h3>Edge cases</h3>
 <ul>

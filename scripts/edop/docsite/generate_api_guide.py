@@ -124,8 +124,10 @@ NOTES_SECTION = """## Notes for application developers
   the distance to the nearest basin (`nearest_basin_km`) and a `sources` block.
 - **Profiles:** `/profile` returns rule-generated text about a place, generated when asked,
   so allow for a delay of a few seconds. Each statement is labelled with the scale it speaks for
-  (the point, its basin, or the basins that touch it). A Level 8 request gets the profile of
-  its Level 6 parent basin, and says so. Pass `name` to have the place named in the text.
+  (the point, its basin, or the basins that touch it). Pass `level=8` for the smaller Level 8
+  basin around the place: the basin described and its neighbours change, and so does the text
+  about them; the facts about the point itself (its elevation, ecoregion and nearest river) do
+  not. Pass `name` to have the place named in the text.
 - **Response modes:** By default, environmental variables are grouped under
   `signature_bands`. Pass `&flat=true` on `/signature` to receive all variable values
   as flat top-level keys instead.

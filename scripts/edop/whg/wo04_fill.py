@@ -66,7 +66,7 @@ KEYS_FLOW_PLAIN = {'S6.2'}   # the one-line flow counts of templates v4 and earl
 KEYS_PLAIN = {'S3.2'}   # the single water sentence of templates v1 (no framing A)
 KEYS_FRAMING_A = {'S1.2c', 'S3.2.exogenous', 'S3.2.uniform', 'S3.2.local', 'S3.2.coastal', 'S3.2.endorheic',
                   'S3.2.undetermined'}   # required once S1.2c is present
-KEYS_OPTIONAL = {'S3.2.headwater', 'S3.2.coastal_large', 'S3.5.sea_zero', 'label.upstream',
+KEYS_OPTIONAL = {'S4.frame.water', 'S4.frame.nolith', 'S3.2.headwater', 'S3.2.coastal_large', 'S3.5.sea_zero', 'label.upstream',
                  'status.outside_active_domain', 'status.no_data', 'status.low_coverage', 'status.not_areal'}
 
 
@@ -406,6 +406,24 @@ def provenance(F):
     return ('Catchment-uniform' if near(pr) and near(ar) and near(tr) else 'Local-dominant'), pr, ar, tr
 
 
+WATER_LITH = 'water bodies'   # GLiM class 11 as S4.2 gives it: no rock mapped (whgm WO-08, templates v28)
+OPEN_WATER_LAKE_PCT = 25      # ... and called open water only where HydroLAKES puts at least this share of the basin under lakes
+
+
+def water_lith(U):
+    """True where the basin's main lithology is GLiM "Water Bodies"."""
+    return (U.get('S4.2') or {}).get('text') == WATER_LITH
+
+
+def s4_frame(U, has_key):
+    """The Land and geology frame for a Water Bodies basin (v28): open water where the lakes bear it out, else no rock named;
+    None for any other basin, or where the templates lack the frame."""
+    if not water_lith(U):
+        return None
+    key = 'S4.frame.water' if U['S4.2'].get('open_water') else 'S4.frame.nolith'
+    return key if has_key(key) else None
+
+
 NOT_A_SHARE = {'dist_sink', 'wetland_class'}   # WO-09 item 4: left out of "have no percentile" (a distance, and a category)
 _SUSPECT = {}
 
@@ -471,7 +489,7 @@ def _fill_units(F):
 
     if F['sub_area'] and F['up_area']:
         r = F['up_area'] / F['sub_area']
-        U['S3.2a'] = ok(f'{r:.0f}' if r >= 10 else f'{r:.1f}')
+        U['S3.2a'] = ok(f'{r:,.0f}' if r >= 10 else f'{r:.1f}')
     else:
         U['S3.2a'] = no('no area')
     cls, pr, ar, tr = provenance(F)
@@ -505,6 +523,8 @@ def _fill_units(F):
 
     lith = val(F, 'lith_class')
     U['S4.2'] = ok(re.sub(r'\s*\([A-Z]{2}\)$', '', lith).lower()) if lith else no('no lithology')   # GLiM label in lower case (WO-07)
+    if water_lith(U):   # v28: open water only where the lakes bear it out
+        U['S4.2']['open_water'] = (F.get('lake_pct') or 0) >= OPEN_WATER_LAKE_PCT
 
     for uid, var, key, word in (('S5.1a', 'cropland_extent', 'cropland_extent', 'cropland'), ('S5.1b', 'pasture_extent', 'pasture_extent', 'pasture')):
         share, st = val(F, key), rows.get(var, {}).get('status')
@@ -640,6 +660,8 @@ def render_filled_profile(name, F, U):
             frame = 'S5.frame.both_none'
         elif sec == 'S9' and U.get('S9.2', {}).get('hidden'):
             frame = 'S9.frame.nowiki'
+        elif sec == 'S4' and s4_frame(U, has):
+            frame = s4_frame(U, has)
         body = tidy(fmt(frame, vals))
         if sec == 'S9' and not U.get('S9.4', {}).get('ok', True):
             body = tidy(re.sub(r'\[Ecoregion on OneEarth: [^\]]*\]', '', body))

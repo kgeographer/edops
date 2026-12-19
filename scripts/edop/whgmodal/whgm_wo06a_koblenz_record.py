@@ -20,15 +20,15 @@ NAME = 'Koblenz'
 RECORD_ONLY = ('elev_source', 'rivers_timed_out', 'store_fallback', 'store_built')   # build_profile's extras, not in the samples
 
 
-def build():
+def build(level=6):
     members = next(l for l in json.loads(FIXTURE.read_text())['loci'] if l['key'] == 'koblenz')['members']
     sel = locus.select([[m['lon'], m['lat']] for m in members])
     lon, lat = sel['medoid']
     conn = db_connect()
     try:
         with W.locus_points(sel['distinct'] > 1):
-            rec, _ = profile_request.build_profile(conn, lat, lon, 6, NAME)
-        others = locus.other_basins(conn, sel, rec['hybas_id'])
+            rec, _ = profile_request.build_profile(conn, lat, lon, level, NAME)
+        others = locus.other_basins(conn, sel, rec['hybas_id'], level)
     finally:
         conn.close()
     for k in RECORD_ONLY:
