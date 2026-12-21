@@ -3,8 +3,8 @@
  "lat": 50.353328,
  "lon": 7.594395,
  "hybas_id": 2080420340,
- "generated": "2026-12-19T21:58:49Z",
- "template_version": 28,
+ "generated": "2026-12-21T15:53:18Z",
+ "template_version": 29,
  "no_basin": false,
  "sections": [
   {
@@ -197,7 +197,7 @@
  },
  "generated_text": true,
  "generated_by": "edops-rules",
- "citation": "EDOPS: Environmental Dimensions of Place Service, v1.0 alpha (2026). Computing Place. https://edops.computingplace.org. Environmental profile generated 2026-12-19, templates v28.",
+ "citation": "EDOPS: Environmental Dimensions of Place Service, v1.0 alpha (2026). Computing Place. https://edops.computingplace.org. Environmental profile generated 2026-12-21, templates v29.",
  "store_fallback": false,
  "store_built": "2026-12-19",
  "locus": {

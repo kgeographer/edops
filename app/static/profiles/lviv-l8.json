@@ -4,9 +4,9 @@
  "lat": 49.84,
  "lon": 24.03,
  "hybas_id": 2080432270,
- "generated": "2026-12-19T16:44:37Z",
- "template_version": 28,
- "provenance": "profile_templates.md v28 (last commit 4540b55; edited since: yes); script wo04_fill.py (last commit 5b7e238; edited since: yes); script wo06_rings.py (last commit 5b7e238; edited since: no); script wo07_rivers.py (last commit 5b7e238; edited since: no); script wo07_classes.py (last commit 5b7e238; edited since: no); script wo08_units.py (last commit 5b7e238; edited since: no)",
+ "generated": "2026-12-21T15:55:38Z",
+ "template_version": 29,
+ "provenance": "profile_templates.md v29 (last commit f56c024; edited since: yes); script wo04_fill.py (last commit f56c024; edited since: yes); script wo06_rings.py (last commit 5b7e238; edited since: no); script wo07_rivers.py (last commit 5b7e238; edited since: yes); script wo07_classes.py (last commit 5b7e238; edited since: no); script wo08_units.py (last commit 5b7e238; edited since: no)",
  "no_basin": false,
  "sections": [
   {

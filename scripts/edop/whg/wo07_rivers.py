@@ -24,6 +24,7 @@ USE_CLASS, USE_D, NAME_KM = 5, 25, 5.0
 OSM_GATE_KM = 3.0  # WO-08 A5: the OpenStreetMap line of the named river must pass this close to the reach
 NAMED_LIMITS = {'r4': 25.0}   # S3.1 tier 1: only a river of class 4 or larger (100 m3/s and up) is named, out to this distance; smaller rivers are never named (see wo07_results.md, river names)
 ON_KM = 1.5               # ... and within this distance the place is 'on' it
+SAME_KM = 1.0             # WO-08b: a nearer unnamed reach this close to the named river's OSM line is that river (a side channel)
 NEAR_KM = 3.0             # S3.1: no named river, but a river of class 5 or larger within this distance is mentioned (tier 2); beyond, silence
 # S3.1 ignores anything smaller than class 5 (10 m3/s): the class 6 values stay in the table but are not used
 OWN_MIN_KM = 1.0          # a reach counts as "in the own basin" only with more than this much length inside it (not a boundary clip)
@@ -52,6 +53,9 @@ FIELDS = ['key', 'label', 'group', 'lat', 'lon', 'hid', 'own_min'] + [f'{p}_{x}'
 
 def river_keys():
     return {'S3.1.on', 'S3.1.named', 'S3.1.unnamed', 'S3.1.unnamed_on', 'S3.3.named', 'S3.3.unnamed', 'S3.3.same', 'S3.3.same.named'}
+
+
+BOTH_KEYS = {'S3.1.both_on', 'S3.1.both'}   # v29 (whgm WO-08b): a nearer unnamed river kept beside the named one; optional
 
 
 def key(lat, lon):
@@ -267,7 +271,7 @@ def fill_river_units(F, ok, no):
     if row is None:
         return {'S3.1': no('no river row for this point'), 'S3.3': no('no river row for this point', na=True)}
     U = {}
-    used = None             # the reach S3.1 spoke about
+    used = None             # the reaches S3.1 spoke about (two when it keeps a nearer unnamed river, WO-08b)
     osm = False             # a river name was shown (it passed the OpenStreetMap check): WO-09 item 5, the credit
     nm_ = '{name}'          # the place's name is put in by the renderer
     named = [(row[f'{p}_km'], p, _name(row, p)) for p in NAMED_LIMITS if _val(row, f'{p}_km') is not None and _name(row, p)]
@@ -275,12 +279,22 @@ def fill_river_units(F, ok, no):
     k6 = _val(row, 'r5_km')
     if named:                                   # tier 1: a named river is close
         km, p, nm = min(named)
-        used = int(row[f'{p}_reach'])
+        used = {int(row[f'{p}_reach'])}
         osm = True
-        text = W.fmt('S3.1.on' if km <= ON_KM else 'S3.1.named', dict(name=nm_, d=_km(km), river=nm))
-        U['S3.1'] = ok(text, f'tier 1: class {int(row[p + "_ord"])} reach {int(row[p + "_reach"])}, {km:.1f} km, {row[p + "_dis"]:.1f} m3/s; named {nm} (line {row[p + "_name_km"]:.1f} km from the reach)')
+        note = f'tier 1: class {int(row[p + "_ord"])} reach {int(row[p + "_reach"])}, {km:.1f} km, {row[p + "_dis"]:.1f} m3/s; named {nm} (line {row[p + "_name_km"]:.1f} km from the reach)'
+        near = k6 is not None and k6 <= NEAR_KM and k6 < km and km > ON_KM and int(row['r5_reach']) not in used and W.has('S3.1.both')
+        if near:                                # WO-08b: a nearer unnamed river that is not the named one is kept
+            line = osm_km(row[f'{p}_qid'], _val(row, 'r5_cx'), _val(row, 'r5_cy'))
+            near = line is not None and line > SAME_KM
+        if near:
+            used.add(int(row['r5_reach']))
+            text = W.fmt('S3.1.both_on' if k6 <= ON_KM else 'S3.1.both', dict(name=nm_, d=_km(k6), d2=_km(km), river=nm))
+            note += f'; and a nearer unnamed class {int(row["r5_ord"])} reach {int(row["r5_reach"])}, {k6:.1f} km, {line:.1f} km from the named river\'s line'
+        else:
+            text = W.fmt('S3.1.on' if km <= ON_KM else 'S3.1.named', dict(name=nm_, d=_km(km), river=nm))
+        U['S3.1'] = ok(text, note)
     elif k6 is not None and k6 <= NEAR_KM:      # tier 2: an unnamed river is truly close
-        used = int(row['r5_reach'])
+        used = {int(row['r5_reach'])}
         text = W.fmt('S3.1.unnamed_on' if k6 <= ON_KM else 'S3.1.unnamed', dict(name=nm_, d=_km(k6)))
         U['S3.1'] = ok(text, f'tier 2: class {int(row["r5_ord"])} reach {int(row["r5_reach"])}, {k6:.1f} km, {row["r5_dis"]:.1f} m3/s; no name (nearest line: {row.get("r5_name") or "none"}' + (f', {row["r5_name_km"]:.1f} km' if _val(row, 'r5_name_km') is not None else '') + ')')
     else:                                       # tier 3: silence
@@ -295,7 +309,7 @@ def fill_river_units(F, ok, no):
     else:
         nm = _name(row, 'big')
         osm = osm or bool(nm)
-        same = used is not None and used == int(row['big_reach'])   # S3.1 already spoke of this river
+        same = used is not None and int(row['big_reach']) in used   # S3.1 already spoke of this river
         if same:
             text = W.fmt('S3.3.same.named', dict(river=nm)) if nm else W.fmt('S3.3.same', {})
         else:

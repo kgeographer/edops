@@ -339,3 +339,24 @@ def test_khartoum_names_the_blue_nile_at_level_8():
     d = client.get("/api/profile", params=dict(lat=15.5007, lon=32.5599, level=8)).json()
     s3 = next(s for s in d["sections"] if s["id"] == "S3")["text"]
     assert "The place is about 7 km from the Blue Nile." in s3
+
+
+def _s3(lat, lon):
+    d = client.get("/api/profile", params=dict(lat=lat, lon=lon, level=8)).json()
+    return next(s for s in d["sections"] if s["id"] == "S3")["text"]
+
+
+def test_evesham_keeps_its_river_and_names_the_severn():
+    """whgm WO-08b: a nearer unnamed river (the Avon) is kept beside the farther named one."""
+    assert _s3(52.0919, -1.9466).startswith("The place is on a river, and about 18 km from the River Severn.")
+
+
+def test_varanasi_keeps_a_different_nearer_river_before_the_ganges():
+    """whgm WO-08b: the near reach is 5.3 km from the Ganges' OpenStreetMap line, so a different river."""
+    assert _s3(25.3176, 82.9739).startswith("A river runs about 2 km from the place, which is about 4 km from the Ganges.")
+
+
+def test_a_side_channel_of_the_named_river_is_not_a_second_river():
+    """whgm WO-08b: Nevinnomyssk's nearer reach lies 0.1 km from the Kuban's line; the Kuban is named once."""
+    s = _s3(44.6333, 41.9333)
+    assert s.startswith("The place is on the Kuban.") and "a river" not in s
