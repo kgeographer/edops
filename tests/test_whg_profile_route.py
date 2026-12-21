@@ -332,3 +332,10 @@ def test_swagger_shows_real_level_8_examples_for_get_and_post():
     got = client.get("/api/profile", params=dict(lat=41.72, lon=44.79, level=8)).json()
     (ex,) = p["get"]["responses"]["200"]["content"]["application/json"]["examples"].values()
     assert got["template_version"] == ex["value"]["template_version"] and [s["id"] for s in got["sections"]] == [s["id"] for s in ex["value"]["sections"]]
+
+
+def test_khartoum_names_the_blue_nile_at_level_8():
+    """whgm WO-08a: its OpenStreetMap line (Q882739) came with the 878; needs gaz.osm_river_lines as loaded in WO-08a."""
+    d = client.get("/api/profile", params=dict(lat=15.5007, lon=32.5599, level=8)).json()
+    s3 = next(s for s in d["sections"] if s["id"] == "S3")["text"]
+    assert "The place is about 7 km from the Blue Nile." in s3
