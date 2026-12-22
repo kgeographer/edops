@@ -1,0 +1,147 @@
+{
+ "place": "Timbuktu",
+ "lat": 16.77,
+ "lon": -3.01,
+ "hybas_id": 1080563570,
+ "generated": "2026-12-21T15:55:36Z",
+ "template_version": 29,
+ "no_basin": false,
+ "sections": [
+  {
+   "id": "S1",
+   "title": "Setting",
+   "text": "Timbuktu sits at about 272 m above sea level, in a basin that runs from about 262 m to 276 m. It lies in the Sahelian Acacia savanna ecoregion. Its basin also takes in parts of the Inner Niger Delta flooded savanna ecoregion.",
+   "runs": [
+    {
+     "t": "Timbuktu sits at about 272 m above sea level, in a basin that runs from about 262 m to 276 m. It lies in the "
+    },
+    {
+     "t": "Sahelian Acacia savanna",
+     "href": "https://www.oneearth.org/ecoregions/sahelian-acacia-savanna/"
+    },
+    {
+     "t": " ecoregion. Its basin also takes in parts of the "
+    },
+    {
+     "t": "Inner Niger Delta flooded savanna",
+     "href": "https://www.oneearth.org/ecoregions/inner-niger-delta-flooded-savanna/"
+    },
+    {
+     "t": " ecoregion."
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Climate",
+   "text": "Across the surrounding basin of about 588 km², rainfall averages about 172 mm a year, strongly concentrated, with August the wettest month. Temperatures there average 28.2 °C, from 20.7 °C in January to 33.9 °C in June. Its aridity index of 0.08 falls in the UNEP arid class. Compared with the seven basins around it, its basin receives less precipitation than four and is cooler than five.",
+   "runs": [
+    {
+     "t": "Across the surrounding basin of about 588 km², rainfall averages about 172 mm a year, strongly concentrated, with August the wettest month. Temperatures there average 28.2 °C, from 20.7 °C in January to 33.9 °C in June. Its aridity index of 0.08 falls in the UNEP arid class. Compared with the seven basins around it, its basin receives less precipitation than four and is cooler than five."
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Water",
+   "text": "Timbuktu is about 13 km from the Niger River. No other basin drains into this one: its rivers rise within it. The Niger River is much larger than any river within the basin. Wetlands cover about 10% of the basin. The basin drains to the sea about 2,505 km beyond its outlet.",
+   "runs": [
+    {
+     "t": "Timbuktu is about 13 km from the Niger River. No other basin drains into this one: its rivers rise within it. The Niger River is much larger than any river within the basin. Wetlands cover about 10% of the basin. The basin drains to the sea about 2,505 km beyond its outlet."
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "Land and geology",
+   "text": "Across the basin, the land is level on average (a mean slope of 0.2%), with topsoil that averages 54% sand, 29% silt and 17% clay (USDA texture class: sandy loam). The underlying rock is mostly unconsolidated sediments.",
+   "runs": [
+    {
+     "t": "Across the basin, the land is level on average (a mean slope of 0.2%), with topsoil that averages 54% sand, 29% silt and 17% clay (USDA texture class: sandy loam). The underlying rock is mostly unconsolidated sediments."
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "title": "Land cover around 2000",
+   "text": "Around 2000, no cropland is recorded and 3% of the basin is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is sparse herbaceous or sparse shrub cover, at about 61%. Its basin has more pasture than four of the seven basins around it.",
+   "runs": [
+    {
+     "t": "Around 2000, no cropland is recorded and 3% of the basin is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is sparse herbaceous or sparse shrub cover, at about 61%. Its basin has more pasture than four of the seven basins around it."
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "title": "Surroundings",
+   "text": "Timbuktu's basin is one of eight that meet here. None of them drains into it. It drains into one of them. Of the eight basins that meet here, it has the shallowest water table.",
+   "runs": [
+    {
+     "t": "Timbuktu's basin is one of eight that meet here. None of them drains into it. It drains into one of them. Of the eight basins that meet here, it has the shallowest water table."
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "title": "About these figures",
+   "text": "The elevation and ecoregion under Setting are for Timbuktu itself. The other figures describe the basin of about 588 km² that contains it, from global datasets. Elevation and distances are measured from the point given. River names contain information from OpenStreetMap, available under the ODbL.",
+   "runs": [
+    {
+     "t": "The elevation and ecoregion under Setting are for Timbuktu itself. The other figures describe the basin of about 588 km² that contains it, from global datasets. Elevation and distances are measured from the point given. River names contain information from OpenStreetMap, available under the ODbL."
+    }
+   ]
+  }
+ ],
+ "monthly": {
+  "scope": "basin",
+  "level": 8,
+  "source": "BasinATLAS monthly climatology",
+  "units": {
+   "precip_mm": "millimetres per month",
+   "temp_c": "degrees Celsius, monthly mean"
+  },
+  "note": "Monthly climatology of the basin that contains the place, not of the point.",
+  "precip_mm": [
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   4.0,
+   16.0,
+   49.0,
+   70.0,
+   29.0,
+   3.0,
+   0.0,
+   0.0
+  ],
+  "temp_c": [
+   20.7,
+   23.5,
+   26.8,
+   30.5,
+   33.2,
+   33.9,
+   31.7,
+   30.3,
+   30.9,
+   30.1,
+   25.5,
+   21.6
+  ]
+ },
+ "links": {
+  "ecoregions": [
+   {
+    "name": "Sahelian Acacia savanna",
+    "url": "https://www.oneearth.org/ecoregions/sahelian-acacia-savanna/"
+   },
+   {
+    "name": "Inner Niger Delta flooded savanna",
+    "url": "https://www.oneearth.org/ecoregions/inner-niger-delta-flooded-savanna/"
+   }
+  ],
+  "wikipedia": null,
+  "signature": "https://edops.computingplace.org/api/signature?scope=basin&level=8&lat=16.77&lon=-3.01"
+ }
+}

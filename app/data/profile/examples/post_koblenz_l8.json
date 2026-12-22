@@ -1,0 +1,265 @@
+{
+ "place": null,
+ "lat": 50.353328,
+ "lon": 7.594395,
+ "hybas_id": 2080420340,
+ "generated": "2026-12-21T15:53:18Z",
+ "template_version": 29,
+ "no_basin": false,
+ "sections": [
+  {
+   "id": "S1",
+   "title": "Setting",
+   "text": "This place sits at about 75 m above sea level, in a basin that runs from about 63 m to 387 m. It lies in the Western European broadleaf forests ecoregion.",
+   "runs": [
+    {
+     "t": "This place sits at about 75 m above sea level, in a basin that runs from about 63 m to 387 m. It lies in the "
+    },
+    {
+     "t": "Western European broadleaf forests",
+     "href": "https://www.oneearth.org/ecoregions/western-european-broadleaf-forests/"
+    },
+    {
+     "t": " ecoregion."
+    }
+   ],
+   "scope": "point"
+  },
+  {
+   "id": "S2",
+   "title": "Climate",
+   "text": "Across the surrounding basin of about 34 km², rainfall averages about 675 mm a year, spread fairly evenly through the year. Temperatures there average 9.4 °C, from 0.7 °C in January to 17.8 °C in July. Its aridity index of 0.90 falls in the UNEP humid class. Of the five basins that meet here, it receives the least precipitation and is the warmest.",
+   "runs": [
+    {
+     "t": "Across the surrounding basin of about 34 km², rainfall averages about 675 mm a year, spread fairly evenly through the year. Temperatures there average 9.4 °C, from 0.7 °C in January to 17.8 °C in July. Its aridity index of 0.90 falls in the UNEP humid class. Of the five basins that meet here, it receives the least precipitation and is the warmest."
+    }
+   ],
+   "scope": "basin"
+  },
+  {
+   "id": "S3",
+   "title": "Water",
+   "text": "The place is on a river. The catchment above is 3,204 times the size of the local basin, in a somewhat different climate from it. The basin drains to the sea about 448 km beyond its outlet.",
+   "runs": [
+    {
+     "t": "The place is on a river. The catchment above is 3,204 times the size of the local basin, in a somewhat different climate from it. The basin drains to the sea about 448 km beyond its outlet."
+    }
+   ],
+   "scope": "basin"
+  },
+  {
+   "id": "S4",
+   "title": "Land and geology",
+   "text": "Across the basin, the land is strongly sloping on average (a mean slope of 11%), with topsoil that averages 42% sand, 39% silt and 19% clay (USDA texture class: loam). The underlying rock is mostly carbonate sedimentary rocks.",
+   "runs": [
+    {
+     "t": "Across the basin, the land is strongly sloping on average (a mean slope of 11%), with topsoil that averages 42% sand, 39% silt and 19% clay (USDA texture class: loam). The underlying rock is mostly carbonate sedimentary rocks."
+    }
+   ],
+   "scope": "basin"
+  },
+  {
+   "id": "S5",
+   "title": "Land cover around 2000",
+   "text": "Around 2000, about 1% of the basin is cropland and 6% is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is artificial surfaces and associated areas, at about 39%. Among the five basins that meet here, it has the least cropland and the least pasture.",
+   "runs": [
+    {
+     "t": "Around 2000, about 1% of the basin is cropland and 6% is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is artificial surfaces and associated areas, at about 39%. Among the five basins that meet here, it has the least cropland and the least pasture."
+    }
+   ],
+   "scope": "basin"
+  },
+  {
+   "id": "S6",
+   "title": "Surroundings",
+   "text": "The basin is one of five that meet here. Two of them drain into it. It drains into one of them. Of the five basins that meet here, it has the lowest mean elevation and the least relief. Some of the points given for the place lie in one of the basins around it, whose water joins this basin's in the next basin downstream.",
+   "runs": [
+    {
+     "t": "The basin is one of five that meet here. Two of them drain into it. It drains into one of them. Of the five basins that meet here, it has the lowest mean elevation and the least relief."
+    },
+    {
+     "t": " Some of the points given for the place lie in one of the basins around it, whose water joins this basin's in the next basin downstream."
+    }
+   ],
+   "scope": "neighbours"
+  },
+  {
+   "id": "S8",
+   "title": "About these figures",
+   "text": "The elevation and ecoregion under Setting are for the place itself. The other figures describe the basin of about 34 km² that contains it, from global datasets. Elevation and distances are measured from the most central of the points given.",
+   "runs": [
+    {
+     "t": "The elevation and ecoregion under Setting are for the place itself. The other figures describe the basin of about 34 km² that contains it, from global datasets. Elevation and distances are measured from the most central of the points given."
+    }
+   ],
+   "scope": "note"
+  }
+ ],
+ "monthly": {
+  "scope": "basin",
+  "level": 8,
+  "source": "BasinATLAS monthly climatology",
+  "units": {
+   "precip_mm": "millimetres per month",
+   "temp_c": "degrees Celsius, monthly mean"
+  },
+  "note": "Monthly climatology of the basin that contains the place, not of the point.",
+  "precip_mm": [
+   55.0,
+   44.0,
+   48.0,
+   43.0,
+   59.0,
+   67.0,
+   68.0,
+   68.0,
+   54.0,
+   50.0,
+   56.0,
+   63.0
+  ],
+  "temp_c": [
+   0.7,
+   1.7,
+   5.0,
+   9.0,
+   12.9,
+   16.3,
+   17.8,
+   17.2,
+   14.8,
+   10.0,
+   5.1,
+   2.3
+  ]
+ },
+ "links": {
+  "ecoregions": [
+   {
+    "name": "Western European broadleaf forests",
+    "url": "https://www.oneearth.org/ecoregions/western-european-broadleaf-forests/"
+   }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Western_European_broadleaf_forests",
+  "signature": "https://edops.computingplace.org/api/signature?scope=basin&level=8&lat=50.353328&lon=7.594395"
+ },
+ "name_given": false,
+ "level_requested": 8,
+ "level_served": 8,
+ "sources": {
+  "used": [
+   {
+    "id": "basinatlas_v1",
+    "name": "BasinATLAS (HydroATLAS)",
+    "version": "1.0",
+    "citation": "Linke et al. 2019, Scientific Data 6, 283",
+    "licence": "CC BY 4.0 (database as a whole); some attribute columns may be ODbL 1.0"
+   },
+   {
+    "id": "opentopodata_mapzen",
+    "name": "OpenTopoData (mapzen DEM)",
+    "version": null,
+    "citation": null,
+    "licence": "no single licence: the Mapzen terrain tiles are a composite of national elevation datasets, each with its own attribution requirement"
+   },
+   {
+    "id": "resolve_ecoregions_2017",
+    "name": "RESOLVE Ecoregions 2017",
+    "version": "2017",
+    "citation": "Dinerstein, E. et al. 2017, BioScience 67(6), 534-545",
+    "licence": "CC BY 4.0"
+   },
+   {
+    "id": "hydrorivers_v1",
+    "name": "HydroRIVERS",
+    "version": "1.0",
+    "citation": "Lehner, B. and Grill, G. 2013, Hydrological Processes 27(15), 2171-2186",
+    "licence": "HydroSHEDS licence agreement (use with attribution)"
+   },
+   {
+    "id": "oneearth",
+    "name": "One Earth ecoregion pages",
+    "version": null,
+    "citation": "One Earth (oneearth.org)",
+    "licence": null,
+    "note": "linked only"
+   },
+   {
+    "id": "wikipedia",
+    "name": "Wikipedia",
+    "version": null,
+    "citation": "Wikipedia contributors",
+    "licence": "CC BY-SA 4.0 (the linked articles)",
+    "note": "linked only"
+   }
+  ],
+  "not_applied": []
+ },
+ "generated_text": true,
+ "generated_by": "edops-rules",
+ "citation": "EDOPS: Environmental Dimensions of Place Service, v1.0 alpha (2026). Computing Place. https://edops.computingplace.org. Environmental profile generated 2026-12-21, templates v29.",
+ "store_fallback": false,
+ "store_built": "2026-12-19",
+ "locus": {
+  "points_received": 7,
+  "points_distinct": 7,
+  "medoid": {
+   "lon": 7.594395,
+   "lat": 50.353328,
+   "hybas_id": 2080420340
+  },
+  "points_used": [
+   {
+    "lon": 7.594395,
+    "lat": 50.353328,
+    "km": 0.0,
+    "hybas_id": 2080420340
+   },
+   {
+    "lon": 7.599486,
+    "lat": 50.356728,
+    "km": 0.52,
+    "hybas_id": 2080420340
+   },
+   {
+    "lon": 7.595885,
+    "lat": 50.358468,
+    "km": 0.58,
+    "hybas_id": 2080420240
+   },
+   {
+    "lon": 7.58401,
+    "lat": 50.346249,
+    "km": 1.08,
+    "hybas_id": 2080420340
+   },
+   {
+    "lon": 7.57883,
+    "lat": 50.35357,
+    "km": 1.11,
+    "hybas_id": 2080420240
+   },
+   {
+    "lon": 7.576916,
+    "lat": 50.34635,
+    "km": 1.47,
+    "hybas_id": 2080420240
+   },
+   {
+    "lon": 7.585528,
+    "lat": 50.368806,
+    "km": 1.83,
+    "hybas_id": 2080420240
+   }
+  ],
+  "points_set_aside": [],
+  "other_basins": [
+   {
+    "hybas_id": 2080420240,
+    "points": 4,
+    "relation": "same",
+    "same_next_basin": true
+   }
+  ]
+ }
+}

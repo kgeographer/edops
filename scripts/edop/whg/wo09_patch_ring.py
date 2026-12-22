@@ -11,6 +11,7 @@ import pandas as pd
 
 from scripts.edop.whg import wo06_rings
 from scripts.shared.db_utils import db_connect
+from scripts.edop.whg import level as L
 
 CSV = wo06_rings.RING_CSV
 BACKUP = CSV.with_name('wo06_ring_values.pre_wo09.csv')
@@ -28,7 +29,7 @@ def patched(t, conn):
     for var, col in COLUMNS.items():
         m = (t['status'] == 'outside_active_domain') & (t['variable'] == var)
         ids = sorted(int(i) for i in t.loc[m, 'member'].unique())
-        d = dict(conn.execute(f'SELECT hybas_id, {col} FROM public.basin06 WHERE hybas_id = ANY(%s)', (ids,)).fetchall())
+        d = dict(conn.execute(L.q(f'SELECT hybas_id, {col} FROM public.basin06 WHERE hybas_id = ANY(%s)'), (ids,)).fetchall())
         t.loc[m, 'value'] = t.loc[m, 'member'].map(lambda i: None if d.get(int(i)) is None else float(d[int(i)]))
     return t
 

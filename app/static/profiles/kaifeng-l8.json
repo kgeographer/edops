@@ -1,0 +1,1347 @@
+{
+ "place": "Kaifeng",
+ "slug": "kaifeng",
+ "lat": 34.8,
+ "lon": 114.31,
+ "hybas_id": 4080631760,
+ "generated": "2026-12-21T15:55:37Z",
+ "template_version": 29,
+ "provenance": "profile_templates.md v29 (last commit f56c024; edited since: yes); script wo04_fill.py (last commit f56c024; edited since: yes); script wo06_rings.py (last commit 5b7e238; edited since: no); script wo07_rivers.py (last commit 5b7e238; edited since: yes); script wo07_classes.py (last commit 5b7e238; edited since: no); script wo08_units.py (last commit 5b7e238; edited since: no)",
+ "no_basin": false,
+ "sections": [
+  {
+   "id": "S1",
+   "title": "Setting",
+   "filled": "Kaifeng sits at about 73 m above sea level, in a basin that runs from about 63 m to 86 m. It lies in the Huang He Plain mixed forests ecoregion.",
+   "runs": [
+    {
+     "t": "Kaifeng sits at about 73 m above sea level, in a basin that runs from about 63 m to 86 m. It lies in the "
+    },
+    {
+     "t": "Huang He Plain mixed forests",
+     "href": "https://www.oneearth.org/ecoregions/huang-he-plain-mixed-forests/"
+    },
+    {
+     "t": " ecoregion."
+    }
+   ],
+   "template": [
+    {
+     "type": "slot",
+     "slot": "name"
+    },
+    {
+     "type": "text",
+     "text": " sits at about "
+    },
+    {
+     "type": "slot",
+     "slot": "S1.1b"
+    },
+    {
+     "type": "text",
+     "text": " m above sea level, in a basin that runs from about "
+    },
+    {
+     "type": "slot",
+     "slot": "S1.5a"
+    },
+    {
+     "type": "text",
+     "text": " m to "
+    },
+    {
+     "type": "slot",
+     "slot": "S1.5b"
+    },
+    {
+     "type": "text",
+     "text": " m. It lies in the "
+    },
+    {
+     "type": "slot",
+     "slot": "S1.2a"
+    },
+    {
+     "type": "text",
+     "text": " ecoregion. "
+    },
+    {
+     "type": "text",
+     "text": " "
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Climate",
+   "filled": "Across the surrounding basin of about 560 km², rainfall averages about 609 mm a year, clearly seasonal, with July the wettest month. Temperatures there average 14.7 °C, from -0.6 °C in January to 28.6 °C in July. Its aridity index of 0.50 falls in the UNEP dry sub-humid class. Compared with the seven basins around it, its basin receives less precipitation than all but one, is warmer than all but one and is more arid than all but one.",
+   "runs": [
+    {
+     "t": "Across the surrounding basin of about 560 km², rainfall averages about 609 mm a year, clearly seasonal, with July the wettest month. Temperatures there average 14.7 °C, from -0.6 °C in January to 28.6 °C in July. Its aridity index of 0.50 falls in the UNEP dry sub-humid class. Compared with the seven basins around it, its basin receives less precipitation than all but one, is warmer than all but one and is more arid than all but one."
+    }
+   ],
+   "template": [
+    {
+     "type": "text",
+     "text": "Across the surrounding basin of about "
+    },
+    {
+     "type": "slot",
+     "slot": "S8.1a"
+    },
+    {
+     "type": "text",
+     "text": " km², rainfall averages about "
+    },
+    {
+     "type": "slot",
+     "slot": "S2.1a"
+    },
+    {
+     "type": "text",
+     "text": " mm a year, "
+    },
+    {
+     "type": "line",
+     "unit": "S2.1b",
+     "key": "S2.1b.clear",
+     "raw": "clearly seasonal, with {month} the wettest month",
+     "vals": {
+      "month": "July"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ". Temperatures there average "
+    },
+    {
+     "type": "slot",
+     "slot": "S2.2a"
+    },
+    {
+     "type": "text",
+     "text": " °C, "
+    },
+    {
+     "type": "line",
+     "unit": "S2.2bc",
+     "key": "S2.2bc",
+     "raw": "from {lo_temp} °C in {lo_month} to {hi_temp} °C in {hi_month}",
+     "vals": {
+      "lo_temp": "-0.6",
+      "lo_month": "January",
+      "hi_temp": "28.6",
+      "hi_month": "July"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ". "
+    },
+    {
+     "type": "line",
+     "unit": "S2.4",
+     "key": "S2.4",
+     "raw": "Its aridity index of {ai} falls in the UNEP {class} class.",
+     "vals": {
+      "ai": "0.50",
+      "class": "dry sub-humid"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S2.3",
+     "key": "S2.3.counts",
+     "raw": "Compared with the {m} basins around it, its basin {list}.",
+     "vals": {
+      "m": "seven",
+      "list": "receives less precipitation than all but one, is warmer than all but one and is more arid than all but one"
+     },
+     "parts": [
+      {
+       "key": "S2.3.counts.item.precip",
+       "raw": "receives {cmp} precipitation than {k}",
+       "vals": {
+        "cmp": "less",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.precip.less",
+         "raw": "less",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S2.3.counts.item",
+       "raw": "is {cmp} than {k}",
+       "vals": {
+        "cmp": "warmer",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.temp.more",
+         "raw": "warmer",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S2.3.counts.item",
+       "raw": "is {cmp} than {k}",
+       "vals": {
+        "cmp": "more arid",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.aridity.less",
+         "raw": "more arid",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Water",
+   "filled": "Kaifeng is about 11 km from the Yellow River. No other basin drains into this one: its rivers rise within it. The Yellow River is much larger than any river within the basin. Lakes cover about 0.1% of the basin. The basin drains to the sea about 862 km beyond its outlet.",
+   "runs": [
+    {
+     "t": "Kaifeng is about 11 km from the Yellow River. No other basin drains into this one: its rivers rise within it. The Yellow River is much larger than any river within the basin. Lakes cover about 0.1% of the basin. The basin drains to the sea about 862 km beyond its outlet."
+    }
+   ],
+   "template": [
+    {
+     "type": "line",
+     "unit": "S3.1",
+     "key": "S3.1.named",
+     "raw": "{name} is about {d} km from the {river}.",
+     "vals": {
+      "name": "{name}",
+      "d": "11",
+      "river": "Yellow River"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S3.2",
+     "key": "S3.2.headwater",
+     "raw": "No other basin drains into this one: its rivers rise within it.",
+     "vals": {
+      "S3.2a": "1.0",
+      "S3.2b": "⟦S3.2b: class is Catchment-uniform: the built rule has no \"drier\" or \"cooler\" statement, only \"wetter\" for exogenous water⟧"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S3.3",
+     "key": "S3.3.same.named",
+     "raw": "The {river} is much larger than any river within the basin.",
+     "vals": {
+      "river": "Yellow River"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S3.4",
+     "key": "S3.4.lakes",
+     "raw": "Lakes cover about {l}% of the basin.",
+     "vals": {
+      "l": "0.1"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " The basin drains "
+    },
+    {
+     "type": "line",
+     "unit": "S3.5",
+     "key": "S3.5.sea",
+     "raw": "to the sea about {km} km beyond its outlet",
+     "vals": {
+      "km": "862"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": "."
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "Land and geology",
+   "filled": "Across the basin, the land is level on average (a mean slope under 0.1%), with topsoil that averages 33% sand, 44% silt and 23% clay (USDA texture class: loam). The underlying rock is mostly unconsolidated sediments.",
+   "runs": [
+    {
+     "t": "Across the basin, the land is level on average (a mean slope under 0.1%), with topsoil that averages 33% sand, 44% silt and 23% clay (USDA texture class: loam). The underlying rock is mostly unconsolidated sediments."
+    }
+   ],
+   "template": [
+    {
+     "type": "text",
+     "text": "Across the basin, the land is "
+    },
+    {
+     "type": "line",
+     "unit": "S4.1a",
+     "key": "S4.1a.under",
+     "raw": "{class} on average (a mean slope under 0.1%)",
+     "vals": {
+      "class": "level"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ", with topsoil that averages "
+    },
+    {
+     "type": "line",
+     "unit": "S4.1b",
+     "key": "S4.1b.texture",
+     "raw": "{sand}% sand, {silt}% silt and {clay}% clay (USDA texture class: {texture})",
+     "vals": {
+      "sand": "33",
+      "silt": "44",
+      "clay": "23",
+      "texture": "loam"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ". The underlying rock is mostly "
+    },
+    {
+     "type": "slot",
+     "slot": "S4.2"
+    },
+    {
+     "type": "text",
+     "text": ". "
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "title": "Land cover around 2000",
+   "filled": "Around 2000, about 65% of the basin is cropland and 7% is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is water bodies (natural and artificial), at about 14%. Compared with the seven basins around it, its basin has less cropland than all but one and more pasture than four.",
+   "runs": [
+    {
+     "t": "Around 2000, about 65% of the basin is cropland and 7% is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is water bodies (natural and artificial), at about 14%. Compared with the seven basins around it, its basin has less cropland than all but one and more pasture than four."
+    }
+   ],
+   "template": [
+    {
+     "type": "text",
+     "text": "Around 2000, "
+    },
+    {
+     "type": "line",
+     "unit": "S5.1a",
+     "key": "S5.1a.some",
+     "raw": "about {value} of the basin is cropland",
+     "vals": {
+      "value": "65%"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " and "
+    },
+    {
+     "type": "line",
+     "unit": "S5.1b",
+     "key": "S5.1b.some",
+     "raw": "{value} is pasture",
+     "vals": {
+      "value": "7%"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": "; "
+    },
+    {
+     "type": "line",
+     "unit": "S5.1c",
+     "key": "S5.1c",
+     "raw": "in the GLC2000 land cover map, the commonest class other than cultivated land is {label}, at about {share}%",
+     "vals": {
+      "label": "water bodies (natural and artificial)",
+      "share": "14"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": ". "
+    },
+    {
+     "type": "line",
+     "unit": "S5.2",
+     "key": "S5.2.counts",
+     "raw": "Compared with the {m} basins around it, its basin has {list}.",
+     "vals": {
+      "m": "seven",
+      "list": "less cropland than all but one and more pasture than four"
+     },
+     "parts": [
+      {
+       "key": "S5.2.counts.item",
+       "raw": "{cmp} than {k}",
+       "vals": {
+        "cmp": "less cropland",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.cropland.less",
+         "raw": "less cropland",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S5.2.counts.item",
+       "raw": "{cmp} than {k}",
+       "vals": {
+        "cmp": "more pasture",
+        "k": "four"
+       },
+       "parts": [
+        {
+         "key": "cmp.pasture.more",
+         "raw": "more pasture",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "title": "Surroundings",
+   "filled": "Kaifeng's basin is one of eight that meet here. None of them drains into it. It drains into one of them. All but one of the basins across its divides receive more precipitation.",
+   "runs": [
+    {
+     "t": "Kaifeng's basin is one of eight that meet here. None of them drains into it. It drains into one of them. All but one of the basins across its divides receive more precipitation."
+    }
+   ],
+   "template": [
+    {
+     "type": "slot",
+     "slot": "name"
+    },
+    {
+     "type": "text",
+     "text": "'s basin is one of "
+    },
+    {
+     "type": "slot",
+     "slot": "S6.1a"
+    },
+    {
+     "type": "text",
+     "text": " that meet here. "
+    },
+    {
+     "type": "line",
+     "unit": "S6.2",
+     "key": "S6.2.in_none",
+     "raw": "None of them drains into it.",
+     "vals": {
+      "n": "zero"
+     },
+     "parts": []
+    },
+    {
+     "type": "line",
+     "unit": "S6.2",
+     "key": "S6.2.out_one",
+     "raw": "It drains into one of them.",
+     "vals": {
+      "n": "one"
+     },
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S6.3",
+     "key": "S6.3.allbutone.precip",
+     "raw": "All but one of the basins across its divides receive {cmp} precipitation.",
+     "vals": {
+      "cmp": "more"
+     },
+     "parts": [
+      {
+       "key": "cmp.precip.more",
+       "raw": "more",
+       "vals": {},
+       "parts": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": " "
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "title": "About these figures",
+   "filled": "The elevation and ecoregion under Setting are for Kaifeng itself. The other figures describe the basin of about 560 km² that contains it, from global datasets. Elevation and distances are measured from the point given. River names contain information from OpenStreetMap, available under the ODbL.",
+   "runs": [
+    {
+     "t": "The elevation and ecoregion under Setting are for Kaifeng itself. The other figures describe the basin of about 560 km² that contains it, from global datasets. Elevation and distances are measured from the point given. River names contain information from OpenStreetMap, available under the ODbL."
+    }
+   ],
+   "template": [
+    {
+     "type": "text",
+     "text": "The elevation and ecoregion under Setting are for "
+    },
+    {
+     "type": "slot",
+     "slot": "name"
+    },
+    {
+     "type": "text",
+     "text": " itself. The other figures describe the basin of about "
+    },
+    {
+     "type": "slot",
+     "slot": "S8.1a"
+    },
+    {
+     "type": "text",
+     "text": " km² that contains it, from global datasets. "
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S8.point",
+     "key": "S8.point",
+     "raw": "Elevation and distances are measured from the point given.",
+     "vals": {},
+     "parts": []
+    },
+    {
+     "type": "text",
+     "text": " "
+    },
+    {
+     "type": "line",
+     "unit": "S8.osm",
+     "key": "S8.osm",
+     "raw": "River names contain information from OpenStreetMap, available under the ODbL.",
+     "vals": {},
+     "parts": []
+    }
+   ]
+  }
+ ],
+ "monthly": {
+  "scope": "basin",
+  "level": 8,
+  "source": "BasinATLAS monthly climatology",
+  "precip_mm": [
+   12.0,
+   13.0,
+   17.0,
+   32.0,
+   39.0,
+   50.0,
+   197.0,
+   141.0,
+   52.0,
+   28.0,
+   15.0,
+   11.0
+  ],
+  "temp_c": [
+   -0.6,
+   2.3,
+   8.1,
+   14.8,
+   21.3,
+   26.1,
+   28.6,
+   26.2,
+   21.7,
+   15.6,
+   8.8,
+   3.0
+  ]
+ },
+ "buttons_title": "Buttons",
+ "buttons": [
+  {
+   "id": "S9.3",
+   "label": "Profile as JSON",
+   "url": "/static/profiles/response/kaifeng.json",
+   "target": "_blank"
+  },
+  {
+   "id": "signature",
+   "label": "Full signature (JSON)",
+   "url": "/api/signature?scope=basin&level=8&lat=34.8&lon=114.31",
+   "target": "_blank"
+  },
+  {
+   "id": "S9.2",
+   "label": "Ecoregion on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Huang_He_Plain_mixed_forests",
+   "target": "_blank"
+  }
+ ],
+ "units": {
+  "S1.2a": {
+   "scope": "point",
+   "ok": true,
+   "text": "Huang He Plain mixed forests",
+   "why": null,
+   "na": false,
+   "note": "the ecoregion at the point",
+   "lines": []
+  },
+  "S1.2c": {
+   "scope": "point",
+   "ok": true,
+   "text": "",
+   "why": null,
+   "na": false,
+   "note": "point and basin ecoregions agree",
+   "lines": []
+  },
+  "S1.1b": {
+   "scope": "point",
+   "ok": true,
+   "text": "73",
+   "why": null,
+   "na": false,
+   "note": "mapzen, 30 m, via opentopodata",
+   "lines": []
+  },
+  "S1.5a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "63",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S1.5b": {
+   "scope": "basin",
+   "ok": true,
+   "text": "86",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S2.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "609",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S2.2a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "14.7",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S2.2bc": {
+   "scope": "basin",
+   "ok": true,
+   "text": "from -0.6 °C in January to 28.6 °C in July",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S2.2bc",
+     "raw": "from {lo_temp} °C in {lo_month} to {hi_temp} °C in {hi_month}",
+     "vals": {
+      "lo_temp": "-0.6",
+      "lo_month": "January",
+      "hi_temp": "28.6",
+      "hi_month": "July"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.2a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "1.0",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S3.2b": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "class is Catchment-uniform: the built rule has no \"drier\" or \"cooler\" statement, only \"wetter\" for exogenous water",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S3.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "No other basin drains into this one: its rivers rise within it.",
+   "why": null,
+   "na": false,
+   "note": "class Catchment-uniform",
+   "lines": [
+    {
+     "key": "S3.2.headwater",
+     "raw": "No other basin drains into this one: its rivers rise within it.",
+     "vals": {
+      "S3.2a": "1.0",
+      "S3.2b": "⟦S3.2b: class is Catchment-uniform: the built rule has no \"drier\" or \"cooler\" statement, only \"wetter\" for exogenous water⟧"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.5": {
+   "scope": "basin",
+   "ok": true,
+   "text": "to the sea about 862 km beyond its outlet",
+   "why": null,
+   "na": false,
+   "note": "endo=0",
+   "lines": [
+    {
+     "key": "S3.5.sea",
+     "raw": "to the sea about {km} km beyond its outlet",
+     "vals": {
+      "km": "862"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S4.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "unconsolidated sediments",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S5.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "about 65% of the basin is cropland",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S5.1a.some",
+     "raw": "about {value} of the basin is cropland",
+     "vals": {
+      "value": "65%"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S5.1b": {
+   "scope": "basin",
+   "ok": true,
+   "text": "7% is pasture",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S5.1b.some",
+     "raw": "{value} is pasture",
+     "vals": {
+      "value": "7%"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.1": {
+   "scope": "point",
+   "ok": true,
+   "text": "{name} is about 11 km from the Yellow River.",
+   "why": null,
+   "na": false,
+   "note": "tier 1: class 3 reach 40516963, 11.5 km, 1428.7 m3/s; named Yellow River (line 1.1 km from the reach)",
+   "lines": [
+    {
+     "key": "S3.1.named",
+     "raw": "{name} is about {d} km from the {river}.",
+     "vals": {
+      "name": "{name}",
+      "d": "11",
+      "river": "Yellow River"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.3": {
+   "scope": "point",
+   "ok": true,
+   "text": "The Yellow River is much larger than any river within the basin.",
+   "why": null,
+   "na": false,
+   "note": "own basin largest class 6; class 3 reach 40516963, 11.5 km, 1429 m3/s; the same reach as S3.1; named Yellow River",
+   "lines": [
+    {
+     "key": "S3.3.same.named",
+     "raw": "The {river} is much larger than any river within the basin.",
+     "vals": {
+      "river": "Yellow River"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S8.osm": {
+   "scope": "point",
+   "ok": true,
+   "text": "River names contain information from OpenStreetMap, available under the ODbL.",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S8.osm",
+     "raw": "River names contain information from OpenStreetMap, available under the ODbL.",
+     "vals": {},
+     "parts": []
+    }
+   ]
+  },
+  "S4.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "level on average (a mean slope under 0.1%)",
+   "why": null,
+   "na": false,
+   "note": "mean slope 0.0 degrees = 0.00%",
+   "lines": [
+    {
+     "key": "S4.1a.under",
+     "raw": "{class} on average (a mean slope under 0.1%)",
+     "vals": {
+      "class": "level"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S4.1b": {
+   "scope": "basin",
+   "ok": true,
+   "text": "33% sand, 44% silt and 23% clay (USDA texture class: loam)",
+   "why": null,
+   "na": false,
+   "note": "raw 33/44/23, total 100; USDA class loam",
+   "lines": [
+    {
+     "key": "S4.1b.texture",
+     "raw": "{sand}% sand, {silt}% silt and {clay}% clay (USDA texture class: {texture})",
+     "vals": {
+      "sand": "33",
+      "silt": "44",
+      "clay": "23",
+      "texture": "loam"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S4.3": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "no karst and no permafrost recorded",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S5.1c": {
+   "scope": "basin",
+   "ok": true,
+   "text": "in the GLC2000 land cover map, the commonest class other than cultivated land is water bodies (natural and artificial), at about 14%",
+   "why": null,
+   "na": false,
+   "note": "GLC2000 largest class: Cultivated and managed areas 83%; largest other than cultivated: Water bodies (natural and artificial) 14%",
+   "lines": [
+    {
+     "key": "S5.1c",
+     "raw": "in the GLC2000 land cover map, the commonest class other than cultivated land is {label}, at about {share}%",
+     "vals": {
+      "label": "water bodies (natural and artificial)",
+      "share": "14"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S2.4": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Its aridity index of 0.50 falls in the UNEP dry sub-humid class.",
+   "why": null,
+   "na": false,
+   "note": "index x 100 = 50; the integer storage straddles a class boundary",
+   "lines": [
+    {
+     "key": "S2.4",
+     "raw": "Its aridity index of {ai} falls in the UNEP {class} class.",
+     "vals": {
+      "ai": "0.50",
+      "class": "dry sub-humid"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S3.4": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Lakes cover about 0.1% of the basin.",
+   "why": null,
+   "na": false,
+   "note": "lakes 0.1% (HydroLAKES), wetlands 0% (GLWD group 2: classes 4 to 12)",
+   "lines": [
+    {
+     "key": "S3.4.lakes",
+     "raw": "Lakes cover about {l}% of the basin.",
+     "vals": {
+      "l": "0.1"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S1.4": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "no other ecoregion covers 10% of the basin or more",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S2.1b": {
+   "scope": "basin",
+   "ok": true,
+   "text": "clearly seasonal, with July the wettest month",
+   "why": null,
+   "na": false,
+   "note": "concentration 0.60 (clear); wettest month July (197 mm)",
+   "lines": [
+    {
+     "key": "S2.1b.clear",
+     "raw": "clearly seasonal, with {month} the wettest month",
+     "vals": {
+      "month": "July"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S6.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "eight",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S6.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "None of them drains into it. It drains into one of them.",
+   "why": null,
+   "na": false,
+   "note": "in 0, out 1",
+   "lines": [
+    {
+     "key": "S6.2.in_none",
+     "raw": "None of them drains into it.",
+     "vals": {
+      "n": "zero"
+     },
+     "parts": []
+    },
+    {
+     "key": "S6.2.out_one",
+     "raw": "It drains into one of them.",
+     "vals": {
+      "n": "one"
+     },
+     "parts": []
+    }
+   ]
+  },
+  "S2.3": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Compared with the seven basins around it, its basin receives less precipitation than all but one, is warmer than all but one and is more arid than all but one.",
+   "why": null,
+   "na": false,
+   "note": "counts: precip less, temp more, aridity less",
+   "lines": [
+    {
+     "key": "S2.3.counts",
+     "raw": "Compared with the {m} basins around it, its basin {list}.",
+     "vals": {
+      "m": "seven",
+      "list": "receives less precipitation than all but one, is warmer than all but one and is more arid than all but one"
+     },
+     "parts": [
+      {
+       "key": "S2.3.counts.item.precip",
+       "raw": "receives {cmp} precipitation than {k}",
+       "vals": {
+        "cmp": "less",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.precip.less",
+         "raw": "less",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S2.3.counts.item",
+       "raw": "is {cmp} than {k}",
+       "vals": {
+        "cmp": "warmer",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.temp.more",
+         "raw": "warmer",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S2.3.counts.item",
+       "raw": "is {cmp} than {k}",
+       "vals": {
+        "cmp": "more arid",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.aridity.less",
+         "raw": "more arid",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S5.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "Compared with the seven basins around it, its basin has less cropland than all but one and more pasture than four.",
+   "why": null,
+   "na": false,
+   "note": "counts: cropland less, pasture more",
+   "lines": [
+    {
+     "key": "S5.2.counts",
+     "raw": "Compared with the {m} basins around it, its basin has {list}.",
+     "vals": {
+      "m": "seven",
+      "list": "less cropland than all but one and more pasture than four"
+     },
+     "parts": [
+      {
+       "key": "S5.2.counts.item",
+       "raw": "{cmp} than {k}",
+       "vals": {
+        "cmp": "less cropland",
+        "k": "all but one"
+       },
+       "parts": [
+        {
+         "key": "cmp.cropland.less",
+         "raw": "less cropland",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      },
+      {
+       "key": "S5.2.counts.item",
+       "raw": "{cmp} than {k}",
+       "vals": {
+        "cmp": "more pasture",
+        "k": "four"
+       },
+       "parts": [
+        {
+         "key": "cmp.pasture.more",
+         "raw": "more pasture",
+         "vals": {},
+         "parts": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S6.3": {
+   "scope": "basin",
+   "ok": true,
+   "text": "All but one of the basins across its divides receive more precipitation.",
+   "why": null,
+   "na": false,
+   "note": "all but one: precip more; 6 across a divide",
+   "lines": [
+    {
+     "key": "S6.3.allbutone.precip",
+     "raw": "All but one of the basins across its divides receive {cmp} precipitation.",
+     "vals": {
+      "cmp": "more"
+     },
+     "parts": [
+      {
+       "key": "cmp.precip.more",
+       "raw": "more",
+       "vals": {},
+       "parts": []
+      }
+     ]
+    }
+   ]
+  },
+  "S6.5": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "the basin is the highest or lowest of the set on none of the terrain, forest, karst, soil, runoff, permafrost or water-table measures",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S6.ring": {
+   "scope": "basin",
+   "ok": true,
+   "text": "",
+   "why": null,
+   "na": false,
+   "note": "7 neighbours; areas km2 core 560, neighbours 264 to 1,755; the core is neither the smallest nor the largest by area; left out of the sentences: population density highest, human footprint highest",
+   "lines": []
+  },
+  "S7.3": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "the nearest edge of the basin is not the seacoast (optional part not stated)",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S7.2": {
+   "scope": "basin",
+   "ok": false,
+   "text": null,
+   "why": "basin does not touch the sea (optional part not stated)",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S8.3": {
+   "scope": "point",
+   "ok": false,
+   "text": null,
+   "why": "the point is inside a basin",
+   "na": true,
+   "note": null,
+   "lines": []
+  },
+  "S8.1a": {
+   "scope": "basin",
+   "ok": true,
+   "text": "560",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S8.2": {
+   "scope": "basin",
+   "ok": true,
+   "text": "4 measures are zero here and so have no percentile: Karst area, Permafrost extent, Wetland extent group 1, Wetland extent group 2.",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S8.2",
+     "raw": "{parts}.",
+     "vals": {
+      "parts": "4 measures are zero here and so have no percentile: Karst area, Permafrost extent, Wetland extent group 1, Wetland extent group 2"
+     },
+     "parts": [
+      {
+       "key": "S8.2.zero",
+       "raw": "{n} measures are zero here and so have no percentile: {list}",
+       "vals": {
+        "n": "4",
+        "list": "Karst area, Permafrost extent, Wetland extent group 1, Wetland extent group 2"
+       },
+       "parts": []
+      }
+     ]
+    }
+   ]
+  },
+  "S9.2": {
+   "scope": "point",
+   "ok": true,
+   "text": "https://en.wikipedia.org/wiki/Huang_He_Plain_mixed_forests",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": []
+  },
+  "S9.4": {
+   "scope": "point",
+   "ok": true,
+   "text": "https://www.oneearth.org/ecoregions/huang-he-plain-mixed-forests/",
+   "why": null,
+   "na": false,
+   "note": "the OneEarth page; the profile page links the ecoregion name to it, in a new tab",
+   "lines": []
+  },
+  "S8.point": {
+   "scope": "point",
+   "ok": true,
+   "text": "Elevation and distances are measured from the point given.",
+   "why": null,
+   "na": false,
+   "note": null,
+   "lines": [
+    {
+     "key": "S8.point",
+     "raw": "Elevation and distances are measured from the point given.",
+     "vals": {},
+     "parts": []
+    }
+   ]
+  }
+ },
+ "notes": [
+  "S1.2a: the ecoregion at the point",
+  "S1.2c: point and basin ecoregions agree",
+  "S1.1b: mapzen, 30 m, via opentopodata",
+  "S3.2: class Catchment-uniform",
+  "S3.5: endo=0",
+  "S3.1: tier 1: class 3 reach 40516963, 11.5 km, 1428.7 m3/s; named Yellow River (line 1.1 km from the reach)",
+  "S3.3: own basin largest class 6; class 3 reach 40516963, 11.5 km, 1429 m3/s; the same reach as S3.1; named Yellow River",
+  "S4.1a: mean slope 0.0 degrees = 0.00%",
+  "S4.1b: raw 33/44/23, total 100; USDA class loam",
+  "S5.1c: GLC2000 largest class: Cultivated and managed areas 83%; largest other than cultivated: Water bodies (natural and artificial) 14%",
+  "S2.4: index x 100 = 50; the integer storage straddles a class boundary",
+  "S3.4: lakes 0.1% (HydroLAKES), wetlands 0% (GLWD group 2: classes 4 to 12)",
+  "S2.1b: concentration 0.60 (clear); wettest month July (197 mm)",
+  "S6.2: in 0, out 1",
+  "S2.3: counts: precip less, temp more, aridity less",
+  "S5.2: counts: cropland less, pasture more",
+  "S6.3: all but one: precip more; 6 across a divide",
+  "S6.ring: 7 neighbours; areas km2 core 560, neighbours 264 to 1,755; the core is neither the smallest nor the largest by area; left out of the sentences: population density highest, human footprint highest",
+  "S9.4: the OneEarth page; the profile page links the ecoregion name to it, in a new tab",
+  "S4.3: not applicable (no karst and no permafrost recorded)",
+  "S1.4: not applicable (no other ecoregion covers 10% of the basin or more)",
+  "S6.5: not applicable (the basin is the highest or lowest of the set on none of the terrain, forest, karst, soil, runoff, permafrost or water-table measures)",
+  "S7.3: not applicable (the nearest edge of the basin is not the seacoast (optional part not stated))",
+  "S7.2: not applicable (basin does not touch the sea (optional part not stated))",
+  "S8.3: not applicable (the point is inside a basin)"
+ ],
+ "level": 8
+}

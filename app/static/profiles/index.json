@@ -48,5 +48,10 @@
   "place": "Tristan da Cunha",
   "slug": "tristan-da-cunha",
   "no_basin": true
+ },
+ {
+  "place": "Koblenz",
+  "slug": "koblenz",
+  "no_basin": false
  }
 ]

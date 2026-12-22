@@ -15,7 +15,7 @@ def test_page_renders_noindex_and_lists_the_places():
     assert r.status_code == 200
     assert '<meta name="robots" content="noindex">' in r.text
     index = json.loads((PROFILES / 'index.json').read_text())
-    assert [p['place'] for p in index][:2] == ['Timbuktu', 'Tbilisi'] and len(index) == 10
+    assert [p['place'] for p in index][:2] == ['Timbuktu', 'Tbilisi'] and len(index) == 11   # the ten samples and Koblenz (a locus, whgm WO-06a)
     assert all(p['slug'] in r.text for p in index)
 
 

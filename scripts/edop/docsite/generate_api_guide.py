@@ -17,6 +17,7 @@ import sys
 import typing
 from pathlib import Path
 
+from pydantic import BaseModel
 from fastapi.params import Param  # base class of Query/Path/Body -- has is_required()/default
 
 ROOT = Path(__file__).parent.parent.parent.parent
@@ -123,8 +124,10 @@ NOTES_SECTION = """## Notes for application developers
   the distance to the nearest basin (`nearest_basin_km`) and a `sources` block.
 - **Profiles:** `/profile` returns rule-generated text about a place, generated when asked,
   so allow for a delay of a few seconds. Each statement is labelled with the scale it speaks for
-  (the point, its basin, or the basins that touch it). A Level 8 request gets the profile of
-  its Level 6 parent basin, and says so. Pass `name` to have the place named in the text.
+  (the point, its basin, or the basins that touch it). Pass `level=8` for the smaller Level 8
+  basin around the place: the basin described and its neighbours change, and so does the text
+  about them; the facts about the point itself (its elevation, ecoregion and nearest river) do
+  not. Pass `name` to have the place named in the text.
 - **Response modes:** By default, environmental variables are grouped under
   `signature_bands`. Pass `&flat=true` on `/signature` to receive all variable values
   as flat top-level keys instead.
@@ -250,7 +253,16 @@ def endpoint_params(fn):
     _, docstring_descriptions, _ = parse_docstring(fn.__doc__)
     out = []
     for name, p in sig.parameters.items():
-        if getattr(p.annotation, "__name__", "") in ("Request", "Response"):    # the framework's own objects, not query parameters
+        if getattr(p.annotation, "__name__", "") in ("Request", "Response", "BackgroundTasks"):    # the framework's own objects
+            continue
+        if isinstance(p.annotation, type) and issubclass(p.annotation, BaseModel):   # a JSON body: one row per field
+            for fname, f in p.annotation.model_fields.items():
+                extra = f.json_schema_extra if isinstance(f.json_schema_extra, dict) else {}
+                out.append({"name": fname, "body": True,
+                            "type": extra.get("doc_type") or format_annotation(f.annotation),
+                            "required": f.is_required(),
+                            "default": format_default(f.is_required(), f.default),
+                            "description": f.description or ""})
             continue
         if isinstance(p.default, Param) and getattr(p.default, "include_in_schema", True) is False:
             continue    # hidden from the public schema (e.g. /profile's internal hybas_id)
@@ -273,7 +285,8 @@ def endpoint_params(fn):
 def param_table(params):
     if not params:
         return ""
-    rows = ["| Parameter | Type | Required | Default | Description |",
+    body = params[0].get("body")
+    rows = [f"| {'JSON body field' if body else 'Parameter'} | Type | Required | Default | Description |",
             "|---|---|---|---|---|"]
     for p in params:
         req = "**yes**" if p["required"] else "no"

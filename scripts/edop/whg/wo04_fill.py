@@ -19,10 +19,12 @@ from pathlib import Path
 import numpy as np
 
 from scripts.edop.whg import missing
+from scripts.edop.whg import level as L
 
 BASE = 'http://localhost:8000'
 ROOT = Path(__file__).resolve().parents[3]
-TEMPLATES_PATH = ROOT / 'docs' / 'design' / 'dashboard' / 'profile_templates.md'
+PROFILE_DATA = ROOT / 'app' / 'data' / 'profile'   # templates and the wiki-link flags: server-side inputs, tracked in this repo
+TEMPLATES_PATH = PROFILE_DATA / 'profile_templates.md'
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
           'November', 'December']
 SECTIONS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9']
@@ -64,7 +66,7 @@ KEYS_FLOW_PLAIN = {'S6.2'}   # the one-line flow counts of templates v4 and earl
 KEYS_PLAIN = {'S3.2'}   # the single water sentence of templates v1 (no framing A)
 KEYS_FRAMING_A = {'S1.2c', 'S3.2.exogenous', 'S3.2.uniform', 'S3.2.local', 'S3.2.coastal', 'S3.2.endorheic',
                   'S3.2.undetermined'}   # required once S1.2c is present
-KEYS_OPTIONAL = {'S3.2.headwater', 'S3.2.coastal_large', 'S3.5.sea_zero', 'label.upstream',
+KEYS_OPTIONAL = {'S4.frame.water', 'S4.frame.nolith', 'S3.2.headwater', 'S3.2.coastal_large', 'S3.5.sea_zero', 'label.upstream',
                  'status.outside_active_domain', 'status.no_data', 'status.low_coverage', 'status.not_areal'}
 
 
@@ -84,6 +86,9 @@ def check_keys(text):
         from scripts.edop.whg import wo07_rivers
         required |= wo07_rivers.river_keys()
         known |= wo07_rivers.river_keys()
+        known |= wo07_rivers.BOTH_KEYS
+    from scripts.edop.whg import locus        # the locus sentence (v26, POST /api/profile): optional
+    known |= locus.KEYS
     from scripts.edop.whg import wo08_units   # WO-08 units: each feature's keys are required once its trigger key is present
     required |= wo08_units.unit_keys(text)
     known |= wo08_units.all_keys()
@@ -181,6 +186,19 @@ def nameless(on=True):
         yield
     finally:
         _NAMELESS.reset(token)
+
+
+_LOCUS = contextvars.ContextVar('wo04_locus', default=False)
+
+
+@contextlib.contextmanager
+def locus_points(on=True):
+    """Inside the block the profile is for several points (POST /api/profile): S8 uses `S8.point.locus` where the template has it."""
+    token = _LOCUS.set(bool(on))
+    try:
+        yield
+    finally:
+        _LOCUS.reset(token)
 
 
 def resolve_key(key):
@@ -284,8 +302,8 @@ def get_json(path, **params):
 
 
 def fetch_point(lat, lon):
-    pub = get_json('/api/signature', scope='basin', lat=lat, lon=lon, bands='ABCDE', level=6)
-    ar = get_json('/api/areas', scope='single_basin', lat=lat, lon=lon, level=6, bands='ABCDE', detail='false')
+    pub = get_json('/api/signature', scope='basin', lat=lat, lon=lon, bands='ABCDE', level=L.get())
+    ar = get_json('/api/areas', scope='single_basin', lat=lat, lon=lon, level=L.get(), bands='ABCDE', detail='false')
     return pub, ar
 
 
@@ -333,7 +351,7 @@ def build_facts(lat, lon, conn, pairs, flow, ring=None, rivers=None, fetch=None,
     F['hid'] = hid
     F['rows'] = {r['variable']: r for r in ar['rows']}
     sub = ((basin['sub_area'], basin['up_area']) if basin else
-           conn.execute('SELECT sub_area::float8, up_area::float8 FROM public.basin06 WHERE hybas_id = %s', (hid,)).fetchone())
+           conn.execute(L.q('SELECT sub_area::float8, up_area::float8 FROM public.basin06 WHERE hybas_id = %s'), (hid,)).fetchone())
     F['sub_area'], F['up_area'] = sub
     p = pairs[pairs['core_id'] == hid].drop_duplicates('nb_id')
     F['n_nb'] = int((p['shared_km'] > 0).sum())
@@ -389,6 +407,24 @@ def provenance(F):
     return ('Catchment-uniform' if near(pr) and near(ar) and near(tr) else 'Local-dominant'), pr, ar, tr
 
 
+WATER_LITH = 'water bodies'   # GLiM class 11 as S4.2 gives it: no rock mapped (whgm WO-08, templates v28)
+OPEN_WATER_LAKE_PCT = 25      # ... and called open water only where HydroLAKES puts at least this share of the basin under lakes
+
+
+def water_lith(U):
+    """True where the basin's main lithology is GLiM "Water Bodies"."""
+    return (U.get('S4.2') or {}).get('text') == WATER_LITH
+
+
+def s4_frame(U, has_key):
+    """The Land and geology frame for a Water Bodies basin (v28): open water where the lakes bear it out, else no rock named;
+    None for any other basin, or where the templates lack the frame."""
+    if not water_lith(U):
+        return None
+    key = 'S4.frame.water' if U['S4.2'].get('open_water') else 'S4.frame.nolith'
+    return key if has_key(key) else None
+
+
 NOT_A_SHARE = {'dist_sink', 'wetland_class'}   # WO-09 item 4: left out of "have no percentile" (a distance, and a category)
 _SUSPECT = {}
 
@@ -396,7 +432,7 @@ _SUSPECT = {}
 def suspect_wiki_ids():
     """Ids of the ecoregions whose Wikipedia link wo05_wikilinks.csv flags (a stopgap until the links are repaired)."""
     if not _SUSPECT:
-        with open(ROOT / 'docs' / 'design' / 'dashboard' / 'wo05_wikilinks.csv', newline='') as f:
+        with open(PROFILE_DATA / 'wo05_wikilinks.csv', newline='') as f:
             _SUSPECT['ids'] = {int(r['eco_id']) for r in csv.DictReader(f) if r['suspect'] == 'True'}
     return _SUSPECT['ids']
 
@@ -454,7 +490,7 @@ def _fill_units(F):
 
     if F['sub_area'] and F['up_area']:
         r = F['up_area'] / F['sub_area']
-        U['S3.2a'] = ok(f'{r:.0f}' if r >= 10 else f'{r:.1f}')
+        U['S3.2a'] = ok(f'{r:,.0f}' if r >= 10 else f'{r:.1f}')
     else:
         U['S3.2a'] = no('no area')
     cls, pr, ar, tr = provenance(F)
@@ -488,6 +524,8 @@ def _fill_units(F):
 
     lith = val(F, 'lith_class')
     U['S4.2'] = ok(re.sub(r'\s*\([A-Z]{2}\)$', '', lith).lower()) if lith else no('no lithology')   # GLiM label in lower case (WO-07)
+    if water_lith(U):   # v28: open water only where the lakes bear it out
+        U['S4.2']['open_water'] = (F.get('lake_pct') or 0) >= OPEN_WATER_LAKE_PCT
 
     for uid, var, key, word in (('S5.1a', 'cropland_extent', 'cropland_extent', 'cropland'), ('S5.1b', 'pasture_extent', 'pasture_extent', 'pasture')):
         share, st = val(F, key), rows.get(var, {}).get('status')
@@ -571,7 +609,8 @@ def _fill_units(F):
         oe = (F['oe_slug_pt'] or F['oe_slug']) if A and F['pt_eco_id'] is not None else F['oe_slug']
         U['S9.4'] = ok(f'https://www.oneearth.org/ecoregions/{oe}/', 'the OneEarth page; the profile page links the ecoregion name to it, in a new tab') if oe else no('no OneEarth page for this ecoregion; no link')
     if has('S8.point'):   # WO-09 item 6: where the point comes from, whenever an elevation or a distance is stated
-        U['S8.point'] = ok(fmt('S8.point', {})) if any(U.get(k, {}).get('ok') for k in ('S1.1b', 'S3.1', 'S3.3')) else no('no point elevation or distance stated', na=True)
+        point_key = 'S8.point.locus' if _LOCUS.get() and has('S8.point.locus') else 'S8.point'
+        U['S8.point'] = ok(fmt(point_key, {})) if any(U.get(k, {}).get('ok') for k in ('S1.1b', 'S3.1', 'S3.3')) else no('no point elevation or distance stated', na=True)
     return U
 
 
@@ -622,6 +661,8 @@ def render_filled_profile(name, F, U):
             frame = 'S5.frame.both_none'
         elif sec == 'S9' and U.get('S9.2', {}).get('hidden'):
             frame = 'S9.frame.nowiki'
+        elif sec == 'S4' and s4_frame(U, has):
+            frame = s4_frame(U, has)
         body = tidy(fmt(frame, vals))
         if sec == 'S9' and not U.get('S9.4', {}).get('ok', True):
             body = tidy(re.sub(r'\[Ecoregion on OneEarth: [^\]]*\]', '', body))

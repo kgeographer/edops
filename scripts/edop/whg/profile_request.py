@@ -9,7 +9,7 @@ database (scripts/edop/whgmodal/ring_now.py, flow_now.py), and the generator (wo
 sentences (S3.1, S3.3) come from a lookup made now for the resolved point (wo07_rivers.point_row); the setting
 EDOPS_PROFILE_RIVERS ("off") switches them off. With no `name` the template's name-free lines are used.
 
-A Level 08 request gets the profile of its Level 06 parent basin (an interim arrangement). A point within SNAP_M of a basin is
+The basin profiled is the point's own at the level requested (6 or 8; whgm WO-08). A point within SNAP_M of a basin is
 moved to it and the response says so (`point_moved`); a point farther from every basin raises NoBasinsError (a 404 with a reason).
 """
 import json
@@ -25,6 +25,7 @@ from scripts.edop.areas.engine import NoBasinsError, resolve_point
 from scripts.edop.whg import wo04_fill as W
 from scripts.edop.whg import wo07_rivers as RV
 from scripts.edop.whg import wo10_profiles as P
+from scripts.edop.whg import level as L
 from scripts.edop.whgmodal import flow_now, ring_now, store_now
 
 log = logging.getLogger(__name__)
@@ -89,13 +90,13 @@ def _plain(x):
 
 
 def fetch_in_process(lat, lon):
-    """(signature, single-basin areas payload) at Level 06, bands A-E, as /api/signature and /api/areas return them;
+    """(signature, single-basin areas payload) at the current level (6 unless set), bands A-E, as /api/signature and /api/areas return them;
     (None, None) where no basin is near (the generator's own convention for a 404)."""
     from app.api import routes_common, routes_sandbox
     try:
-        pub = routes_common.signature(lat=lat, lon=lon, bands='ABCDE', level=6, from_year=None, to_year=None, flat=False,
+        pub = routes_common.signature(lat=lat, lon=lon, bands='ABCDE', level=L.get(), from_year=None, to_year=None, flat=False,
                                       place_links=None, scope='basin', radius_km=None, geom_wkt=None, detail=False)
-        ar = routes_sandbox.areas(scope='single_basin', lat=lat, lon=lon, radius_km=None, polity=None, year=None, level=6,
+        ar = routes_sandbox.areas(scope='single_basin', lat=lat, lon=lon, radius_km=None, polity=None, year=None, level=L.get(),
                                   bands='ABCDE', from_year=None, to_year=None, detail=False, skip_hyde_distribution=False,
                                   members_only=False, place_links=None)
     except NoBasinsError:
@@ -115,25 +116,28 @@ def request_tables(conn, hid, rivers=None):
 
 def build_profile(conn, lat, lon, level=6, name=None):
     """(record, moved): the stored-record shape of wo10_profiles.build_record, and the `point_moved` dict or None.
-    Raises NoBasinsError where no basin of that level lies within SNAP_M of the point."""
-    rl, ro, moved = resolve_point(lat, lon, level, conn)
-    # the Level 06 basin the profile is for (the point itself at Level 06; the parent of the resolved point at Level 08)
-    pl, po = (lat, lon) if level == 6 else (rl, ro)
-    l6 = resolve_point(pl, po, 6, conn)
-    row = conn.execute('SELECT hybas_id FROM public.basin06 WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1',
-                       (l6[1], l6[0])).fetchone()
+    Raises NoBasinsError where no basin of that level lies within SNAP_M of the point. The basin profiled is the point's
+    own at `level` (6 or 8)."""
+    with L.at(level):
+        return _build_profile(conn, lat, lon, name)
+
+
+def _build_profile(conn, lat, lon, name):
+    rl, ro, moved = resolve_point(lat, lon, L.get(), conn)
+    row = conn.execute(L.q('SELECT hybas_id FROM public.basin06 WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1'),
+                       (ro, rl)).fetchone()
     from app.settings import settings
     stored = store_now.load(conn, row[0]) if settings.EDOPS_PROFILE_STORE else None
     if stored:
         pairs, flow, ring = store_now.request_tables(stored)
-        fetch, basin = store_now.fetch(stored, *l6), store_now.basin_lookups(stored)
+        fetch, basin = store_now.fetch(stored, rl, ro, moved), store_now.basin_lookups(stored)
     else:
         pairs, flow, ring, _ = request_tables(conn, row[0])
         fetch, basin = fetch_in_process, None
     own = store_now.own_river_order if stored else None
     rivers = _LiveRivers(conn, rl, ro, own) if settings.EDOPS_PROFILE_RIVERS else None
-    F = W.build_facts(pl, po, conn, pairs, flow, ring=ring, rivers=rivers, fetch=fetch, basin=basin)
-    if level == 8 and moved:
+    F = W.build_facts(lat, lon, conn, pairs, flow, ring=ring, rivers=rivers, fetch=fetch, basin=basin)
+    if moved and F.get('snap_m') is None:
         F['snap_m'] = moved['distance_m']
     generated = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     with W.nameless(name is None):          # no name: the template's name-free lines (v24) are used where it has them
@@ -176,13 +180,11 @@ def to_route_response(rec, level, moved, name, explain=False):
     move, each section's scope, the generated-text labels, and (explain) the units and the generator's working."""
     from app.settings import settings
     out = P.to_response(rec, settings.EDOPS_PUBLIC_URL)
-    out.update(place=name, name_given=bool(name), level_requested=level, level_served=6, sources=sources_for(rec, out['links']))
+    out.update(place=name, name_given=bool(name), level_requested=level, level_served=level, sources=sources_for(rec, out['links']))
     out['sections'] = [dict(s, scope=SECTION_SCOPES[s['id']]) for s in out['sections']]
     out.update(generated_text=True, generated_by=GENERATED_BY,
                citation=CITATION.format(label=settings.EDOPS_VERSION_LABEL, url=settings.EDOPS_PUBLIC_URL, year=rec['generated'][:4],
                                         date=rec['generated'][:10], version=rec['template_version']))
-    if level == 8:
-        out['level_note'] = 'Level 8 request: this is the profile of the Level 6 parent basin (hybas_id), an interim arrangement.'
     if moved:
         out['point_moved'] = moved
     out.update(store_fallback=rec['store_fallback'], store_built=rec['store_built'])

@@ -12,6 +12,7 @@ import pandas as pd
 
 from scripts.edop.whg import missing
 from scripts.edop.whg import wo04_fill as W
+from scripts.edop.whg import level as L
 
 RING_CSV = W.ROOT / 'output' / 'edop' / 'whg' / 'wo06_ring_values.csv'
 
@@ -60,14 +61,14 @@ def _num(x):
 
 def fetch_ring_rows(lat, lon, conn):
     """Long rows (core, member, role, shared_km, area_km2, variable, value, status) for one basin and its ring."""
-    r = W.get_json('/api/areas', scope='basin_ring', lat=lat, lon=lon, level=6, bands='ABCDE', detail='false')
+    r = W.get_json('/api/areas', scope='basin_ring', lat=lat, lon=lon, level=L.get(), bands='ABCDE', detail='false')
     if r is None:
         return []
     core = int(r['center']['scope']['hybas_id'])
     members = [(core, 'core', None, None, r['center']['rows'])]
     members += [(int(m['hybas_id']), 'neighbour', m['shared_km'], m['sub_area_km2'], m['signature']['rows']) for m in r['ring']]
     ex = {int(h): (e, f, a) for h, e, f, a in conn.execute(
-        'SELECT hybas_id, ele_mt_sav, for_pc_sse, sub_area::float8 FROM public.basin06 WHERE hybas_id = ANY(%s)',
+        L.q('SELECT hybas_id, ele_mt_sav, for_pc_sse, sub_area::float8 FROM public.basin06 WHERE hybas_id = ANY(%s)'),
         ([m[0] for m in members],)).fetchall()}
     out = []
     for hid, role, shared, area, rows in members:
@@ -89,7 +90,7 @@ def fetch_table(points, conn, path=RING_CSV, every=25, log=print):
     done = set(pd.read_csv(path, usecols=['core'])['core'].unique()) if path.exists() else set()
     t0, new = time.perf_counter(), 0
     for k, (lat, lon) in enumerate(points, 1):
-        row = conn.execute('SELECT hybas_id FROM public.basin06 WHERE ST_Intersects(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1', (lon, lat)).fetchone()
+        row = conn.execute(L.q('SELECT hybas_id FROM public.basin06 WHERE ST_Intersects(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) LIMIT 1'), (lon, lat)).fetchone()
         if row is not None and int(row[0]) not in done:
             rows = fetch_ring_rows(lat, lon, conn)
             if rows:

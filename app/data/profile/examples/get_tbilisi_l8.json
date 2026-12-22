@@ -1,0 +1,232 @@
+{
+ "place": null,
+ "lat": 41.72,
+ "lon": 44.79,
+ "hybas_id": 2080616700,
+ "generated": "2026-12-21T15:53:18Z",
+ "template_version": 29,
+ "no_basin": false,
+ "sections": [
+  {
+   "id": "S1",
+   "title": "Setting",
+   "text": "This place sits at about 418 m above sea level, in a basin that runs from about 255 m to 1,975 m. It lies in the Azerbaijan shrub desert and steppe ecoregion. Its basin also takes in parts of the Caucasus mixed forests ecoregion.",
+   "runs": [
+    {
+     "t": "This place sits at about 418 m above sea level, in a basin that runs from about 255 m to 1,975 m. It lies in the "
+    },
+    {
+     "t": "Azerbaijan shrub desert and steppe",
+     "href": "https://www.oneearth.org/ecoregions/azerbaijan-shrub-desert-and-steppe/"
+    },
+    {
+     "t": " ecoregion. Its basin also takes in parts of the "
+    },
+    {
+     "t": "Caucasus mixed forests",
+     "href": "https://www.oneearth.org/ecoregions/caucasus-mixed-forests/"
+    },
+    {
+     "t": " ecoregion."
+    }
+   ],
+   "scope": "point"
+  },
+  {
+   "id": "S2",
+   "title": "Climate",
+   "text": "Across the surrounding basin of about 2,273 km², rainfall averages about 622 mm a year, moderately seasonal, with May the wettest month. Temperatures there average 10.8 °C, from -0.5 °C in January to 21.8 °C in July. Its aridity index of 0.63 falls in the UNEP dry sub-humid class. Compared with the nine basins around it, its basin receives less precipitation than six, is warmer than six and is more arid than six.",
+   "runs": [
+    {
+     "t": "Across the surrounding basin of about 2,273 km², rainfall averages about 622 mm a year, moderately seasonal, with May the wettest month. Temperatures there average 10.8 °C, from -0.5 °C in January to 21.8 °C in July. Its aridity index of 0.63 falls in the UNEP dry sub-humid class. Compared with the nine basins around it, its basin receives less precipitation than six, is warmer than six and is more arid than six."
+    }
+   ],
+   "scope": "basin"
+  },
+  {
+   "id": "S3",
+   "title": "Water",
+   "text": "The place is on the Kura River. The catchment above is 10 times the size of the local basin, in a somewhat different climate from it. Lakes cover about 0.7% of the basin. The basin drains to the sea about 664 km beyond its outlet.",
+   "runs": [
+    {
+     "t": "The place is on the Kura River. The catchment above is 10 times the size of the local basin, in a somewhat different climate from it. Lakes cover about 0.7% of the basin. The basin drains to the sea about 664 km beyond its outlet."
+    }
+   ],
+   "scope": "basin"
+  },
+  {
+   "id": "S4",
+   "title": "Land and geology",
+   "text": "Across the basin, the land is strongly sloping on average (a mean slope of 14%), with topsoil that averages 37% sand, 40% silt and 23% clay (USDA texture class: loam). The underlying rock is mostly siliciclastic sedimentary rocks.",
+   "runs": [
+    {
+     "t": "Across the basin, the land is strongly sloping on average (a mean slope of 14%), with topsoil that averages 37% sand, 40% silt and 23% clay (USDA texture class: loam). The underlying rock is mostly siliciclastic sedimentary rocks."
+    }
+   ],
+   "scope": "basin"
+  },
+  {
+   "id": "S5",
+   "title": "Land cover around 2000",
+   "text": "Around 2000, about 21% of the basin is cropland and 21% is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is shrub cover, closed-open, deciduous (with or without sparse tree layer), at about 41%. Compared with the nine basins around it, its basin has less cropland than five, less pasture than six and less forest than five.",
+   "runs": [
+    {
+     "t": "Around 2000, about 21% of the basin is cropland and 21% is pasture; in the GLC2000 land cover map, the commonest class other than cultivated land is shrub cover, closed-open, deciduous (with or without sparse tree layer), at about 41%. Compared with the nine basins around it, its basin has less cropland than five, less pasture than six and less forest than five."
+    }
+   ],
+   "scope": "basin"
+  },
+  {
+   "id": "S6",
+   "title": "Surroundings",
+   "text": "The basin is one of ten that meet here. Two of them drain into it. It drains into one of them.",
+   "runs": [
+    {
+     "t": "The basin is one of ten that meet here. Two of them drain into it. It drains into one of them."
+    }
+   ],
+   "scope": "neighbours"
+  },
+  {
+   "id": "S8",
+   "title": "About these figures",
+   "text": "The elevation and ecoregion under Setting are for the place itself. The other figures describe the basin of about 2,273 km² that contains it, from global datasets. Elevation and distances are measured from the point given. River names contain information from OpenStreetMap, available under the ODbL.",
+   "runs": [
+    {
+     "t": "The elevation and ecoregion under Setting are for the place itself. The other figures describe the basin of about 2,273 km² that contains it, from global datasets. Elevation and distances are measured from the point given. River names contain information from OpenStreetMap, available under the ODbL."
+    }
+   ],
+   "scope": "note"
+  }
+ ],
+ "monthly": {
+  "scope": "basin",
+  "level": 8,
+  "source": "BasinATLAS monthly climatology",
+  "units": {
+   "precip_mm": "millimetres per month",
+   "temp_c": "degrees Celsius, monthly mean"
+  },
+  "note": "Monthly climatology of the basin that contains the place, not of the point.",
+  "precip_mm": [
+   24.0,
+   30.0,
+   41.0,
+   60.0,
+   98.0,
+   90.0,
+   60.0,
+   54.0,
+   47.0,
+   48.0,
+   43.0,
+   27.0
+  ],
+  "temp_c": [
+   -0.5,
+   0.6,
+   4.4,
+   10.1,
+   15.2,
+   18.8,
+   21.8,
+   21.6,
+   17.5,
+   12.0,
+   6.1,
+   1.5
+  ]
+ },
+ "links": {
+  "ecoregions": [
+   {
+    "name": "Azerbaijan shrub desert and steppe",
+    "url": "https://www.oneearth.org/ecoregions/azerbaijan-shrub-desert-and-steppe/"
+   },
+   {
+    "name": "Caucasus mixed forests",
+    "url": "https://www.oneearth.org/ecoregions/caucasus-mixed-forests/"
+   }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Azerbaijan_shrub_desert_and_steppe",
+  "signature": "https://edops.computingplace.org/api/signature?scope=basin&level=8&lat=41.72&lon=44.79"
+ },
+ "name_given": false,
+ "level_requested": 8,
+ "level_served": 8,
+ "sources": {
+  "used": [
+   {
+    "id": "basinatlas_v1",
+    "name": "BasinATLAS (HydroATLAS)",
+    "version": "1.0",
+    "citation": "Linke et al. 2019, Scientific Data 6, 283",
+    "licence": "CC BY 4.0 (database as a whole); some attribute columns may be ODbL 1.0"
+   },
+   {
+    "id": "opentopodata_mapzen",
+    "name": "OpenTopoData (mapzen DEM)",
+    "version": null,
+    "citation": null,
+    "licence": "no single licence: the Mapzen terrain tiles are a composite of national elevation datasets, each with its own attribution requirement"
+   },
+   {
+    "id": "resolve_ecoregions_2017",
+    "name": "RESOLVE Ecoregions 2017",
+    "version": "2017",
+    "citation": "Dinerstein, E. et al. 2017, BioScience 67(6), 534-545",
+    "licence": "CC BY 4.0"
+   },
+   {
+    "id": "hydrorivers_v1",
+    "name": "HydroRIVERS",
+    "version": "1.0",
+    "citation": "Lehner, B. and Grill, G. 2013, Hydrological Processes 27(15), 2171-2186",
+    "licence": "HydroSHEDS licence agreement (use with attribution)"
+   },
+   {
+    "id": "natural_earth_10m",
+    "name": "Natural Earth (1:10m coastline and river lines)",
+    "version": null,
+    "citation": "Made with Natural Earth (naturalearthdata.com)",
+    "licence": "public domain"
+   },
+   {
+    "id": "openstreetmap",
+    "name": "OpenStreetMap",
+    "version": null,
+    "citation": "© OpenStreetMap contributors",
+    "licence": "ODbL 1.0"
+   },
+   {
+    "id": "wikidata",
+    "name": "Wikidata",
+    "version": null,
+    "citation": "Wikidata contributors",
+    "licence": "CC0 1.0"
+   },
+   {
+    "id": "oneearth",
+    "name": "One Earth ecoregion pages",
+    "version": null,
+    "citation": "One Earth (oneearth.org)",
+    "licence": null,
+    "note": "linked only"
+   },
+   {
+    "id": "wikipedia",
+    "name": "Wikipedia",
+    "version": null,
+    "citation": "Wikipedia contributors",
+    "licence": "CC BY-SA 4.0 (the linked articles)",
+    "note": "linked only"
+   }
+  ],
+  "not_applied": []
+ },
+ "generated_text": true,
+ "generated_by": "edops-rules",
+ "citation": "EDOPS: Environmental Dimensions of Place Service, v1.0 alpha (2026). Computing Place. https://edops.computingplace.org. Environmental profile generated 2026-12-21, templates v29.",
+ "store_fallback": false,
+ "store_built": "2026-12-19"
+}

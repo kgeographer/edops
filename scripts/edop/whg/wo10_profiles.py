@@ -9,6 +9,7 @@ import re
 import unicodedata
 
 from scripts.edop.whg import wo04_fill as W
+from scripts.edop.whg import level as L
 
 PROFILES_DIR = W.ROOT / 'app' / 'static' / 'profiles'
 RESPONSE_DIR = PROFILES_DIR / 'response'   # what a place portal would receive; the stored record behind the page stays beside it
@@ -66,6 +67,8 @@ def frame_key(sec, U):
         return 'S1.frame.nogist'
     if sec == 'S8' and not U.get('S8.1b', {}).get('ok') and 'S8.frame.noyears' in text:
         return 'S8.frame.noyears'
+    if sec == 'S4' and W.s4_frame(U, lambda k: k in text):
+        return W.s4_frame(U, lambda k: k in text)
     return sec + '.frame'
 
 
@@ -103,7 +106,7 @@ def _buttons(slug, U, lat, lon):
     """The proposed response (the stored record is not linked), the full signature of the basin (the public API, relative to the site), and Wikipedia where present.
     (The OneEarth page is linked from the ecoregion name; S9.1, the link into EDOPS, is not built.)"""
     out = [dict(id='S9.3', label='Profile as JSON', url=f'/static/profiles/response/{slug}.json', target='_blank'),
-           dict(id='signature', label='Full signature (JSON)', url=f'/api/signature?scope=basin&level=6&lat={lat}&lon={lon}', target='_blank')]
+           dict(id='signature', label='Full signature (JSON)', url=f'/api/signature?scope=basin&level={L.get()}&lat={lat}&lon={lon}', target='_blank')]
     if U.get('S9.2', {}).get('ok'):
         out.append(dict(id='S9.2', label='Ecoregion on Wikipedia', url=U['S9.2']['text'], target='_blank'))
     return out
@@ -114,7 +117,7 @@ def _monthly(F):
     pre, tmp = W.val(F, 'pre_mm_monthly'), W.val(F, 'tmp_dc_monthly')
     if not pre or not tmp or len(pre) != 12 or len(tmp) != 12:
         return None
-    return dict(scope='basin', level=6, source='BasinATLAS monthly climatology', precip_mm=[float(v) for v in pre], temp_c=[float(v) for v in tmp])
+    return dict(scope='basin', level=L.get(), source='BasinATLAS monthly climatology', precip_mm=[float(v) for v in pre], temp_c=[float(v) for v in tmp])
 
 
 def build_record(name, F, U, generated):

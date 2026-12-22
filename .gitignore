@@ -78,13 +78,9 @@ docs/cdop/*
 !docs/cdop/pilot/**
 !docs/cdop/citykin/
 !docs/cdop/citykin/**
-!docs/design/
-docs/design/*
-!docs/design/deferred_items_register.md
-!docs/design/dashboard/
-docs/design/dashboard/*.pdf
-docs/design/dashboard/.DS_Store
-docs/design/dashboard/edops_docs_for_opus.md
+# docs/design/ is a clone of the private repo edop_design (since 2026-12-18), not part of this repo
+docs/design/
+docs/_xfer.zip
 
 # Office temp/lock files
 ~$*

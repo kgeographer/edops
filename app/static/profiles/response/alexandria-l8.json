@@ -1,0 +1,157 @@
+{
+ "place": "Alexandria",
+ "lat": 31.2,
+ "lon": 29.92,
+ "hybas_id": 1080034210,
+ "generated": "2026-12-21T15:55:39Z",
+ "template_version": 29,
+ "no_basin": false,
+ "sections": [
+  {
+   "id": "S1",
+   "title": "Setting",
+   "text": "Alexandria sits at about 22 m above sea level, in a basin that runs from about -7 m to 20 m. It lies in the Mediterranean dry woodlands and steppe ecoregion. Most of its basin lies in the Nile Delta flooded savanna ecoregion.",
+   "runs": [
+    {
+     "t": "Alexandria sits at about 22 m above sea level, in a basin that runs from about -7 m to 20 m. It lies in the "
+    },
+    {
+     "t": "Mediterranean dry woodlands and steppe",
+     "href": "https://www.oneearth.org/ecoregions/mediterranean-dry-woodlands-and-steppe/"
+    },
+    {
+     "t": " ecoregion. Most of its basin lies in the "
+    },
+    {
+     "t": "Nile Delta flooded savanna",
+     "href": "https://www.oneearth.org/ecoregions/nile-delta-flooded-savanna/"
+    },
+    {
+     "t": " ecoregion."
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Climate",
+   "text": "Across the surrounding basin of about 904 km², rainfall averages about 123 mm a year, strongly concentrated, with January the wettest month. Temperatures there average 20.4 °C, from 13.1 °C in January to 26.6 °C in August. Its aridity index of 0.09 falls in the UNEP arid class. Compared with the seven basins around it, its basin receives less precipitation than four, is cooler than four and is more arid than four.",
+   "runs": [
+    {
+     "t": "Across the surrounding basin of about 904 km², rainfall averages about 123 mm a year, strongly concentrated, with January the wettest month. Temperatures there average 20.4 °C, from 13.1 °C in January to 26.6 °C in August. Its aridity index of 0.09 falls in the UNEP arid class. Compared with the seven basins around it, its basin receives less precipitation than four, is cooler than four and is more arid than four."
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Water",
+   "text": "No other basin drains into this one: its rivers rise within it. Lakes cover about 0.6% of the basin. The basin drains directly to the sea.",
+   "runs": [
+    {
+     "t": "No other basin drains into this one: its rivers rise within it. Lakes cover about 0.6% of the basin. The basin drains directly to the sea."
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "Land and geology",
+   "text": "Across the basin, the land is level on average (a mean slope of 0.2%), with topsoil that averages 40% sand, 37% silt and 23% clay (USDA texture class: loam). No rock type is mapped for most of the basin. Karst outcrop covers up to about 100% of the basin.",
+   "runs": [
+    {
+     "t": "Across the basin, the land is level on average (a mean slope of 0.2%), with topsoil that averages 40% sand, 37% silt and 23% clay (USDA texture class: loam). No rock type is mapped for most of the basin. Karst outcrop covers up to about 100% of the basin."
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "title": "Land cover around 2000",
+   "text": "Around 2000, about 70% of the basin is cropland and no pasture is recorded; in the GLC2000 land cover map, the commonest class other than cultivated land is artificial surfaces and associated areas, at about 12%. Compared with the seven basins around it, its basin has more cropland than five and less pasture than four.",
+   "runs": [
+    {
+     "t": "Around 2000, about 70% of the basin is cropland and no pasture is recorded; in the GLC2000 land cover map, the commonest class other than cultivated land is artificial surfaces and associated areas, at about 12%. Compared with the seven basins around it, its basin has more cropland than five and less pasture than four."
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "title": "Surroundings",
+   "text": "Alexandria's basin is one of eight that meet here. None of them drains into it. It drains into none of them.",
+   "runs": [
+    {
+     "t": "Alexandria's basin is one of eight that meet here. None of them drains into it. It drains into none of them."
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "title": "Coast and reach",
+   "text": "Its basin touches the sea.",
+   "runs": [
+    {
+     "t": "Its basin touches the sea."
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "title": "About these figures",
+   "text": "The elevation and ecoregion under Setting are for Alexandria itself. The other figures describe the basin of about 904 km² that contains it, from global datasets. Elevation and distances are measured from the point given.",
+   "runs": [
+    {
+     "t": "The elevation and ecoregion under Setting are for Alexandria itself. The other figures describe the basin of about 904 km² that contains it, from global datasets. Elevation and distances are measured from the point given."
+    }
+   ]
+  }
+ ],
+ "monthly": {
+  "scope": "basin",
+  "level": 8,
+  "source": "BasinATLAS monthly climatology",
+  "units": {
+   "precip_mm": "millimetres per month",
+   "temp_c": "degrees Celsius, monthly mean"
+  },
+  "note": "Monthly climatology of the basin that contains the place, not of the point.",
+  "precip_mm": [
+   33.0,
+   23.0,
+   8.0,
+   3.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   6.0,
+   17.0,
+   31.0
+  ],
+  "temp_c": [
+   13.1,
+   13.7,
+   15.8,
+   18.8,
+   22.3,
+   25.1,
+   26.2,
+   26.6,
+   25.1,
+   23.1,
+   19.4,
+   15.0
+  ]
+ },
+ "links": {
+  "ecoregions": [
+   {
+    "name": "Mediterranean dry woodlands and steppe",
+    "url": "https://www.oneearth.org/ecoregions/mediterranean-dry-woodlands-and-steppe/"
+   },
+   {
+    "name": "Nile Delta flooded savanna",
+    "url": "https://www.oneearth.org/ecoregions/nile-delta-flooded-savanna/"
+   }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Mediterranean_dry_woodlands_and_steppe",
+  "signature": "https://edops.computingplace.org/api/signature?scope=basin&level=8&lat=31.2&lon=29.92"
+ }
+}

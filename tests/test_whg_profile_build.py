@@ -57,6 +57,6 @@ def test_one_table_can_be_rebuilt_alone(built):
     assert {t: rows(conn, SCHEMA, t, ids) for t in COLUMNS} == others
 
 
-def test_another_level_is_refused_before_anything_is_touched():
-    with pytest.raises(SystemExit):
-        B.build(None, 8)
+def test_a_level_other_than_6_or_8_is_refused_before_anything_is_touched():
+    with pytest.raises(ValueError):    # Level 8 is built since whgm WO-07
+        B.build(None, 7)

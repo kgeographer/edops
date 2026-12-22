@@ -6,12 +6,16 @@
     <!-- Draft text, for Karl to rewrite. -->
     <p class="pf-draft">Draft wording</p>
     <p>This is a sample of the environmental profile a place portal could carry. Each profile was generated ahead of time, by fixed rules, from global datasets; no one wrote it by hand and no language model wrote it. The text of each statement comes from a template, and the rules choose which statements are true of the place.</p>
-    <p><strong>How to read a profile.</strong> <em>Setting</em> describes the place itself. The other sections describe the drainage basin that contains it, and say so. A statement appears only where the data support it; silence is deliberate.</p>
+    <p><strong>How to read a profile.</strong> Each section speaks at one scale and says which. <em>Setting</em> is the place itself, at its point (for a place given by several points, the most central of them). <em>Climate</em>, <em>Water</em>, <em>Land and geology</em> and <em>Land cover</em> describe the drainage basin that contains that point. <em>Surroundings</em> compares the basin with those around it, and names any other basin the place's points fall in. A statement appears only where the data support it; silence is deliberate.</p>
     <p>Sources: <a href="https://www.hydrosheds.org/" target="_blank" rel="noopener">HydroSHEDS</a> (BasinATLAS, HydroRIVERS), <a href="https://www.oneearth.org/bioregions/" target="_blank" rel="noopener">One Earth Bioregions</a>, <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> and Wikipedia.</p>
     <p class="pf-meta" id="pf-meta"></p>
   </section>
 
   <div class="pf-toolbar">
+    <div class="btn-group btn-group-sm" role="group" aria-label="Basin level" id="pf-levels">
+      <button type="button" class="btn btn-outline-secondary" data-level="6">Level 6</button>
+      <button type="button" class="btn btn-outline-secondary" data-level="8">Level 8</button>
+    </div>
     <button type="button" class="btn btn-sm btn-outline-secondary" id="pf-toggle" aria-pressed="false">Show template</button>
     <span class="pf-legend" id="pf-legend" hidden>Each line the rules chose is shown as written in the template file, with its <code>{slots}</code> unfilled; the small label is the line's key.</span>
   </div>
@@ -24,7 +28,7 @@
   const PLACES = {{ places|tojson }};   // [{place, slug, no_basin}], in display order
   const qs = new URLSearchParams(location.search);
   const state = { slug: PLACES.some(p => p.slug === qs.get('place')) ? qs.get('place') : PLACES[0].slug,
-                  template: qs.get('view') === 'template', rec: null };
+                  template: qs.get('view') === 'template', level: qs.get('level') === '8' ? 8 : 6, rec: null };
   const el = id => document.getElementById(id);
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
@@ -32,7 +36,7 @@
     const ul = el('pf-places');
     ul.replaceChildren(...PLACES.map(p => {
       const li = mk('li', 'nav-item'), a = mk('a', 'nav-link' + (p.slug === state.slug ? ' active' : ''), p.place);
-      a.href = '?place=' + p.slug + (state.template ? '&view=template' : '');
+      a.href = '?place=' + p.slug + (state.template ? '&view=template' : '') + (state.level === 8 ? '&level=8' : '');
       a.addEventListener('click', e => { e.preventDefault(); select(p.slug); });
       li.append(a);
       return li;
@@ -116,7 +120,8 @@
 
   function draw() {
     const rec = state.rec, box = el('pf-profile');
-    el('pf-meta').textContent = 'Template version ' + rec.template_version + ', generated ' + rec.generated + '.';
+    const area = rec.units && rec.units['S8.1a'] && rec.units['S8.1a'].ok ? ' basin of about ' + rec.units['S8.1a'].text + ' km²' : '';
+    el('pf-meta').textContent = (rec.no_basin ? '' : 'Level ' + state.level + area + '. ') + 'Template version ' + rec.template_version + ', generated ' + rec.generated + '.';
     el('pf-legend').hidden = !state.template;
     const nodes = [];
     if (rec.no_basin) {
@@ -136,13 +141,30 @@
     box.scrollTop = 0;
   }
 
-  function url() { const q = new URLSearchParams(location.search); q.set('place', state.slug); if (state.template) q.set('view', 'template'); else q.delete('view'); return '?' + q; }
+  function url() {
+    const q = new URLSearchParams(location.search); q.set('place', state.slug);
+    if (state.template) q.set('view', 'template'); else q.delete('view');
+    if (state.level === 8) q.set('level', '8'); else q.delete('level');
+    return '?' + q;
+  }
+
+  // Level 6 or 8; a place with no basin has no Level 8 record.
+  function drawLevels() {
+    const none = PLACES.find(p => p.slug === state.slug).no_basin;
+    if (none) state.level = 6;
+    el('pf-levels').querySelectorAll('button').forEach(b => {
+      const on = +b.dataset.level === state.level;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
+      b.disabled = none && b.dataset.level === '8';
+    });
+  }
 
   async function select(slug) {
     state.slug = slug;
+    drawLevels();
     history.replaceState(null, '', url());
     drawPills();
-    const r = await fetch('/static/profiles/' + slug + '.json');
+    const r = await fetch('/static/profiles/' + slug + (state.level === 8 ? '-l8' : '') + '.json');
     state.rec = await r.json();
     draw();
   }
@@ -154,6 +176,12 @@
     history.replaceState(null, '', url());
     drawPills();
     draw();
+  });
+  el('pf-levels').addEventListener('click', e => {
+    const b = e.target.closest('button[data-level]');
+    if (!b || b.disabled || +b.dataset.level === state.level) return;
+    state.level = +b.dataset.level;
+    select(state.slug);
   });
   if (state.template) { el('pf-toggle').textContent = 'Show text'; el('pf-toggle').setAttribute('aria-pressed', 'true'); }
   select(state.slug);

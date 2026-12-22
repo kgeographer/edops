@@ -156,6 +156,13 @@ def test_a_profile_comes_from_the_store_and_the_build_date_is_shown(alpha):
     assert d["store_fallback"] is False and d["store_built"]
 
 
+def test_a_level_8_profile_comes_from_the_level_8_store(alpha):
+    """whgm WO-08: Level 8 is served, from the Level 8 rows of the store (loaded on the server)."""
+    d = _profile(alpha, **TIMBUKTU, level=8)
+    assert d["level_requested"] == d["level_served"] == 8 and str(d["hybas_id"])[1:3] == "08"
+    assert d["store_fallback"] is False and "level_note" not in d
+
+
 def test_a_profile_has_river_sentences_so_the_river_tables_are_there(alpha):
     d = _profile(alpha, **COLOGNE, name="Cologne", explain="true")
     units = {u["id"]: u["text"] for u in d["units"]}

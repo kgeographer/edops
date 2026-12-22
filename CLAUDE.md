@@ -12,8 +12,10 @@ Session-by-session detail lives in `logs/session_log_YYYYMMDD.md`. Git commit no
 - `docs/cdop/pilot/CDOP_PILOT_tracker.md` — frozen reference (CDOP Pilot closed 2026-07-27)
 - `docs/edop/demo/DEMO_tracker.md` — frozen reference (DEMO closed 2026-07-18)
 - `docs/design/deferred_items_register.md` — cross-phase parked items
+- **Planning (since 2026-12-18):** GitHub Project board "Environmental Dimensions of Place" (project 3, `kgeographer`), linked to `edops` and `edop_design`. Planning issues go in `edop_design`, bugs in `edops`. Setup: `docs/design/plan_wo01_results.md`.
+- **`docs/design/` is a clone of the private repo `edop_design`**, ignored by this repo. Nothing the app needs at run time may live there.
 - `docs/{cdop|edop}/{phase}/wo{nn}_findings.md` — per-WO findings
-- **Latest phase — whgmodal (the public profile route for WHG; since 2026-12-01; WO-04 closed 2026-12-05):** `docs/edop/_v1/whgmodal/` (files `whgm_wo0N_*`; scripts in `scripts/edop/whgmodal/`). **Start with `whgm_wo04_summary.md`**; each WO has a spec, `_summary.md` and `_results.md`. Work is on `v1`. Detail: `logs/session_log_2026120{1,2,3,4,5}.md`.
+- **Latest phase — whgmodal (the public profile route for WHG; since 2026-12-01; the /profile phase closed 2026-12-21 with WO-08b):** `docs/edop/_v1/whgmodal/` (files `whgm_wo0N_*`; scripts in `scripts/edop/whgmodal/`). **Start with `whgm_wo08b_summary.md`**, then `whgm_wo08a_summary.md`, `whgm_wo08_summary.md` (Level 8 served), `whgm_wo07_summary.md` / `whgm_wo07a_results.md` (Level 8 trial) and `whgm_wo06a_summary.md` (loci); each WO has a spec, `_summary.md` and `_results.md`. Work is on `v1`; the replies to Stephen are in `docs/design/whgmodal/`. Detail: `logs/session_log_2026120{1,2,3,4,5}.md`, `logs/session_log_202612{16,18,21}.md`.
 - **Active phase — Regionality:** `docs/edop/_v1/regionality/` (files prefixed `reg_`; scripts, notebooks and tests under `regionality/` subfolders). **Start with `reg_post-wo05-cc.md` (status after WO-05) and `reg_wo06_summary.md` / `reg_wo06_summary02.md`**; per-WO records are `reg_wo0{4,5,6,7,8}_results.md` and `_summary.md`, each ending in a "Needs attention" list. **LBDA (WO-07, WO-08) closed 2026-11-20: start with `reg_wo08_summary.md` and `reg_wo07_summary.md`.**
 - **Active phase — Dashboard (design begun 2026-11-14, build since 2026-11-15; WO-01 to WO-10 done; branch `dashboard`, cut from `v1`):** `docs/edop/_v1/dashboard/` — **read `pre-design_notes_cc.md` there first** (the brief for the design sessions with Fable; Karl's voice), then `dash_wo10_summary.md` (the latest work order; each `dash_wo0N_*` has a spec, a `_summary.md` and a `_results.md` ending in a needs-attention list; Fable drafts the specs; no tracker yet); sibling `dashboard/` dirs under `docs/design/`, `notebooks/edop/`, `output/edop/`, `scripts/edop/`, `tests/` — **design material and WO-02 results: start with `docs/design/dashboard/wo02_summary.md`**
 
@@ -70,17 +72,24 @@ Research framing: `documentation/EDOP_summary_v04.md`
 ## Current work
 
 **Profile route for WHG: live (2026-12-05).** `/api/profile` on the v1 alpha is called by WHG's invitation-only v4 beta, so
-**the alpha now has an outside consumer**: treat response shape changes, restarts and deploys with that in mind. WO-04 added the
-Level 6 profile store (schema `profile`, local and server; the route falls back to live computation and says so in
-`store_fallback` / `store_built`; first request on the server about 0.34 s median). Rebuild the store after any change to the
-signature, the engine's status rule or the source tables
-(`python -m scripts.edop.whgmodal.whgm_wo04_build_store`, about 40 min), then reload it on the server. Unlisted example calls:
-`/static/profile-examples.html`. Alpha at `4c6c0e3`.
+**the alpha has an outside consumer**: treat response shape changes, restarts and deploys with that in mind. GET takes one point,
+**POST** several points for one place (a WHG locus: the medoid's basin is profiled, points over 5 km from it or past 10 are set
+aside, other basins are named with their flow relation; `scripts/edop/whg/locus.py`). Both take `level=6|8` (default 6); **WHG calls
+Level 8 with no name.** The store (schema `profile`) holds both levels (16,397 + 190,675 basins); a basin not in it is computed live
+and says so (`store_fallback` / `store_built`). Level is a parameter in `scripts/edop/whg/level.py`. Rebuild the store after any
+change to the signature, the engine's status rule or the source tables (Level 8 takes about 5 h, build on the laptop, not the
+server), then reload it on the server. River sentences are written per request (`scripts/edop/whg/wo07_rivers.py`): a river is named
+through Natural Earth, a Wikidata label and an OpenStreetMap line (`gaz.osm_river_lines`, 878 of Natural Earth's 985 rivers, fetched
+by `wo08_osm_rivers.py`), and a nearer unnamed river is kept beside a farther named one; new river lines need a restart, not a
+rebuild. Templates are v29 (`app/data/profile/profile_templates.md`; earlier versions frozen beside it). Swagger has real Level 8
+examples (Tbilisi GET, Koblenz POST). Profile calls are written to `public.query_log`. Samples (`app/static/profiles/`, both
+levels, Koblenz included) are rebuilt by `scripts/edop/whgmodal/whgm_wo08_sample_records.py` when the templates change. Unlisted
+example calls: `/static/profile-examples.html`. **The alpha runs `80f9ac9`; `origin/v1` is at `844d37b` (docs only since).**
 
-**Next:** nothing is under way. Candidates: the Level 8 profile test (a Level 8 request now gets the Level 6 parent's profile; note at
-the end of `whgm_wo04_results.md`); template wording sign-off (pending); WHG's feedback; the register's "Profile route" rows; the
-v1 deploy (about late January or February 2027). Working rule for work orders: step through items, write summary and results,
-pause before committing; Karl decides merges and deploys.
+**Next:** WHG's response to the reply to Stephen. Other candidates: template wording sign-off; the register's "Profile route" rows
+(including the v1 release note on the 404 body and the 107 rivers without a line); `edops` #6 (three Dashboard browser tests time
+out in the full suite); the v1 deploy (about late January or February 2027). Working rule for work orders: step through items,
+write summary and results, pause before committing; CC runs every non-sudo deploy step after Karl's OK per step.
 
 **Regionality (interim stop 2026-11-14).** Done on `regionality`, `registry` and `geda`, now inside `v1`. Goal: serve datasets without global coverage through a
 source registry. **Done:** `documentation/EDOPS_source_registry.yaml` (ten sources with LBDA, WO-07; the YAML is the only copy) read by
@@ -147,8 +156,7 @@ Dashboard has a stub tab for it); the biggest polity slices (Canada-sized)
 are still over the 5 s ceiling (only the 20 s limit stops them; `dash_wo08_results.md`); the profile store (where the 16,000 Level 06 profiles live: a database table recommended); the About
 modal and the Computing Place tile still say v0.4.
 
-**Design material (tracked since 2026-10-31):** `docs/design/dashboard/` (text only; the PDF, the generated
-`edops_docs_for_opus.md` and `.DS_Store` stay ignored). `sandbox_cheatsheet.md` — the code-cited map of what the
+**Design material:** `docs/design/dashboard/` (in `edop_design`). `sandbox_cheatsheet.md` — the code-cited map of what the
 Sandbox does, written for Opus; reconciled with v0.4.2 on 2026-10-29 (`wo01_reconcile docs and cheat sheet.md`,
 `wo01_report.md`); **update it in the same step as any app change that alters documented behaviour.**
 `main_changes_log.md` is closed (that housekeeping shipped as v0.4.2). `examples/` — 9 trimmed responses; refresh
@@ -214,6 +222,8 @@ cut from `v1`) and are merged back into `v1` when accepted ("merge `X` back into
   deploying from a tag or a `release` branch so an accidental pull cannot ship unfinished work.
 - Commit, merge and push are separate asks. Tags: `v0.3`, `v0.4` (cutover marker), `v0.4.1` and `v0.4.2` (releases).
 - `whgmodal`, `riverfix`, `larder` (profile route work, December 2026): all inside `v1`; not used further.
+- `main`, `using` and `dashboard` still track `docs/design/`: merge `v1` into a branch before checking it out; do not check out `main` locally before the v1 deploy.
+- `loci` (whgm WO-05 to WO-06a, 16 Dec): merged back into `v1` (`38e2b76`); not used further. `using` (Using EDOPS material, cut from `v1` 16 Dec): not merged. Keep each phase's material on its own branch; commit stragglers before starting new work.
 - Branches as of 2026-11-20: `main` (v0.4.2 and later `main` commits; untouched by v1 work), `v1` (trunk; holds the whole Dashboard phase since 2026-11-18, and is what the v1 alpha runs), `dashboard` (Dashboard phase; behind `v1` by the `lbda` merge until `v1` is merged into it; on origin), `lbda` (reg WO-07 and WO-08; merged back into `v1` 2026-11-20; local, not pushed), `regionality`, `registry`, `geda` (history; all on origin) and
   the `claude/…` remote seed-docs branch. Retired (everything real in them is in `main`): the earlier `dashboard`, `mapfix`, `mapfix2`,
   `042`, the `whg-profile` branches. Older cleanup list: `logs/branch_cleanup_20261025.txt`.
@@ -324,9 +334,8 @@ docs/edop/_v1/           #   V1 development (tracked): dashboard/ (the Dashboard
                           #   because code paths point there, see _INDEX.md), regionality/ (registry + GEDA, interim stop
                           #   2026-11-14; `reg_`-prefixed files; scripts/notebooks/tests use a `regionality/` subfolder).
                           #   Work lives on `v1`.
-docs/design/dashboard/   #   Dashboard design material (tracked since 2026-10-31, text only): Sandbox cheat sheet, WO-01/WO-02 files, examples
-docs/design/             #   deferred_items_register.md (tracked since 2026-12-03); scenarios.md (gitignored)
-docs/design/demo/        #   sandbox_v3 line specs + demo design notes (gitignored)
+docs/design/             #   clone of the private repo edop_design (ignored here): design docs, the deferred items register, the Dashboard cheat sheet
+docs/design/demo/        #   sandbox_v3 line specs + demo design notes (in edop_design)
 docs/edop/pageload_explorer.txt  # per-page pseudocode reference (gitignored) — Explorer done,
                           #   Sandbox/Workbench to follow; consult before re-deriving page behavior
 docs/edop/routes_audit.txt       # every live /api route classified by template/JS caller (gitignored);
@@ -476,7 +485,7 @@ there from `/docs` on 2026-08-04 to free that route for MkDocs).
 - `gaz.rivers`: HydroRIVERS v1.0 global river network — 8.5M rows; `hyriv_id`, `geom` (MultiLineString), `ord_clas` (Strahler order class 1–9); tiled to `app/static/sandbox/rivers.pmtiles` (gitignored)
 - `gaz.geonames_cities`: 27,699 modern populated places (GeoNames, `fclass='P'`, population ≥ 15,000), `geometry(Point,4326)` + GiST index; loaded from `whg_staging.geonames.places_filter1` via `scripts/edop/kgreview/load_geonames_cities.py`; backs Sandbox Polities map's Cities layer (`/api/sandbox/cities`)
 - `gaz.admin0`: Natural Earth country polygons, 242 rows; backs Sandbox Polities map's Countries layer (`/api/sandbox/countries`)
-- schema `profile`: the profile route's store, built from the source data (`basin_facts`, `neighbours`, `flow`, `eco_shares`, `river_lengths`, `build`; Level 6 only) and `point_elevation` (saved lookups; a rebuild never empties it). Local and server.
+- schema `profile`: the profile route's store, built from the source data (`basin_facts`, `neighbours`, `flow`, `eco_shares`, `river_lengths`, `build`, `progress`; Levels 6 and 8) and `point_elevation` (saved lookups; a rebuild never empties it). Local and server.
 - `temporal.hyde_cells`: 2,215,829 HYDE grid cells (~5 arc-min; the data is HYDE 3.5, labelled 3.4 in older docs); PostGIS polygon `geom`, `area_km2`, and four variable columns (`cropland`, `grazing`, `pasture`, `rangeland`) each stored as `real[]` arrays indexed by `step_idx`
 - `temporal.hyde_times`: 128 rows mapping `step_idx` → `year_ce` (−10000 to 2025); join to get year-specific HYDE values
 - `temporal.hyde_basin0{6,8}_steps`: precomputed per-basin HYDE fractions by `step_idx` (`hybas_id`, `step_idx`, `{cropland,grazing,pasture,rangeland}_frac`; L6 ~2.1M rows, L8 ~24.3M / 2.3 GB). Built in notebooks (wo18/wo22), **not** a script. The **only** backing for the HYDE basin choropleth (`/api/hyde/values`) — `hyde_cells`/`hyde_times` are the point-lookup path. (Missed in the v0.4 migration; loaded to prod 2026-09-09.) `_weights` sibling tables are notebook build artifacts, no app consumer.
@@ -535,7 +544,7 @@ python -m pytest tests/ -m engine              # one area; markers are set by pa
 python -m pytest tests/ -m "not ui"            # everything except the Playwright browser tests
 ```
 
-Area markers: `engine`, `ui` (Playwright), `sandbox`, `cdop`, `regionality` (incl. the signature regression baseline), `dashboard`, `lbda` (`tests/lbda`, run alone with `pytest -m lbda`), `whg`, `live`, `api` (the remaining `tests/test_*.py`). Full suite only at a merge gate (last run 2026-12-05: 1110 passed, 61 skipped in about 11 minutes; the skips are the live-server tests). The signature regression baseline (`tests/regionality/baseline.py`, `baseline_reference/`) allows added fields and fails on changed or removed ones; re-capture only at a stage boundary with Karl's approval (`scripts/edop/regionality/capture_baseline.py --force`). Tests need the local database, including `temporal.geda_climate`. The Dashboard's browser tests (`tests/dashboard/test_*_ui.py`, marked `ui`) start the app on port 8766 and add rows to the local `public.query_log`; the Dashboard's tests are in `tests/dashboard/`.
+Area markers: `engine`, `ui` (Playwright), `sandbox`, `cdop`, `regionality` (incl. the signature regression baseline), `dashboard`, `lbda` (`tests/lbda`, run alone with `pytest -m lbda`), `whg`, `live`, `api` (the remaining `tests/test_*.py`). Full suite only at a merge gate (last run 2026-12-21, on `v1` before the WO-08b merge: 1156 passed, 62 skipped, 3 Dashboard browser timeouts that pass alone, `edops` #6; about 13 minutes; the skips are the live-server tests). Between gates, re-check failed tests on their own rather than re-running the whole suite. The signature regression baseline (`tests/regionality/baseline.py`, `baseline_reference/`) allows added fields and fails on changed or removed ones; re-capture only at a stage boundary with Karl's approval (`scripts/edop/regionality/capture_baseline.py --force`). Tests need the local database, including `temporal.geda_climate`. The Dashboard's browser tests (`tests/dashboard/test_*_ui.py`, marked `ui`) start the app on port 8766 and add rows to the local `public.query_log`; the Dashboard's tests are in `tests/dashboard/`.
 
 **Zero-tolerance rule: no FAILs, no unexplained warnings, ever.**
 - A failing test is either fixed immediately or deleted with an explanation of why it no longer applies.

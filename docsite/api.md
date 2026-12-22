@@ -139,7 +139,7 @@ Environmental profile of a place: rule-generated text in sections, each labelled
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `level` | int | no | `6` | Basin hierarchy level of the request: 6 or 8. A Level 8 request gets the profile of its Level 6 parent basin (an interim arrangement), and the response says so. |
+| `level` | int | no | `6` | Basin hierarchy level: 6 (the default) or 8. A Level 8 basin is about a tenth the size of a Level 6 one (medians about 480 and 5,300 km²), so the profile describes the ground closer to the place and compares it with its own, smaller neighbours. |
 | `lat` | float (-90 to 90) | no | — | Latitude of the place, decimal degrees, in [-90, 90]. Required (with lon). |
 | `lon` | float (-180 to 180) | no | — | Longitude of the place, decimal degrees, in [-180, 180]. Required (with lat). |
 | `name` | str | no | — | The place's name, used in the profile text. Without it the text is name-free ("This place sits at about…"). |
@@ -173,8 +173,7 @@ Environmental profile of a place: rule-generated text in sections, each labelled
 - `place`, `name_given`: the name passed in, and whether one was
 - `lat`, `lon`: the point profiled
 - `hybas_id`: the basin the profile is for
-- `level_requested`, `level_served`: the level asked for and the level answered (always 6 for now)
-- `level_note`: present on a Level 8 request
+- `level_requested`, `level_served`: the level asked for and the level answered (the same)
 - `point_moved`: present when a point within 5 km of a basin but in none (the sea just off a coast) was moved to
   the nearest basin: `distance_m`, `from`, `to`
 - `no_basin`: false on every profile returned
@@ -218,6 +217,73 @@ Environmental profile of a place: rule-generated text in sections, each labelled
   "links": {"ecoregions": [{"name": "...", "url": "..."}], "wikipedia": "...", "signature": "..."},
   "store_fallback": false,
   "store_built": "2026-12-04"
+}
+```
+
+### `POST /api/profile`
+
+Environmental profile of a place given by several points (for example a WHG locus): one profile, naming the other basins the points fall in.
+
+| JSON body field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `points` | array of [lon, lat] | **yes** | — | The place's points, each [lon, lat] in decimal degrees (lon in [-180, 180], lat in [-90, 90]). |
+| `level` | integer (6 or 8) | no | `6` | Basin hierarchy level: 6 (the default) or 8. The medoid, the other points and the other basins are all resolved at this level. |
+| `name` | str | no | — | The place's name, used in the profile text. |
+| `explain` | bool | no | `false` | As for GET: adds `units` and `explain`. |
+
+**Response**
+
+**What EDOPS does with the points**
+
+- Duplicate points are dropped. The medoid is the distinct point with the least total geodesic distance to the others
+  (a tie goes to the first by longitude, then latitude).
+- Points more than 5 km from the medoid are set aside. Of the rest, the 10 nearest the medoid are used.
+- The medoid is resolved as GET resolves a point (moved into a basin within 5 km if it lies in none). Its basin is the
+  profile's basin, and it gives the Setting facts.
+- The other points are resolved the same way, at the level requested. A point with no basin within 5 km is set aside.
+- When points fall in other basins, one sentence at the end of Surroundings says so, with each basin's relation to the
+  profile's basin.
+- A body with one point gives the same profile as GET for that point, plus `locus`.
+
+EDOPS describes the environment of the coordinates it receives; it does not determine which place they represent.
+
+**What comes back**
+
+The same as GET, plus `locus`:
+
+- `points_received`, `points_distinct`
+- `medoid`: `lon`, `lat`, `hybas_id` (the profile's basin)
+- `points_used`: `lon`, `lat`, `km` (from the medoid), `hybas_id`, and `point_moved` where a point was moved
+- `points_set_aside`: `lon`, `lat`, `km`, `reason` ("over 5 km from the medoid", "over the 10-point limit",
+  "no basin within 5 km")
+- `other_basins`: `hybas_id`; `points`, how many used points lie in it; `relation` to the profile's basin: `dn1` (the
+  profile's basin drains into it), `dnN` (through others), `up1` (it drains into the profile's basin), `upN` (through
+  others), `same` (their water meets farther downstream), `other` (drains separately), `none` (does not meet the profile's
+  basin)
+
+The request is not cached.
+
+**Example: Koblenz, seven points**
+
+```json
+{"points": [[7.576916, 50.34635], [7.57883, 50.35357], [7.58401, 50.346249], [7.594395, 50.353328],
+            [7.595885, 50.358468], [7.599486, 50.356728], [7.585528, 50.368806]], "level": 6}
+```
+
+Response (abridged):
+
+```json
+{
+  "hybas_id": 2060420340,
+  "sections": [{"id": "S6", "title": "Surroundings",
+                "text": "The basin is one of seven that meet here. ... Some of the points given for the place lie in one of the basins around it, whose water meets this basin's farther downstream."}],
+  "locus": {
+    "points_received": 7, "points_distinct": 7,
+    "medoid": {"lon": 7.594395, "lat": 50.353328, "hybas_id": 2060420340},
+    "points_used": [{"lon": 7.594395, "lat": 50.353328, "km": 0.0, "hybas_id": 2060420340}, "..."],
+    "points_set_aside": [],
+    "other_basins": [{"hybas_id": 2060420240, "points": 4, "relation": "same"}]
+  }
 }
 ```
 
@@ -267,8 +333,10 @@ curl "https://edops.computingplace.org/api/profile?lat=41.72&lon=44.79&name=Tbil
   the distance to the nearest basin (`nearest_basin_km`) and a `sources` block.
 - **Profiles:** `/profile` returns rule-generated text about a place, generated when asked,
   so allow for a delay of a few seconds. Each statement is labelled with the scale it speaks for
-  (the point, its basin, or the basins that touch it). A Level 8 request gets the profile of
-  its Level 6 parent basin, and says so. Pass `name` to have the place named in the text.
+  (the point, its basin, or the basins that touch it). Pass `level=8` for the smaller Level 8
+  basin around the place: the basin described and its neighbours change, and so does the text
+  about them; the facts about the point itself (its elevation, ecoregion and nearest river) do
+  not. Pass `name` to have the place named in the text.
 - **Response modes:** By default, environmental variables are grouped under
   `signature_bands`. Pass `&flat=true` on `/signature` to receive all variable values
   as flat top-level keys instead.

@@ -4,18 +4,18 @@
  "lat": 35.69,
  "lon": -105.94,
  "hybas_id": 7060674070,
- "generated": "2026-12-03",
- "template_version": 25,
- "provenance": "profile_templates.md v25 (last commit 6630dc5; edited since: no); script wo04_fill.py (last commit f8a272a; edited since: no); script wo06_rings.py (last commit 784f8b5; edited since: no); script wo07_rivers.py (last commit d323b24; edited since: no); script wo07_classes.py (last commit 7090f1c; edited since: no); script wo08_units.py (last commit 2334feb; edited since: no)",
+ "generated": "2026-12-21T15:55:37Z",
+ "template_version": 29,
+ "provenance": "profile_templates.md v29 (last commit f56c024; edited since: yes); script wo04_fill.py (last commit f56c024; edited since: yes); script wo06_rings.py (last commit 5b7e238; edited since: no); script wo07_rivers.py (last commit 5b7e238; edited since: yes); script wo07_classes.py (last commit 5b7e238; edited since: no); script wo08_units.py (last commit 5b7e238; edited since: no)",
  "no_basin": false,
  "sections": [
   {
    "id": "S1",
    "title": "Setting",
-   "filled": "Santa Fe sits at about 2,128 m above sea level, in a basin that runs from about 1,436 m to 3,936 m. It lies in the Colorado Plateau shrublands ecoregion. Its basin also takes in parts of the Colorado Rockies forests and Arizona Mountains forests ecoregions.",
+   "filled": "Santa Fe sits at about 2,133 m above sea level, in a basin that runs from about 1,436 m to 3,936 m. It lies in the Colorado Plateau shrublands ecoregion. Its basin also takes in parts of the Colorado Rockies forests and Arizona Mountains forests ecoregions.",
    "runs": [
     {
-     "t": "Santa Fe sits at about 2,128 m above sea level, in a basin that runs from about 1,436 m to 3,936 m. It lies in the "
+     "t": "Santa Fe sits at about 2,133 m above sea level, in a basin that runs from about 1,436 m to 3,936 m. It lies in the "
     },
     {
      "t": "Colorado Plateau shrublands",
@@ -677,10 +677,10 @@
   "S1.1b": {
    "scope": "point",
    "ok": true,
-   "text": "2,128",
+   "text": "2,133",
    "why": null,
    "na": false,
-   "note": "mapzen, 30 m, via opentopodata",
+   "note": "copernicus-dem-glo-90-2021, 90 m, via open-meteo",
    "lines": []
   },
   "S1.5a": {
@@ -1318,7 +1318,7 @@
  "notes": [
   "S1.2a: the ecoregion at the point",
   "S1.2c: point and basin ecoregions agree",
-  "S1.1b: mapzen, 30 m, via opentopodata",
+  "S1.1b: copernicus-dem-glo-90-2021, 90 m, via open-meteo",
   "S3.2: class Local-dominant",
   "S3.5: endo=0",
   "S4.1a: mean slope 5.4 degrees = 9.45%",

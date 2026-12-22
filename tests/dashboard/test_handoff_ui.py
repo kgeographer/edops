@@ -215,7 +215,9 @@ def test_the_signature_tab_shows_a_spinner_while_a_run_is_in_progress(dashboard_
 
     page.route("**/api/areas*", slow)
     page.goto(f"{dashboard_server}/dashboard?scope=polity&polity=Northern%20Song&v=1", wait_until="load")
-    page.wait_for_selector("#v3-tab-sig-spin:not(.d-none)", timeout=30000)        # visible while the query runs
+    # visible while the query runs; 60 s like the other waits: the polity and its slice resolve first, which under the full suite's load
+    # passed 30 s once (16 Dec 2026)
+    page.wait_for_selector("#v3-tab-sig-spin:not(.d-none)", timeout=60000)
     assert "active" in page.get_attribute("#v3-tab-map-btn", "class")              # the reader is still on the map
     page.wait_for_function(SETTLED, timeout=60000)
     page.wait_for_selector("#v3-tab-sig-spin.d-none", state="attached", timeout=10000)   # and gone when it ends
