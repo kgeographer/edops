@@ -27,7 +27,7 @@ TIMBUKTU = {"lat": 16.8167, "lon": -2.9833}
 KYIV = {"lat": 50.4547, "lon": 30.5238}
 CUSCO = {"lat": -13.5319, "lon": -71.9675}        # outside GEDA's footprint
 PAGES = ["/edops", "/dashboard", "/using", "/explorer"]
-EMBEDS = ["/using/societies", "/using/africa"]
+EMBEDS = ["/using/societies", "/using/africa", "/using/pueblo", "/using/whg", "/using/northern-song"]   # the Using example pages
 V04_PAGES = ["/sandbox", "/sandbox/explorer", "/workbench", "/polities", "/about"]
 LIVE_V04 = "https://edops.computingplace.org"
 

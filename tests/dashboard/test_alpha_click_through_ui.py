@@ -53,25 +53,9 @@ def test_the_splash_tiles_and_examples_lead_to_the_dashboard_using_and_explorer(
     assert all(urlparse(v).path == "/dashboard" for v in options)
 
 
-def test_every_using_tile_and_tab_stays_on_the_using_page(dashboard_server, page, alpha_mode):
-    page.goto(dashboard_server + "/using", wait_until="load")
-    for name in ("societies", "africa", "pueblo", "whg", "overview"):
-        page.click(f"#tab-{name}")
-        page.wait_for_selector(f"#pane-{name}.active")
-        assert _path(page) == "/using"
-    page.click("#tab-whg")
-    page.wait_for_selector("#pf-places .nav-link")
-    for i in range(page.locator("#pf-places .nav-link").count()):          # every sample place and the template view
-        page.locator("#pf-places .nav-link").nth(i).click()
-        assert _path(page) == "/using"
-    page.click("#pf-toggle")
-    assert _path(page) == "/using"
-
-
-def test_every_internal_link_on_the_new_pages_and_the_embedded_workbench_is_a_new_page(dashboard_server, page, alpha_mode):
-    """Crawl: each same-origin link (outside static, api and the 0.4 docs) is a new page that answers 200, and the two embedded
-    Workbench pages are checked the same way."""
-    seen, todo = set(), ["/edops", "/dashboard", "/using", "/explorer", "/using/societies", "/using/africa"]
+def test_every_internal_link_on_the_new_pages_is_a_new_page(dashboard_server, page, alpha_mode):
+    """Crawl: each same-origin link (outside static, api and the 0.4 docs) is a new page, the Using example pages included."""
+    seen, todo = set(), ["/edops", "/dashboard", "/using", "/explorer"]
     while todo:
         path = todo.pop()
         if path in seen:
@@ -89,7 +73,7 @@ def test_every_internal_link_on_the_new_pages_and_the_embedded_workbench_is_a_ne
             if u.path.startswith(("/static", "/api", "/docs")) or u.path in ("/favicon.ico", ""):    # "" is a link on the same page (?place=...)
                 continue
             assert not is_v04_page(u.path), f"{path} links to {h}"
-            assert u.path in NEW | {"/using/societies", "/using/africa"}, f"{path} links to an unexpected page {h}"
+            assert u.path in NEW or u.path.startswith("/using/"), f"{path} links to an unexpected page {h}"
             todo.append(u.path)
     assert {"/edops", "/dashboard", "/using", "/explorer"} <= seen
 

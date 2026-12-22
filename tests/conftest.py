@@ -93,6 +93,8 @@ def _area(rel):
         return "lbda"                             # reg WO-07, run alone with -m lbda
     if rel.startswith("regionality/"):
         return "regionality"
+    if rel.startswith("using/"):
+        return "using"                            # Using EDOPS pages, run alone with -m using
     if rel.startswith("dashboard/"):
         return "dashboard"
     if rel in ("test_live_server.py", "test_live_alpha.py"):

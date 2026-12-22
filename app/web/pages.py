@@ -87,21 +87,33 @@ def _profile_places() -> list:
     return json.loads((STATIC_DIR / "profiles" / "index.json").read_text())
 
 
+USING_DIR = Path(__file__).resolve().parents[1] / "data" / "using"
+USING_PAGES = {"societies": "Societies", "africa": "African Regions", "pueblo": "Pueblo Migration",
+               "whg": "WHG", "northern-song": "Northern Song"}
+
+
 @router.get("/using")
 def using(request: Request):
-    return _render(request, "using.html", places=_profile_places())
+    from fastapi.responses import RedirectResponse
+    tab = request.query_params.get("tab")
+    if tab in USING_PAGES:                                  # old tab links land on the matching page
+        params = {k: v for k, v in request.query_params.items() if k in ("place", "view")}
+        if tab == "whg" and params:
+            params = {"tab": "examples", **params}
+        return RedirectResponse(url=f"/using/{tab}" + ("?" + urlencode(params) if params else ""), status_code=307)
+    return _render(request, "using.html")
 
 
-# The Workbench's Societies and African Regions tabs, shown inside the Using EDOPS tabs: the Workbench page without its
-# header and tab bar, with one tab selected. Nothing else about it changes.
-@router.get("/using/societies")
-def using_societies(request: Request):
-    return _render(request, "workbench.html", embed="soc", **_workbench_ctx())
-
-
-@router.get("/using/africa")
-def using_africa(request: Request):
-    return _render(request, "workbench.html", embed="afr", **_workbench_ctx())
+@router.get("/using/{slug}")
+def using_page(request: Request, slug: str):
+    """One Using EDOPS example page, rendered from app/data/using/<slug>.md."""
+    import markdown
+    from fastapi import HTTPException
+    if slug not in USING_PAGES:
+        raise HTTPException(status_code=404)
+    body = markdown.markdown((USING_DIR / f"{slug}.md").read_text())
+    extra = {"places": _profile_places()} if slug == "whg" else {}
+    return _render(request, "using_page.html", slug=slug, title=USING_PAGES[slug], body=body, **extra)
 
 @router.get("/about")
 def about(request: Request):
@@ -139,10 +151,10 @@ def polities(request: Request):
 
 @router.get("/profiles")
 def profiles(request: Request):
-    """The sample profiles now live in the Using EDOPS "WHG" tab; this keeps old links working (place and view carry over)."""
+    """The sample profiles now live on the Using EDOPS WHG page's Examples tab; this keeps old links working (place and view carry over)."""
     from fastapi.responses import RedirectResponse
-    params = {"tab": "whg", **{k: v for k, v in request.query_params.items() if k in ("place", "view")}}
-    return RedirectResponse(url="/using?" + urlencode(params), status_code=307)
+    params = {"tab": "examples", **{k: v for k, v in request.query_params.items() if k in ("place", "view")}}
+    return RedirectResponse(url="/using/whg?" + urlencode(params), status_code=307)
 
 @router.get("/workbench")
 def workbench(request: Request):
