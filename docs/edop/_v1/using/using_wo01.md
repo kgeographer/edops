@@ -1,54 +1,37 @@
-# using_wo01: Using EDOPS restructure, structure with placeholder content
+# using_wo01: the Using EDOPS splash (#19)
 
-**Goal.** Rebuild the Using EDOPS page as an intro plus six example tiles, each opening an illustrated narrative page, and give the two interactive tools a home on a new Demonstrators page. All content is placeholder. The point is to see the structure working, so it can be judged before any writing goes in.
+**Goal.** Replace the left-column layout of `/using` with an intro and a grid of example tiles. Each tile opens a placeholder page. Stub a Demonstrators page so navigation flows. Content comes later; this is about seeing the structure.
 
-**Background.** The current `using.html` mixes worked examples and embedded tools in a left-tab layout. The decision of 7 Dec separates them: narratives on Using EDOPS, tools on Demonstrators. See `docs/edop/_v1/using/using_handoff_12Dec.md`.
+**Issues.** `edop_design` #19 (the splash), plus a stub for #24 (a home for the applets). Work issue in `edops`, a sub-issue of #19.
 
-## 1. The Using EDOPS page (`/using`)
-
-- Remove the left column, the tab mechanism and the iframe loading.
-- Keep the header and the intro. Give the intro div an id (`using-intro`) and keep its current text, marked as placeholder.
-- Below the intro, add a grid of six tiles that wraps as the width shrinks. Each tile has a placeholder image, the example's name and a placeholder sentence or two, and the whole tile links to its narrative.
+## 1. The splash (`/using`)
+- Remove the left column, the tabs and the iframes.
+- Keep the intro. Give its div the id `using-intro`, and keep the current text, marked as placeholder.
+- Below the intro, add a grid of five tiles that wraps as the width narrows. Each tile has a placeholder image, a name and a sentence or two of placeholder text, and the whole tile is a link.
 - The tiles, in order:
   1. Societies → `/using/societies`
   2. African Regions → `/using/africa`
-  3. The Sahel line → `/using/sahel`
-  4. Pueblo → `/using/pueblo`
-  5. WHG → `/using/whg`
-  6. Northern Song → `/using/northern-song`
-- Old `?tab=` links should land somewhere sensible: on the matching narrative, or on `/using`.
+  3. Pueblo Migration → `/using/pueblo`
+  4. WHG → `/using/whg`
+  5. Northern Song → `/using/northern-song`
+- Old `?tab=` links land on the matching page, or on `/using`.
 
-## 2. Narrative pages (`/using/<slug>`)
+## 2. Placeholder pages (`/using/<slug>`)
+- Each page is a markdown file rendered by the app inside the shared header, with one template for all five. The app already has the `Markdown` library. Images sit beside the markdown or under static; CC chooses.
+- At the top is a breadcrumb, *Using EDOPS › [name]*, whose first part links to `/using`. It stays in view while the page scrolls. At the foot is *← All examples*. The "Using EDOPS" pill stays active.
+- Each page has a heading, a placeholder image and a few lines of placeholder text, enough to make it scroll.
 
-- Each narrative is a markdown file rendered by the app inside the shared EDOPS header, using one template for all six. The app already has the `Markdown` library. Each narrative's images sit in a folder beside it or under static; CC chooses.
-- At the top is a breadcrumb, *Using EDOPS › [name]*, with the first part linking to `/using`. The breadcrumb stays fixed in view while the narrative scrolls beneath it. At the foot is a link, *← All examples*. The header's "Using EDOPS" pill stays active on narrative pages.
-- Each placeholder narrative has:
-  - a placeholder image;
-  - a demonstrator link line near the top, where there is one: Societies and African Regions link to their demonstrators, the Sahel line links to both, and Pueblo and Northern Song link to the Dashboard;
-  - the five skeleton headings, each with a line of placeholder text: **The question**, **What was brought together**, **What the screens show**, **What it suggests, and what it can't establish**, **Try it**.
-- The WHG narrative links to the ten sample profiles. Confirm they stay reachable once the WHG tab is gone.
-
-## 3. Demonstrators page (minimal)
-
-- Add a "Demonstrators" pill to the header. Order: Home, Dashboard, Using EDOPS, Demonstrators, Data Explorer.
-- The page has two tiles in the same style as Using EDOPS, for Societies and African Regions, each with a placeholder line.
-- The two tools move from `/using/societies` and `/using/africa` to `/demonstrators/societies` and `/demonstrators/africa`, as full pages rather than iframes. Any other link to the old paths is updated.
+## 3. Demonstrators stub (for #24)
+- Add a "Demonstrators" pill to the header: Home, Dashboard, Using EDOPS, Demonstrators, Data Explorer.
+- `/demonstrators`: a placeholder intro and two tiles in the splash's style, Societies and African Regions, each with a placeholder line.
+- The two applets move from `/using/societies` and `/using/africa` to `/demonstrators/societies` and `/demonstrators/africa`, as full pages rather than iframes. Any other links to the old addresses are updated.
 
 ## Provisos
-
-- Placeholder text and images must be visibly marked, using the existing `ph-inline` style or similar. The repo is public.
-- Don't write narrative prose. The placeholders are there to show the structure.
-- Layout and CSS stay modest. This is a first look, to be adjusted once seen.
-
-## Out of scope, recorded for later
-
-- What the Demonstrators page says, and whether it works as a top-level item. To be judged once it's live.
-- The real intro text, tile texts, narratives and screenshots.
-- Previous/next links between narratives.
-- Writing list D4 (the Profile tab still says "a few places so far").
+- Mark placeholders visibly, using the existing `ph-inline` style. The repo is public.
+- Don't write content: placeholders only.
+- Keep layout and CSS modest; it gets adjusted once seen.
 
 ## Acceptance
-
-Karl browses `/using`, opens each tile, scrolls a narrative with the breadcrumb staying in view, returns by both the breadcrumb and the foot link, and opens both demonstrators from `/demonstrators`, at desktop and narrow widths.
+Karl opens `/using`, opens each tile, scrolls a page with the breadcrumb in view, and returns by the breadcrumb and by the foot link. He reaches both applets from the Demonstrators pill. All at desktop and narrow widths.
 
 Deliverables: `using_wo01_results.md` and `using_wo01_summary.md` in `docs/edop/_v1/using/`.
