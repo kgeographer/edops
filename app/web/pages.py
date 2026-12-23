@@ -87,7 +87,7 @@ def _profile_places() -> list:
     return json.loads((STATIC_DIR / "profiles" / "index.json").read_text())
 
 
-USING_DIR = Path(__file__).resolve().parents[1] / "data" / "using"
+USING_DIR = Path(__file__).resolve().parents[1] / "content" / "using"
 USING_PAGES = {"societies": "Societies", "africa": "African Regions", "pueblo": "Pueblo Migration",
                "whg": "WHG", "northern-song": "Northern Song"}
 
@@ -106,7 +106,7 @@ def using(request: Request):
 
 @router.get("/using/{slug}")
 def using_page(request: Request, slug: str):
-    """One Using EDOPS example page, rendered from app/data/using/<slug>.md."""
+    """One Using EDOPS example page, rendered from app/content/using/<slug>.md."""
     import markdown
     from fastapi import HTTPException
     if slug not in USING_PAGES:
