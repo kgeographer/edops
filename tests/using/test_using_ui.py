@@ -45,3 +45,13 @@ def test_the_whg_examples_tab_lists_the_samples_and_switches_level(dashboard_ser
     page.click("#pf-places .nav-link:has-text('Tristan da Cunha')")
     page.wait_for_function("document.querySelector(\"#pf-levels button[data-level='8']\").disabled", timeout=30000)
     assert page.evaluate("new URLSearchParams(location.search).get('tab')") == "examples"
+
+
+def test_each_demonstrators_tile_opens_its_applet_with_its_tab_showing(dashboard_server, page):
+    for i, (path, panel) in enumerate([("/demonstrators/societies", "#panel-soc"), ("/demonstrators/africa", "#panel-afr")]):
+        page.goto(dashboard_server + "/demonstrators", wait_until="load")
+        page.locator(".demo-card").nth(i).click()
+        page.wait_for_load_state("load")
+        assert _path(page) == path
+        page.wait_for_selector(panel, state="visible", timeout=30000)
+        assert not page.is_visible("#edopTabs")

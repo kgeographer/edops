@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>EDOPS Workbench</title>
-  {% if embed %}<meta name="robots" content="noindex">{% endif %}
+  {% if demo %}<meta name="robots" content="noindex">{% endif %}
 
   <link rel="stylesheet" href="/static/css/site.css?v={{ static_v('css/site.css') }}">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -21,9 +21,14 @@
 </head>
 <body>
 
-{% if embed %}{# shown inside a Using EDOPS tab (see /using/societies, /using/africa): no header, no tab bar, one tab selected #}
-<style>#edopTabs { display: none; } body { background: #fff; }</style>
-<script src="/static/js/edops_help.js?v={{ static_v('js/edops_help.js') }}" defer></script>
+{% if demo %}{# one applet under Demonstrators (/demonstrators/societies, /demonstrators/africa): the new site's header, no tab bar, one tab selected #}
+<style>#edopTabs { display: none; } .demo-crumb { padding: .25rem .75rem .4rem; font-size: .9rem; }</style>
+{% set active_page = "demonstrators" %}
+{% set page_title = demo_title %}
+{% include "_edops_header.html" %}
+<nav class="demo-crumb" aria-label="Breadcrumb"><a href="/demonstrators">Demonstrators</a> › {{ demo_title }}</nav>
+
+{% include "_edops_modals.html" %}
 {% else %}
 {% set active_page = "workbench" %}
 {% set page_title = "EDOPS Workbench" %}
@@ -4967,7 +4972,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
-{% if embed == 'afr' %}<script>/* after the page's own DOMContentLoaded handler has registered its tab listeners */
+{% if demo == 'afr' %}<script>/* after the page's own DOMContentLoaded handler has registered its tab listeners */
 document.addEventListener('DOMContentLoaded', () => bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-afr')).show());</script>{% endif %}
 </body>
 </html>

@@ -25,6 +25,8 @@ header {
   top: 50%;
   transform: translateY(-50%);
 }
+/* The new site's five pills sit in the header's flow, between the title and the right-hand links. */
+.edops-page-pills-wrap.edops-pills-flow { position: static; transform: none; }
 
 pre {
   background: #f4f4f4;

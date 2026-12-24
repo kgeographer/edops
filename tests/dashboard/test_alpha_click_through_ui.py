@@ -10,7 +10,7 @@ from app.site_mode import is_v04_page
 
 pytestmark = pytest.mark.dashboard
 
-NEW = {"/edops", "/dashboard", "/using", "/explorer"}
+NEW = {"/edops", "/dashboard", "/using", "/demonstrators", "/explorer"}
 EXAMPLES = json.loads((Path(__file__).resolve().parents[2] / "app" / "web" / "dashboard_examples.json").read_text(encoding="utf-8"))
 LIVE = "https://edops.computingplace.org"
 
@@ -33,7 +33,7 @@ def _is_pointer_page(page):
 def test_every_header_pill_leads_to_a_new_page(dashboard_server, page, alpha_mode, start):
     page.goto(dashboard_server + start, wait_until="load")
     labels = page.locator(".edops-page-pills a").all_inner_texts()
-    assert labels == ["Home", "Dashboard", "Using EDOPS", "Data Explorer"]
+    assert labels == ["Home", "Dashboard", "Using EDOPS", "Demonstrators", "Data Explorer"]
     for label in labels:
         page.goto(dashboard_server + start, wait_until="load")
         page.click(f".edops-page-pills a:text-is('{label}')")
@@ -73,7 +73,7 @@ def test_every_internal_link_on_the_new_pages_is_a_new_page(dashboard_server, pa
             if u.path.startswith(("/static", "/api", "/docs")) or u.path in ("/favicon.ico", ""):    # "" is a link on the same page (?place=...)
                 continue
             assert not is_v04_page(u.path), f"{path} links to {h}"
-            assert u.path in NEW or u.path.startswith("/using/"), f"{path} links to an unexpected page {h}"
+            assert u.path in NEW or u.path.startswith(("/using/", "/demonstrators/")), f"{path} links to an unexpected page {h}"
             todo.append(u.path)
     assert {"/edops", "/dashboard", "/using", "/explorer"} <= seen
 

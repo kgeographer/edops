@@ -115,6 +115,21 @@ def using_page(request: Request, slug: str):
     extra = {"places": _profile_places()} if slug == "whg" else {}
     return _render(request, "using_page.html", slug=slug, title=USING_PAGES[slug], body=body, **extra)
 
+@router.get("/demonstrators")
+def demonstrators(request: Request):
+    return _render(request, "demonstrators.html")
+
+
+@router.get("/demonstrators/societies")
+def demonstrators_societies(request: Request):
+    return _render(request, "workbench.html", demo="soc", demo_title="Societies", **_workbench_ctx())
+
+
+@router.get("/demonstrators/africa")
+def demonstrators_africa(request: Request):
+    return _render(request, "workbench.html", demo="afr", demo_title="African Regions", **_workbench_ctx())
+
+
 @router.get("/about")
 def about(request: Request):
     return _render(request, "about.html")
