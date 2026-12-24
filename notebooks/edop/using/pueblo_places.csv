@@ -1,0 +1,14 @@
+name,group,lat,lon,precision,source,accessed
+Cliff Palace (Mesa Verde),origin,37.16667,-108.47278,site,https://en.wikipedia.org/wiki/Cliff_Palace,2026-12-24
+Sand Canyon Pueblo,origin,37.399988,-108.775289,approximate (probably trailhead; NRHP location restricted),https://coloradobirdingtrail.com/site/sand-canyon-pueblo,2026-12-24
+Pueblo Bonito (Chaco),earlier,36.0607,-107.9617,site,https://en.wikipedia.org/wiki/Pueblo_Bonito,2026-12-24
+Aztec Ruins,earlier,36.8358370,-107.9981235,site (GNIS),https://en.wikipedia.org/wiki/Aztec_Ruins_National_Monument,2026-12-24
+Taos Pueblo,destination,36.43917,-105.54556,site,https://en.wikipedia.org/wiki/Taos_Pueblo,2026-12-24
+Ohkay Owingeh,destination,36.05333,-106.06889,site (GNIS),"https://en.wikipedia.org/wiki/Ohkay_Owingeh,_New_Mexico",2026-12-24
+Santa Clara Pueblo,destination,35.97250,-106.09278,site,"https://en.wikipedia.org/wiki/Santa_Clara_Pueblo,_New_Mexico",2026-12-24
+San Ildefonso Pueblo,destination,35.89056,-106.13278,site,"https://en.wikipedia.org/wiki/San_Ildefonso_Pueblo,_New_Mexico",2026-12-24
+Tesuque Pueblo,destination,35.80917,-105.97528,site,"https://en.wikipedia.org/wiki/Tesuque_Pueblo,_New_Mexico",2026-12-24
+Cochiti Pueblo,destination,35.60889,-106.34472,site,"https://en.wikipedia.org/wiki/Cochiti,_New_Mexico",2026-12-24
+Tyuonyi (Bandelier),destination,35.782249,-106.274471,site (GNIS 2038734),https://topoquest.com/place-detail.php?id=2038734,2026-12-24
+Pecos Pueblo,destination,35.55000,-105.68444,park main unit (contains the pueblo),https://en.wikipedia.org/wiki/Pecos_National_Historical_Park,2026-12-24
+Walpi (Hopi),stayed,35.83278,-110.39778,site,"https://en.wikipedia.org/wiki/Walpi,_Arizona",2026-12-24
