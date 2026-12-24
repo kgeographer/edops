@@ -24,6 +24,8 @@
     .use-card .use-text { font-size: .85rem; color: #444; margin-bottom: .6rem; }
     .use-img { margin-top: auto; aspect-ratio: 4 / 3; background: #e9ecef; border: 1px dashed #adb5bd; border-radius: .3rem;
                display: flex; align-items: center; justify-content: center; color: #6c757d; font-size: .8rem; }
+    .use-text p:last-child, .demo-text p:last-child { margin-bottom: 0; }
+    .use-pic { margin-top: auto; } .use-pic p { margin: 0; } .use-pic img { width: 100%; border-radius: .3rem; }
   </style>
 </head>
 <body class="edops-v1">
@@ -36,34 +38,16 @@
 <main class="container-fluid pb-4" style="max-width: 1400px;">
   <div id="using-intro" class="mt-3" style="max-width: 900px;">
     <h2 class="mb-3" style="font-family: Georgia, 'Times New Roman', serif;">Using EDOPS</h2>
-    <p class="mb-0"><span class="ph-inline">EDOPS describes the environment of a place, past and present, from global datasets. These worked examples show it supporting reasoning about history. The same data is also available as raw numbers for computational work, and as a source for other tools.</span></p>
+    <div class="mb-0">{{ intro | safe }}</div>
   </div>
   <nav class="use-grid" aria-label="Examples">
-    <a class="use-card" href="/using/societies">
-      <span class="use-name">Societies</span>
-      <span class="use-text"><span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span></span>
-      <span class="use-img">placeholder image</span>
+    {% for t in tiles %}
+    <a class="use-card" href="/using/{{ t.slug }}">
+      <span class="use-name">{{ t.name }}</span>
+      <div class="use-text">{{ t.text | safe }}</div>
+      {% if t.img %}<div class="use-pic">{{ t.img | safe }}</div>{% else %}<span class="use-img">placeholder image</span>{% endif %}
     </a>
-    <a class="use-card" href="/using/africa">
-      <span class="use-name">African Regions</span>
-      <span class="use-text"><span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span></span>
-      <span class="use-img">placeholder image</span>
-    </a>
-    <a class="use-card" href="/using/pueblo">
-      <span class="use-name">Pueblo Migration</span>
-      <span class="use-text"><span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span></span>
-      <span class="use-img">placeholder image</span>
-    </a>
-    <a class="use-card" href="/using/whg">
-      <span class="use-name">WHG</span>
-      <span class="use-text"><span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span></span>
-      <span class="use-img">placeholder image</span>
-    </a>
-    <a class="use-card" href="/using/northern-song">
-      <span class="use-name">Northern Song</span>
-      <span class="use-text"><span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span></span>
-      <span class="use-img">placeholder image</span>
-    </a>
+    {% endfor %}
   </nav>
 </main>
 

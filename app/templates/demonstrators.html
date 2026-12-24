@@ -23,6 +23,8 @@
     .demo-card .demo-text { font-size: .9rem; color: #444; margin-bottom: .75rem; }
     .demo-img { margin-top: auto; aspect-ratio: 16 / 9; background: #e9ecef; border: 1px dashed #adb5bd; border-radius: .3rem;
                 display: flex; align-items: center; justify-content: center; color: #6c757d; font-size: .85rem; }
+    .demo-text p:last-child { margin-bottom: 0; }
+    .demo-pic { margin-top: auto; } .demo-pic p { margin: 0; } .demo-pic img { width: 100%; border-radius: .3rem; }
   </style>
 </head>
 <body class="edops-v1">
@@ -35,19 +37,16 @@
 <main class="container-fluid pb-4" style="max-width: 1400px;">
   <div id="demo-intro" class="mt-3" style="max-width: 900px;">
     <h2 class="mb-3" style="font-family: Georgia, 'Times New Roman', serif;">Demonstrators</h2>
-    <p class="mb-0"><span class="ph-inline">Placeholder intro: what a demonstrator is, and how these two tools relate to the examples in Using EDOPS.</span></p>
+    <div class="mb-0">{{ intro | safe }}</div>
   </div>
   <nav class="demo-grid" aria-label="Demonstrators">
-    <a class="demo-card" href="/demonstrators/societies">
-      <span class="demo-name">Societies</span>
-      <span class="demo-text"><span class="ph-inline">Placeholder sentence one about this tool. Placeholder sentence two about what to do in it.</span></span>
-      <span class="demo-img">placeholder image</span>
+    {% for t in tiles %}
+    <a class="demo-card" href="/demonstrators/{{ t.slug }}">
+      <span class="demo-name">{{ t.name }}</span>
+      <div class="demo-text">{{ t.text | safe }}</div>
+      {% if t.img %}<div class="demo-pic">{{ t.img | safe }}</div>{% else %}<span class="demo-img">placeholder image</span>{% endif %}
     </a>
-    <a class="demo-card" href="/demonstrators/africa">
-      <span class="demo-name">African Regions</span>
-      <span class="demo-text"><span class="ph-inline">Placeholder sentence one about this tool. Placeholder sentence two about what to do in it.</span></span>
-      <span class="demo-img">placeholder image</span>
-    </a>
+    {% endfor %}
   </nav>
 </main>
 

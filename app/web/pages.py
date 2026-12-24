@@ -1,3 +1,4 @@
+import re
 import json
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -92,6 +93,27 @@ USING_PAGES = {"societies": "Societies", "africa": "African Regions", "pueblo": 
                "whg": "WHG", "northern-song": "Northern Song"}
 
 
+DEMO_DIR = Path(__file__).resolve().parents[1] / "content" / "demonstrators"
+DEMO_PAGES = {"societies": "Societies", "africa": "African Regions"}
+
+
+def _splash(path: Path, pages: dict) -> tuple[str, list[dict]]:
+    """Split a splash markdown file into its intro and one tile per '## Name' heading."""
+    import markdown
+    parts = re.split(r"^## +(.+?)\s*$", path.read_text(), flags=re.M)
+    by_name = {v: k for k, v in pages.items()}
+    tiles = []
+    for name, text in zip(parts[1::2], parts[2::2]):
+        if name not in by_name:
+            raise ValueError(f"{path.name}: tile '{name}' matches no page ({', '.join(pages.values())})")
+        img = re.search(r"^!\[.*$", text, flags=re.M)
+        if img:
+            text = text.replace(img.group(0), "")
+        tiles.append({"slug": by_name[name], "name": name, "text": markdown.markdown(text.strip()),
+                      "img": markdown.markdown(img.group(0)) if img else None})
+    return markdown.markdown(parts[0].strip()), tiles
+
+
 @router.get("/using")
 def using(request: Request):
     from fastapi.responses import RedirectResponse
@@ -101,7 +123,8 @@ def using(request: Request):
         if tab == "whg" and params:
             params = {"tab": "examples", **params}
         return RedirectResponse(url=f"/using/{tab}" + ("?" + urlencode(params) if params else ""), status_code=307)
-    return _render(request, "using.html")
+    intro, tiles = _splash(USING_DIR / "_splash.md", USING_PAGES)
+    return _render(request, "using.html", intro=intro, tiles=tiles)
 
 
 @router.get("/using/{slug}")
@@ -117,7 +140,8 @@ def using_page(request: Request, slug: str):
 
 @router.get("/demonstrators")
 def demonstrators(request: Request):
-    return _render(request, "demonstrators.html")
+    intro, tiles = _splash(DEMO_DIR / "_splash.md", DEMO_PAGES)
+    return _render(request, "demonstrators.html", intro=intro, tiles=tiles)
 
 
 @router.get("/demonstrators/societies")
