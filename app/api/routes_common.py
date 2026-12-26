@@ -328,9 +328,10 @@ def signature(
     - Basin identity and geometry fields (`id`, `hybas_id`, `geom_geojson`, ...)
     - `signature_bands`: one entry per requested band, keyed by band letter, each with:
         - `label`
-        - `items`: a list of `key`, `label` and `value`
+        - `items`: a list of `key`, `label`, `value` and `unit` (from the variable catalog; null where none applies)
     - With `flat=true`: the same identity and geometry fields, and every variable as a top-level key (no
-      `signature_bands`); Band T is at the top-level key `temporal`
+      `signature_bands`), and `units`, mapping each variable that has a unit to it; Band T is at the top-level key
+      `temporal`
     - `point_moved`: present when a point within 5 km of a basin but in none (the sea just off a coast) was moved to
       the nearest basin: `distance_m`, `from`, `to`
     - A point farther than 5 km from every basin returns 404 with `reason`, `detail`, `nearest_basin_km` and `sources`

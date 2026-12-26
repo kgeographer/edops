@@ -121,6 +121,7 @@ _VIEW_FOR_LEVEL = {
 SIGNATURE_SQL_TMPL = """
 SELECT
   id,
+  hybas_id,
   zone_id,
   zone_name,
   strata_id,
@@ -630,6 +631,7 @@ def get_signature(
                             "key": k,
                             "label": label,
                             "value": sig.get(k),
+                            "unit":  meta.get("units") or None,
                         })
                 grouped[gcode] = {
                     "label": gspec["label"],
@@ -645,6 +647,7 @@ def get_signature(
                 # relief_range_m, relief_position -- moved into signature_bands A/C,
                 # their actual catalog bands; see SIGNATURE_BANDS above).
                 "id":           sig.get("id"),
+                "hybas_id":     int(sig["hybas_id"]) if sig.get("hybas_id") is not None else None,
                 "up_area":      sig.get("up_area"),
                 "geom_geojson": sig.get("geom_geojson"),
                 "elev_source":       sig.get("elev_source"),
@@ -659,6 +662,8 @@ def get_signature(
                 for _gcode, gdata in grouped.items():
                     for item in gdata.get("items", []):
                         out[item["key"]] = item["value"]
+                out["units"] = {item["key"]: item["unit"] for gdata in grouped.values()
+                                for item in gdata.get("items", []) if item["unit"]}
             else:
                 out["signature_bands"] = grouped
 

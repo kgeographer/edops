@@ -1,5 +1,5 @@
 {
-  "_doc": "EDOPS Signature Schema -- scope=basin, v0.4. Regenerated 2026-09-14 against live /api/signature?scope=basin output for both default and flat modes. Example values are real API output for Timbuktu (16.8167 N, -2.9833 E), BasinATLAS Level 08, bands ABCDET, Band T span 1350-1600 CE. This is a curated, annotated reference (grouped and labeled for readability, large per-year arrays replaced with a descriptive placeholder) -- not a raw response dump. Supersedes the single edops_schema.json (pre-2026-09-14), which predated the scope=basin/buffer/area split and the signature_bands rename.",
+  "_doc": "EDOPS Signature Schema -- scope=basin, v0.4. Regenerated 2026-09-14 against live /api/signature?scope=basin output for both default and flat modes. Example values are real API output for Timbuktu (16.8167 N, -2.9833 E), BasinATLAS Level 08, bands ABCDET, Band T span 1350-1600 CE. This is a curated, annotated reference (grouped and labeled for readability, large per-year arrays replaced with a descriptive placeholder) -- not a raw response dump. Supersedes the single edops_schema.json (pre-2026-09-14), which predated the scope=basin/buffer/area split and the signature_bands rename. 2026-12-24: added hybas_id (always present), unit on each band item, and the flat-mode units object.",
   "_modes": {
     "default": "Response includes meta, profile_summary, and signature_bands (nested band structure). Raw flat field values are not returned at the top level.",
     "flat": "Add &flat=true to the request. Response includes meta, profile_summary, and all band field values as top-level keys. signature_bands is omitted. Band T temporal data appears at key 'temporal' rather than inside signature_bands."
@@ -33,6 +33,7 @@
   "always_present": {
     "_note": "These keys appear in both default and flat responses.",
     "id": 17334,
+    "hybas_id": 1080563570,
     "up_area": 588.1,
     "geom_geojson": "{GeoJSON Polygon string}",
     "elev_source": "opentopodata",
@@ -106,57 +107,68 @@
           {
             "key": "elev_min",
             "label": "elevation_min (ele_mt_smn)",
-            "value": 262
+            "value": 262,
+            "unit": "m"
           },
           {
             "key": "elev_max",
             "label": "elevation_max (ele_mt_smx)",
-            "value": 276
+            "value": 276,
+            "unit": "m"
           },
           {
             "key": "elev_point",
             "label": "elevation_point",
-            "value": 267.0
+            "value": 267.0,
+            "unit": "m"
           },
           {
             "key": "relief_range_m",
             "label": "relief_range_m",
-            "value": 14.0
+            "value": 14.0,
+            "unit": "m"
           },
           {
             "key": "relief_position",
             "label": "relief_position",
-            "value": 0.35714285714285715
+            "value": 0.35714285714285715,
+            "unit": "0–1"
           },
           {
             "key": "slope_avg",
             "label": "slope_deg (slp_dg_sav)",
-            "value": 0.1
+            "value": 0.1,
+            "unit": "degrees"
           },
           {
             "key": "slope_upstream",
             "label": "slope_deg_u (slp_dg_uav)",
-            "value": 0.1
+            "value": 0.1,
+            "unit": "degrees"
           },
           {
             "key": "stream_gradient",
             "label": "stream_gradient (sgr_dk_sav)",
-            "value": 3
+            "value": 3,
+            "unit": "m/km"
           },
           {
             "key": "lith_class",
             "label": "lithology_name (lit_cl_smj)",
-            "value": "Unconsolidated Sediments (SU)"
+            "value": "Unconsolidated Sediments (SU)",
+            "unit": null
           },
           {
             "key": "karst",
             "label": "karst_pct (kar_pc_sse)",
-            "value": 0
+            "value": 0,
+            "unit": "%"
           },
           {
             "key": "karst_upstream",
             "label": "karst_pct_u (kar_pc_use)",
-            "value": 0
+            "value": 0,
+            "unit": "%"
           }
         ]
       },
@@ -166,104 +178,124 @@
           {
             "key": "runoff",
             "label": "runoff (run_mm_syr)",
-            "value": 18
+            "value": 18,
+            "unit": "mm/yr"
           },
           {
             "key": "discharge_yr",
             "label": "discharge_annual (dis_m3_pyr)",
-            "value": 0.7110000252723694
+            "value": 0.7110000252723694,
+            "unit": "m³/s"
           },
           {
             "key": "discharge_min",
             "label": "discharge_min (dis_m3_pmn)",
-            "value": 0.05000000074505806
+            "value": 0.05000000074505806,
+            "unit": "m³/s"
           },
           {
             "key": "discharge_max",
             "label": "discharge_max (dis_m3_pmx)",
-            "value": 2.9059998989105225
+            "value": 2.9059998989105225,
+            "unit": "m³/s"
           },
           {
             "key": "river_area",
             "label": "river_area (ria_ha_ssu)",
-            "value": 23.14299964904785
+            "value": 23.14299964904785,
+            "unit": "ha"
           },
           {
             "key": "river_area_upstream",
             "label": "river_area_u (ria_ha_usu)",
-            "value": 23.14299964904785
+            "value": 23.14299964904785,
+            "unit": "ha"
           },
           {
             "key": "gw_table_depth",
             "label": "groundwater_depth (gwt_cm_sav)",
-            "value": 16
+            "value": 16,
+            "unit": "cm"
           },
           {
             "key": "pnv_majority",
             "label": "pnv_majority_name (pnv_cl_smj)",
-            "value": "Open shrubland"
+            "value": "Open shrubland",
+            "unit": null
           },
           {
             "key": "pnv_shares",
             "label": "pnv_shares (pnv_pc_s01..s15)",
             "value": {
               "Open shrubland": 100
-            }
+            },
+            "unit": null
           },
           {
             "key": "pct_clay",
             "label": "pct_clay (cly_pc_sav)",
-            "value": 17
+            "value": 17,
+            "unit": "%"
           },
           {
             "key": "pct_silt",
             "label": "pct_silt (slt_pc_sav)",
-            "value": 29
+            "value": 29,
+            "unit": "%"
           },
           {
             "key": "pct_sand",
             "label": "pct_sand (snd_pc_sav)",
-            "value": 54
+            "value": 54,
+            "unit": "%"
           },
           {
             "key": "pct_clay_upstream",
             "label": "pct_clay_u (cly_pc_uav)",
-            "value": 16
+            "value": 16,
+            "unit": "%"
           },
           {
             "key": "pct_silt_upstream",
             "label": "pct_silt_u (slt_pc_uav)",
-            "value": 28
+            "value": 28,
+            "unit": "%"
           },
           {
             "key": "pct_sand_upstream",
             "label": "pct_sand_u (snd_pc_uav)",
-            "value": 53
+            "value": 53,
+            "unit": "%"
           },
           {
             "key": "wet_pct_grp1",
             "label": "wetland_pct_g1 (wet_pc_sg1)",
-            "value": 10
+            "value": 10,
+            "unit": "%"
           },
           {
             "key": "wet_pct_grp2",
             "label": "wetland_pct_g2 (wet_pc_sg2)",
-            "value": 10
+            "value": 10,
+            "unit": "%"
           },
           {
             "key": "wet_pct_grp1_upstream",
             "label": "wetland_pct_g1_u (wet_pc_ug1)",
-            "value": 10
+            "value": 10,
+            "unit": "%"
           },
           {
             "key": "wet_pct_grp2_upstream",
             "label": "wetland_pct_g2_u (wet_pc_ug2)",
-            "value": 10
+            "value": 10,
+            "unit": "%"
           },
           {
             "key": "wetland_class",
             "label": "wetland_class_id (wet_cl_smj)",
-            "value": "Freshwater marsh, floodplain"
+            "value": "Freshwater marsh, floodplain",
+            "unit": null
           }
         ]
       },
@@ -273,32 +305,38 @@
           {
             "key": "temp_yr",
             "label": "temperature_annual (tmp_dc_syr)",
-            "value": 28.2
+            "value": 28.2,
+            "unit": "°C"
           },
           {
             "key": "temp_min",
             "label": "temperature_min (tmp_dc_smn)",
-            "value": 20.7
+            "value": 20.7,
+            "unit": "°C"
           },
           {
             "key": "temp_max",
             "label": "temperature_max (tmp_dc_smx)",
-            "value": 33.9
+            "value": 33.9,
+            "unit": "°C"
           },
           {
             "key": "temp_yr_upstream",
             "label": "temperature_annual_u (tmp_dc_uyr)",
-            "value": 28.2
+            "value": 28.2,
+            "unit": "°C"
           },
           {
             "key": "precip_yr",
             "label": "precipitation_annual (pre_mm_syr)",
-            "value": 172
+            "value": 172,
+            "unit": "mm/yr"
           },
           {
             "key": "precip_yr_upstream",
             "label": "precipitation_annual_u (pre_mm_uyr)",
-            "value": 172
+            "value": 172,
+            "unit": "mm/yr"
           },
           {
             "key": "pre_mm_monthly",
@@ -316,7 +354,8 @@
               3.0,
               0.0,
               0.0
-            ]
+            ],
+            "unit": "mm"
           },
           {
             "key": "tmp_dc_monthly",
@@ -334,77 +373,92 @@
               30.1,
               25.5,
               21.6
-            ]
+            ],
+            "unit": "°C"
           },
           {
             "key": "pre_concentration",
             "label": "pre_concentration",
-            "value": 0.8654666674956752
+            "value": 0.8654666674956752,
+            "unit": "0–1"
           },
           {
             "key": "pre_peak_month",
             "label": "pre_peak_month",
-            "value": 6.6630828844390795
+            "value": 6.6630828844390795,
+            "unit": "month (0=Jan)"
           },
           {
             "key": "tmp_concentration",
             "label": "tmp_concentration",
-            "value": 0.3767815760993696
+            "value": 0.3767815760993696,
+            "unit": "0–1"
           },
           {
             "key": "tmp_peak_month",
             "label": "tmp_peak_month",
-            "value": 5.6461500848952255
+            "value": 5.6461500848952255,
+            "unit": "month (0=Jan)"
           },
           {
             "key": "seas_phase_offset",
             "label": "seas_phase_offset",
-            "value": 1.0169327995438544
+            "value": 1.0169327995438544,
+            "unit": "months (0–6)"
           },
           {
             "key": "tmp_seas_amp",
             "label": "tmp_seas_amp",
-            "value": 13.2
+            "value": 13.2,
+            "unit": "°C"
           },
           {
             "key": "aridity",
             "label": "aridity_index (ari_ix_sav)",
-            "value": 8
+            "value": 8,
+            "unit": "P/PET ×100"
           },
           {
             "key": "aridity_upstream",
             "label": "aridity_index_u (ari_ix_uav)",
-            "value": 8
+            "value": 8,
+            "unit": "P/PET ×100"
           },
           {
             "key": "permafrost_extent",
             "label": "permafrost_pct (prm_pc_sse)",
-            "value": 0
+            "value": 0,
+            "unit": "%"
           },
           {
             "key": "biome",
             "label": "biome_name (tbi_cl_smj)",
-            "value": "Tropical & Subtropical Grasslands, Savannas & Shrublands"
+            "value": "Tropical & Subtropical Grasslands, Savannas & Shrublands",
+            "unit": null
           },
           {
             "key": "ecoregion",
             "label": "ecoregion_terrestrial_name (tec_cl_smj)",
-            "value": "Sahelian Acacia savanna"
+            "value": "Sahelian Acacia savanna",
+            "unit": null
           },
           {
             "key": "eco_id",
             "label": "ecoregion_terrestrial_id (tec_cl_smj)",
-            "value": 53
+            "value": 53,
+            "unit": null
           },
           {
             "key": "freshwater_ecoregion_class",
             "label": "freshwater_habitat_name (fmh_cl_smj)",
-            "value": "Tropical and subtropical floodplain rivers and wetlands"
+            "value": "Tropical and subtropical floodplain rivers and wetlands",
+            "unit": null
           },
           {
             "key": "freshwater_ecoregion_name",
             "label": "freshwater_ecoregion_name (fec_cl_smj)",
-            "value": "Inner Niger Delta"
+            "value": "Inner Niger Delta",
+            "unit": null
           }
         ]
       },
@@ -414,52 +468,62 @@
           {
             "key": "pop_density",
             "label": "pop_density (ppd_pk_sav)",
-            "value": 86.87200164794922
+            "value": 86.87200164794922,
+            "unit": "pk/km²"
           },
           {
             "key": "human_footprint_09",
             "label": "human_footprint_2009 (hft_ix_s09)",
-            "value": 33
+            "value": 33,
+            "unit": null
           },
           {
             "key": "human_footprint_09_upstream",
             "label": "human_footprint_2009_u (hft_ix_u09)",
-            "value": 33
+            "value": 33,
+            "unit": null
           },
           {
             "key": "cropland_extent",
             "label": "cropland_pct (crp_pc_sse)",
-            "value": 0
+            "value": 0,
+            "unit": "%"
           },
           {
             "key": "cropland_extent_upstream",
             "label": "cropland_pct_u (crp_pc_use)",
-            "value": 0
+            "value": 0,
+            "unit": "%"
           },
           {
             "key": "pasture_extent",
             "label": "pasture_pct (pst_pc_sse)",
-            "value": 3
+            "value": 3,
+            "unit": "%"
           },
           {
             "key": "pasture_extent_upstream",
             "label": "pasture_pct_u (pst_pc_use)",
-            "value": 3
+            "value": 3,
+            "unit": "%"
           },
           {
             "key": "reservoir_vol",
             "label": "reservoir_vol (rev_mc_usu)",
-            "value": 0
+            "value": 0,
+            "unit": "million m³"
           },
           {
             "key": "gdp_avg",
             "label": "gdp_mean (gdp_ud_sav)",
-            "value": 2285
+            "value": 2285,
+            "unit": "USD/km²"
           },
           {
             "key": "human_dev_idx",
             "label": "hdi (hdi_ix_sav)",
-            "value": 0.442
+            "value": 0.442,
+            "unit": null
           }
         ]
       },
@@ -469,17 +533,20 @@
           {
             "key": "dist_sink",
             "label": "dist_sink_km (dist_sink)",
-            "value": 2504.6
+            "value": 2504.6,
+            "unit": "km"
           },
           {
             "key": "endorheic",
             "label": "endorheic (endo)",
-            "value": 0
+            "value": 0,
+            "unit": null
           },
           {
             "key": "coast_flag",
             "label": "coast_flag (coast)",
-            "value": 0
+            "value": 0,
+            "unit": null
           }
         ]
       },
@@ -761,6 +828,60 @@
         "status": "not_applied",
         "reason": "outside_footprint"
       }
+    },
+    "units": {
+      "elev_min": "m",
+      "elev_max": "m",
+      "elev_point": "m",
+      "relief_range_m": "m",
+      "relief_position": "0–1",
+      "slope_avg": "degrees",
+      "slope_upstream": "degrees",
+      "stream_gradient": "m/km",
+      "karst": "%",
+      "karst_upstream": "%",
+      "runoff": "mm/yr",
+      "discharge_yr": "m³/s",
+      "discharge_min": "m³/s",
+      "discharge_max": "m³/s",
+      "river_area": "ha",
+      "river_area_upstream": "ha",
+      "gw_table_depth": "cm",
+      "pct_clay": "%",
+      "pct_silt": "%",
+      "pct_sand": "%",
+      "pct_clay_upstream": "%",
+      "pct_silt_upstream": "%",
+      "pct_sand_upstream": "%",
+      "wet_pct_grp1": "%",
+      "wet_pct_grp2": "%",
+      "wet_pct_grp1_upstream": "%",
+      "wet_pct_grp2_upstream": "%",
+      "temp_yr": "°C",
+      "temp_min": "°C",
+      "temp_max": "°C",
+      "temp_yr_upstream": "°C",
+      "precip_yr": "mm/yr",
+      "precip_yr_upstream": "mm/yr",
+      "pre_mm_monthly": "mm",
+      "tmp_dc_monthly": "°C",
+      "pre_concentration": "0–1",
+      "pre_peak_month": "month (0=Jan)",
+      "tmp_concentration": "0–1",
+      "tmp_peak_month": "month (0=Jan)",
+      "seas_phase_offset": "months (0–6)",
+      "tmp_seas_amp": "°C",
+      "aridity": "P/PET ×100",
+      "aridity_upstream": "P/PET ×100",
+      "permafrost_extent": "%",
+      "pop_density": "pk/km²",
+      "cropland_extent": "%",
+      "cropland_extent_upstream": "%",
+      "pasture_extent": "%",
+      "pasture_extent_upstream": "%",
+      "reservoir_vol": "million m³",
+      "gdp_avg": "USD/km²",
+      "dist_sink": "km"
     }
   }
 }
