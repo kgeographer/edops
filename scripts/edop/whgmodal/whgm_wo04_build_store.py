@@ -86,6 +86,7 @@ def stored_signature(lat, lon, level):
     bands = pub['signature_bands']
     for band in bands.values():
         for item in band['items']:
+            item.pop('unit', None)                  # units come from the catalog at request time; not stored
             if item['key'] in POINT_ONLY:
                 item['value'] = None
     return bands
