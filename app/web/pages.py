@@ -89,8 +89,11 @@ def _profile_places() -> list:
 
 
 USING_DIR = Path(__file__).resolve().parents[1] / "content" / "using"
-USING_PAGES = {"societies": "Societies", "africa": "African Regions", "pueblo": "Pueblo Migration",
-               "whg": "WHG", "northern-song": "Northern Song"}
+USING_PAGES = {"societies": "Societies and Environment",
+               "africa": "African Regions",
+               "pueblo": "Pueblo Migration",
+               "whg": "World Historical Gazetteer",
+               "northern-song": "Northern Song Expansion"}
 
 
 DEMO_DIR = Path(__file__).resolve().parents[1] / "content" / "demonstrators"

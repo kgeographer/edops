@@ -1,22 +1,21 @@
-<span class="ph-inline">EDOPS describes the environment of a place, past and present, from global datasets. These worked examples show it supporting reasoning about history. The same data is also available as raw numbers for computational work, and as a source for other tools.</span>
+EDOPS is a data instrument that returns present and past environmental values for any terrestrial place, drawn from global and regional datasets. The data can be explored through features on this site, and retrieved through the <a href="#" data-bs-toggle="modal" data-bs-target="#api-guide-modal">API</a> for research and for analytical tools built elsewhere. These worked examples show a few ways it has been put to use so far. They are not finished research, but are meant to show potential uses.
 
-## Societies
+## Societies and Environment
 
-<span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span>
+How far do environmental variables correspond with two cultural traits recorded in D-PLACE: belief in high gods, and the kind of subsistence economy?
 
 ## African Regions
 
-<span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span>
+Do the pre-colonial African regions proposed by Lovejoy et al. reflect environmental differences, and how do they relate to cultural traits of the societies within them?
 
 ## Pueblo Migration
 
-<span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span>
+Environmental factors in the movement of Pueblo peoples from the Mesa Verde region to the Rio Grande in the late 13th century, with Chaco's 12th-century decline as an earlier episode.
 
-## WHG
+## Northern Song Expansion
 
-<span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span>
+The environmental character of the territory the Northern Song gained between 962 and 980 CE.
 
-## Northern Song
+## World Historical Gazetteer
 
-<span class="ph-inline">Placeholder sentence one about this example. Placeholder sentence two about what it shows.</span>
-
+WHG's place pages draw on two EDOPS API endpoints: environmental values for charts, and a prose profile of each place's setting. Live in WHG's beta; public in a future release.
