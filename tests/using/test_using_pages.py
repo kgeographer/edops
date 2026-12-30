@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 PAGES = {"societies": "Societies and Environment", "africa": "African Regions", "pueblo": "Pueblo Migration",
-         "whg": "World Historical Gazetteer", "northern-song": "Northern Song Expansion"}
+         "northern-song": "Northern Song Expansion", "whg": "World Historical Gazetteer"}
 
 
 @pytest.fixture(scope="module")

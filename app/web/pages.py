@@ -92,12 +92,25 @@ USING_DIR = Path(__file__).resolve().parents[1] / "content" / "using"
 USING_PAGES = {"societies": "Societies and Environment",
                "africa": "African Regions",
                "pueblo": "Pueblo Migration",
-               "whg": "World Historical Gazetteer",
-               "northern-song": "Northern Song Expansion"}
+               "northern-song": "Northern Song Expansion",
+               "whg": "World Historical Gazetteer"}
 
 
 DEMO_DIR = Path(__file__).resolve().parents[1] / "content" / "demonstrators"
 DEMO_PAGES = {"societies": "Societies", "africa": "African Regions"}
+
+
+FIGURE_RE = re.compile(r"^\{figure\s+([^}]+)\}\s*$", re.M)
+NESTED_ITEM_RE = re.compile(r"^ {2,3}(?=(?:[-*+]|\d+\.)\s)", re.M)
+
+
+def _page_markdown(text: str) -> str:
+    """A Using page's markdown as HTML: a '{figure NN}' line becomes a placeholder box, and a list item indented
+    two or three spaces nests under the item above (Python-Markdown itself wants four)."""
+    import markdown
+    text = FIGURE_RE.sub(lambda m: f'<div class="use-img">figure {m.group(1).strip()}</div>', text)
+    text = NESTED_ITEM_RE.sub("    ", text)
+    return markdown.markdown(text)
 
 
 def _splash(path: Path, pages: dict) -> tuple[str, list[dict]]:
@@ -133,11 +146,10 @@ def using(request: Request):
 @router.get("/using/{slug}")
 def using_page(request: Request, slug: str):
     """One Using EDOPS example page, rendered from app/content/using/<slug>.md."""
-    import markdown
     from fastapi import HTTPException
     if slug not in USING_PAGES:
         raise HTTPException(status_code=404)
-    body = markdown.markdown((USING_DIR / f"{slug}.md").read_text())
+    body = _page_markdown((USING_DIR / f"{slug}.md").read_text())
     extra = {"places": _profile_places()} if slug == "whg" else {}
     return _render(request, "using_page.html", slug=slug, title=USING_PAGES[slug], body=body, **extra)
 

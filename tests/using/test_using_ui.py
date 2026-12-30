@@ -1,7 +1,7 @@
 """Using WO-01 in a browser: tiles open their pages, the breadcrumb stays in view and leads back, the WHG examples work."""
 from urllib.parse import urlparse
 
-SLUGS = ["societies", "africa", "pueblo", "whg", "northern-song"]
+SLUGS = ["societies", "africa", "pueblo", "northern-song", "whg"]
 
 
 def _path(page):
