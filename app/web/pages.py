@@ -100,17 +100,32 @@ DEMO_DIR = Path(__file__).resolve().parents[1] / "content" / "demonstrators"
 DEMO_PAGES = {"societies": "Societies", "africa": "African Regions"}
 
 
-FIGURE_RE = re.compile(r"^\{figure\s+([^}]+)\}\s*$", re.M)
+FIGURE_RE = re.compile(r"^( *)\{figure\s+(\d+)\s*:?\s*([^}]*)\}[ \t]*$", re.M)
 NESTED_ITEM_RE = re.compile(r"^ {2,3}(?=(?:[-*+]|\d+\.)\s)", re.M)
+USING_IMG_DIR = Path(__file__).resolve().parents[1] / "static" / "images" / "using"
 
 
-def _page_markdown(text: str) -> str:
-    """A Using page's markdown as HTML: a '{figure NN}' line becomes a placeholder box, and a list item indented
-    two or three spaces nests under the item above (Python-Markdown itself wants four)."""
+def _figure(slug: str, m: re.Match) -> str:
+    """'{figure NN: label}': the image {slug}_figNN.jpg, linked to itself, if it exists; otherwise a placeholder box."""
+    pad, num, label = m.group(1), m.group(2), m.group(3).strip()
+    pad = "    " if pad else ""  # indented: stays inside the list item above
+    name = f"{slug}_fig{num}.jpg"
+    if (USING_IMG_DIR / name).exists():
+        src = f"/static/images/using/{name}"
+        return f"{pad}[![{label}]({src})]({src})"
+    return f'{pad}<div class="use-img">figure {num}{": " + label if label else ""}</div>'
+
+
+def _page_markdown(text: str, slug: str) -> str:
+    """A Using page's markdown as HTML: a '{figure NN: label}' line becomes its image or a placeholder box, and a list
+    item indented two or three spaces nests under the item above (Python-Markdown itself wants four)."""
     import markdown
-    text = FIGURE_RE.sub(lambda m: f'<div class="use-img">figure {m.group(1).strip()}</div>', text)
+    text = FIGURE_RE.sub(lambda m: _figure(slug, m), text)
     text = NESTED_ITEM_RE.sub("    ", text)
-    return markdown.markdown(text)
+    return EXTERNAL_LINK_RE.sub(r'<a target="_blank" rel="noopener" href="\1"', markdown.markdown(text))
+
+
+EXTERNAL_LINK_RE = re.compile(r'<a href="(https?://[^"]+)"')  # links off the site open in a new tab
 
 
 def _splash(path: Path, pages: dict) -> tuple[str, list[dict]]:
@@ -149,7 +164,7 @@ def using_page(request: Request, slug: str):
     from fastapi import HTTPException
     if slug not in USING_PAGES:
         raise HTTPException(status_code=404)
-    body = _page_markdown((USING_DIR / f"{slug}.md").read_text())
+    body = _page_markdown((USING_DIR / f"{slug}.md").read_text(), slug)
     extra = {"places": _profile_places()} if slug == "whg" else {}
     return _render(request, "using_page.html", slug=slug, title=USING_PAGES[slug], body=body, **extra)
 
