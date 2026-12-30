@@ -4,6 +4,8 @@ EDOPS is a data instrument that returns present and past environmental values fo
 
 How far do environmental variables correspond with two cultural traits recorded in D-PLACE: belief in high gods, and the kind of subsistence economy?
 
+![Societies map](/static/images/using/societies.png)
+
 ## African Regions
 
 Do the pre-colonial African regions proposed by Lovejoy et al. reflect environmental differences, and how do they relate to cultural traits of the societies within them?

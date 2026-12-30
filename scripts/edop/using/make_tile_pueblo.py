@@ -1,5 +1,5 @@
 """The Pueblo Migration tile image for /using: the Level 6 map of pueblo_wo01a.ipynb Cell 7, redrawn as an illustration
-(no labels, axes or legend; heavier lines and dots). Writes app/static/images/using/pueblo.png, 1600 x 1000.
+(no labels, axes or legend; heavier lines and dots). Writes app/static/images/using/pueblo.png, 1600 x 1200 (4:3, the tile placeholders' shape).
 
     python scripts/edop/using/make_tile_pueblo.py [--host URL]
 """
@@ -61,7 +61,7 @@ def main():
     xs = [x for _, g in outlines.values() for r in rings(g) for x, _ in r]
     ys = [y for _, g in outlines.values() for r in rings(g) for _, y in r]
     x0, x1, y1 = min(xs) - 0.2, max(xs) + 0.2, max(ys) + 0.2
-    y0 = y1 - (x1 - x0) / 1.6 / 1.25
+    y0 = y1 - (x1 - x0) * 3 / 4 / 1.25
 
     CACHE.mkdir(parents=True, exist_ok=True)
     rivers = []
@@ -73,7 +73,7 @@ def main():
             if ft["geometry"]:
                 rivers += [ln for ln in lines(ft["geometry"]) if any(x0 - 1 <= x <= x1 + 1 and y0 - 1 <= y <= y1 + 1 for x, y in ln)]
 
-    fig = plt.figure(figsize=(8, 5), dpi=200)
+    fig = plt.figure(figsize=(8, 6), dpi=200)
     fig.patch.set_facecolor("white")
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_facecolor("white")
@@ -87,7 +87,7 @@ def main():
     for name, lat, lon in LABELS:
         ax.annotate(name, (lon, lat), xytext=(9, 7), textcoords="offset points", fontsize=12, color="black", zorder=6)
     # the movement: a short grey arc in the gap between the orange basins and the blue Rio Grande basins
-    ax.add_patch(FancyArrowPatch((0.435, 0.57), (0.605, 0.57), transform=ax.transAxes, connectionstyle="arc3,rad=-0.25",
+    ax.add_patch(FancyArrowPatch((0.435, 0.642), (0.605, 0.642), transform=ax.transAxes, connectionstyle="arc3,rad=-0.25",
                                  arrowstyle="simple,head_width=2.0,head_length=1.6,tail_width=1.1", mutation_scale=16,
                                  color="#8f8f8f", alpha=0.9, linewidth=0, zorder=7))
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect(1.25)
