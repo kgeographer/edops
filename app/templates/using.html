@@ -20,6 +20,11 @@
     .use-card { display: flex; flex-direction: column; padding: .8rem; border: 1px solid #ced4da; border-radius: .4rem; background: #fff;
                 color: inherit; text-decoration: none; line-height: 1.3; }
     .use-card:hover, .use-card:focus-visible { border-color: #0d6efd; box-shadow: 0 0 0 2px #e7f0ff; }
+    .use-band { margin: -.8rem -.8rem .6rem; padding: .2rem .8rem; border-radius: .35rem .35rem 0 0; font-size: .7rem;
+                font-variant: small-caps; text-transform: lowercase; letter-spacing: .06em; font-weight: 600; }
+    .use-kind-demonstrator { background: #e3ebe0; color: #3f5b3c; }
+    .use-kind-worked { background: #e0e7ef; color: #36506a; }
+    .use-kind-integration { background: #efe7d8; color: #6a5434; }
     .use-card .use-name { font-weight: 600; font-size: 1.05rem; margin-bottom: .35rem; }
     .use-card .use-text { font-size: .85rem; color: #444; margin-bottom: .6rem; }
     .use-img { margin-top: auto; aspect-ratio: 4 / 3; background: #e9ecef; border: 1px dashed #adb5bd; border-radius: .3rem;
@@ -42,6 +47,7 @@
   <nav class="use-grid" aria-label="Examples">
     {% for t in tiles %}
     <a class="use-card" href="/using/{{ t.slug }}">
+      {% if t.kind %}<span class="use-band use-kind-{{ t.kind.split()[0]|lower }}">{{ t.kind }}</span>{% endif %}
       <span class="use-name">{{ t.name }}</span>
       <div class="use-text">{{ t.text | safe }}</div>
       {% if t.img %}<div class="use-pic">{{ t.img | safe }}</div>{% else %}<span class="use-img">placeholder image</span>{% endif %}

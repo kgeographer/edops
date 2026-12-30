@@ -94,6 +94,14 @@ USING_PAGES = {"societies": "Societies and Environment",
                "pueblo": "Pueblo Migration",
                "northern-song": "Northern Song Expansion",
                "whg": "World Historical Gazetteer"}
+# Kind of each page: a band on its splash tile and a pill beside its title (colors in using.html / using_page.html).
+USING_KINDS = {"societies": "Demonstrator", "africa": "Demonstrator", "pueblo": "Worked example",
+               "northern-song": "Worked example", "whg": "Integration"}
+
+
+def _kind_pill(slug: str) -> str:
+    kind = USING_KINDS.get(slug)
+    return f'<span class="use-kind use-kind-{kind.split()[0].lower()}">{kind}</span>' if kind else ""
 
 
 DEMO_DIR = Path(__file__).resolve().parents[1] / "content" / "demonstrators"
@@ -140,7 +148,7 @@ def _splash(path: Path, pages: dict) -> tuple[str, list[dict]]:
         img = re.search(r"^!\[.*$", text, flags=re.M)
         if img:
             text = text.replace(img.group(0), "")
-        tiles.append({"slug": by_name[name], "name": name, "text": markdown.markdown(text.strip()),
+        tiles.append({"slug": by_name[name], "name": name, "kind": USING_KINDS.get(by_name[name]) if pages is USING_PAGES else None, "text": markdown.markdown(text.strip()),
                       "img": markdown.markdown(img.group(0)) if img else None})
     return markdown.markdown(parts[0].strip()), tiles
 
@@ -165,6 +173,7 @@ def using_page(request: Request, slug: str):
     if slug not in USING_PAGES:
         raise HTTPException(status_code=404)
     body = _page_markdown((USING_DIR / f"{slug}.md").read_text(), slug)
+    body = body.replace("</h1>", f" {_kind_pill(slug)}</h1>", 1)
     extra = {"places": _profile_places()} if slug == "whg" else {}
     return _render(request, "using_page.html", slug=slug, title=USING_PAGES[slug], body=body, **extra)
 

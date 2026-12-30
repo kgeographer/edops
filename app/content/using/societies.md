@@ -43,12 +43,38 @@ EDOPS signature data was pulled for each society's containing Level 08 drainage 
 
 ## What it suggests, and what it can't
 
-The honest reading: what the data fits, what it doesn't settle, and what would be needed to go further. This is where "not finished research" is made concrete.
+**What the data fits.** The subsistence results behave as expected: fishing in cooler, wetter basins, pastoralism in warmer, drier ones. That says less about subsistence than about the instrument: basin values joined to D-PLACE locations reproduce relationships that are already well known. The high gods scan is the more interesting result. Societies coded "Active, supporting morality" are found more often in arid and seasonal settings than the other values are. Botero et al. (2014), working with the same Ethnographic Atlas data, found belief in moralizing high gods more common in harsher, less productive environments. The scan here is consistent with that finding, but it is not a test of it.
+
+**What it doesn't settle.**
+
+- The two traits are related to each other. Pastoralism is common in dry regions, and Botero et al. also found moralizing high gods associated with animal husbandry. So when societies with such beliefs turn up in dry settings, that may reflect how they live rather than the environment itself. Nothing on this page can tell the two apart.
+- The dates don't match. D-PLACE describes societies as ethnographers recorded them, mostly between 1850 and 1940. The basin values describe recent conditions (climate averages, present-day land cover), not the environments those societies knew.
+- The sample is uneven. D-PLACE has many societies in wet tropical mountains (21.6% of societies, against 5.9% of basins) and few in cold or very dry places (hyperarid desert has about a tenth of its share). Any result about dry settings rests on relatively few societies.
+- Not every society is covered. 87% of the 1,291 Ethnographic Atlas societies are joined to a basin; most of the rest are on islands or coasts. And each value describes a basin of about 708 sq km, not a society's exact location.
+- The language filter and the Isolates ranking show where shared descent or nearness might explain a pattern. They don't remove those explanations; they make them visible.
+
+These are pilot explorations. The demonstrator draws no conclusions; it shows what can be looked at when environmental data and cultural data are put side by side.
 
 ## Try it
 
-Where to do this yourself: the demonstrator, the Dashboard with a permalink, or the API, with the request used.
+Open the [Societies demonstrator](/demonstrators/societies) and:
+
+1. Choose a trait (Dominant subsistence or High gods) and one of its values. The map and the graphics below it update together.
+2. Filter by language family to see how much of a pattern a single family accounts for.
+3. Open Isolates to find the societies that hold the value with no close relative, near neighbor or environmental twin that shares it.
+
+**Where the data comes from.** The climate values (aridity, temperature, seasonality) are taken from the EDOPS signature of each society's Level 08 basin, the same values the public API returns for that basin. The ecoregion, the terrain measures (ruggedness, landform) and the Isolates environmental ranking were computed for this demonstrator from each society's own location. Trait codes, coordinates and language families come from D-PLACE.
 
 ## Sources
 
-The citations, and the datasets named.
+**Data**
+
+- Kirby, K. R., Gray, R. D., Greenhill, S. J., Jordan, F. M., Gomes-Ng, S., Bibiko, H.-J., et al. (2016). D-PLACE: A global database of cultural, linguistic and environmental diversity. *PLoS ONE* 11(7): e0158391. [https://doi.org/10.1371/journal.pone.0158391](https://doi.org/10.1371/journal.pone.0158391)
+- Murdock, G. P., Textor, R., Barry, H., III, White, D. R., Gray, J. P., & Divale, W. T. (2025). D-PLACE dataset derived from Murdock et al. 1999 "Ethnographic Atlas" (v3.2.1) [Data set]. Zenodo. [https://doi.org/10.5281/zenodo.17602181](https://doi.org/10.5281/zenodo.17602181)
+- Linke, S., Lehner, B., Ouellet Dallaire, C., et al. (2019). Global hydro-environmental sub-basin and river reach characteristics at high spatial resolution. *Scientific Data* 6: 283. [https://doi.org/10.1038/s41597-019-0300-6](https://doi.org/10.1038/s41597-019-0300-6) (BasinATLAS)
+- One Earth, Bioregions framework (ecoregions and realms): [https://www.oneearth.org/bioregions/](https://www.oneearth.org/bioregions/)
+- Glottolog (language families, by way of D-PLACE): [https://glottolog.org](https://glottolog.org)
+
+**Literature**
+
+- Botero, C. A., Gardner, B., Kirby, K. R., Bulbulia, J., Gavin, M. C., & Gray, R. D. (2014). The ecology of religious beliefs. *Proceedings of the National Academy of Sciences* 111(47): 16784–16789. [https://doi.org/10.1073/pnas.1408701111](https://doi.org/10.1073/pnas.1408701111) <span class="ph-inline">citation to check</span>
