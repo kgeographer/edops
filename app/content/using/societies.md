@@ -43,17 +43,17 @@ EDOPS signature data was pulled for each society's containing Level 08 drainage 
 
 ## What it suggests, and what it can't
 
-**What the data fits.** The subsistence results behave as expected: fishing in cooler, wetter basins, pastoralism in warmer, drier ones. That says less about subsistence than about the instrument: basin values joined to D-PLACE locations reproduce relationships that are already well known. The high gods scan is the more interesting result. Societies coded "Active, supporting morality" are found more often in arid and seasonal settings than the other values are. Botero et al. (2014), working with the same Ethnographic Atlas data, found belief in moralizing high gods more common in harsher, less productive environments. The scan here is consistent with that finding, but it is not a test of it.
+**What the data shows.** The subsistence results show the correspondences one would expect: fishing in cooler, wetter basins, pastoralism in warmer, drier ones. Their appearance is a check that basin values joined to D-PLACE locations behave as they should. The high gods scan shows a correspondence that was not predicted: societies coded "Active, supporting morality" are found more often in arid and seasonal settings than societies holding the other values. Botero et al. (2014), working with the same Ethnographic Atlas data, found belief in moralizing high gods more common in harsher, less productive environments.
 
-**What it doesn't settle.**
+**Reading it with the data's limits in mind.**
 
-- The two traits are related to each other. Pastoralism is common in dry regions, and Botero et al. also found moralizing high gods associated with animal husbandry. So when societies with such beliefs turn up in dry settings, that may reflect how they live rather than the environment itself. Nothing on this page can tell the two apart.
-- The dates don't match. D-PLACE describes societies as ethnographers recorded them, mostly between 1850 and 1940. The basin values describe recent conditions (climate averages, present-day land cover), not the environments those societies knew.
-- The sample is uneven. D-PLACE has many societies in wet tropical mountains (21.6% of societies, against 5.9% of basins) and few in cold or very dry places (hyperarid desert has about a tenth of its share). Any result about dry settings rests on relatively few societies.
-- Not every society is covered. 87% of the 1,291 Ethnographic Atlas societies are joined to a basin; most of the rest are on islands or coasts. And each value describes a basin of about 708 sq km, not a society's exact location.
-- The language filter and the Isolates ranking show where shared descent or nearness might explain a pattern. They don't remove those explanations; they make them visible.
+- Traits are not necessarily independent of one another. A correspondence seen for one trait may be shared with another characteristic of the same societies, such as how they make a living; the demonstrator shows one trait at a time.
+- D-PLACE describes societies as ethnographers recorded them, mostly between 1850 and 1940; the basin values describe recent conditions.
+- D-PLACE has many societies in wet tropical mountains (21.6% of societies, against 5.9% of basins) and relatively few in cold or very dry places, so correspondences in those settings rest on fewer cases.
+- 87% of the 1,291 Ethnographic Atlas societies are joined to a basin, most of the rest being on islands or coasts; each value describes a basin of about 708 sq km.
+- The language filter and the Isolates ranking show where shared descent or proximity may account for a pattern.
 
-These are pilot explorations. The demonstrator draws no conclusions; it shows what can be looked at when environmental data and cultural data are put side by side.
+These are pilot explorations: the demonstrator exposes correspondences for a reader to examine, and draws no conclusions of its own.
 
 ## Try it
 
