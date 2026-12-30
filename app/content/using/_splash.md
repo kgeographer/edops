@@ -12,6 +12,8 @@ Do the pre-colonial African regions proposed by Lovejoy et al. reflect environme
 
 Environmental factors in the movement of Pueblo peoples from the Mesa Verde region to the Rio Grande in the late 13th century, with Chaco's 12th-century decline as an earlier episode.
 
+![Pueblo basins](/static/images/using/pueblo.png)
+
 ## Northern Song Expansion
 
 The environmental character of the territory the Northern Song gained between 962 and 980 CE.
