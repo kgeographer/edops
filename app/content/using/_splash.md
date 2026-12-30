@@ -1,4 +1,4 @@
-EDOPS is a data instrument that returns present and past environmental values for any terrestrial place, drawn from global and regional datasets. The data can be explored through features on this site, and retrieved through the <a href="#" data-bs-toggle="modal" data-bs-target="#api-guide-modal">API</a> for research and for analytical tools built elsewhere. These worked examples show a few ways it has been put to use so far. They are not finished research, but are meant to show potential uses.
+EDOPS is a data instrument that returns present and past environmental values for any terrestrial place, drawn from global and regional datasets. The data can be explored through features on this site, and retrieved through the <a href="#" data-bs-toggle="modal" data-bs-target="#api-guide-modal">API</a> for research and for analytical tools built elsewhere. These are a few ways EDOPS has been put to use so far: two demonstrator applets, two worked examples, and one integration with another platform. They are not finished research, but are meant to show potential uses.
 
 ## Societies and Environment
 
