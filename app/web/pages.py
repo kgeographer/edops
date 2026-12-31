@@ -108,39 +108,47 @@ DEMO_DIR = Path(__file__).resolve().parents[1] / "content" / "demonstrators"
 DEMO_PAGES = {"societies": "Societies", "africa": "African Regions"}
 
 
-FIGURE_RE = re.compile(r"^( *)\{figure\s+(\d+)\s*:?\s*([^}]*)\}[ \t]*$", re.M)
+FIGURE_RE = re.compile(r"^( *)\{figure\s+(\d+)(\s+right)?\s*:?\s*([^}]*)\}[ \t]*$", re.M)
 NESTED_ITEM_RE = re.compile(r"^ {2,3}(?=(?:[-*+]|\d+\.)\s)", re.M)
 USING_IMG_DIR = Path(__file__).resolve().parents[1] / "static" / "images" / "using"
 
 
 def _figure(slug: str, m: re.Match) -> str:
-    """'{figure NN: label}': the image {slug}_figNN.jpg, linked to itself, if it exists; otherwise a placeholder box."""
-    pad, num, label = m.group(1), m.group(2), m.group(3).strip()
+    """'{figure NN: label}': the image {slug}_figNN.jpg, linked to itself, if it exists; otherwise a placeholder box.
+    '{figure NN right: label}' floats a small image right; put the line directly above a paragraph's text."""
+    pad, num, right, label = m.group(1), m.group(2), m.group(3), m.group(4).strip()
     pad = "    " if pad else ""  # indented: stays inside the list item above
     name = f"{slug}_fig{num}.jpg"
     if (USING_IMG_DIR / name).exists():
         src = f"/static/images/using/{name}"
+        if right:
+            return f'{pad}<a class="use-float" href="{src}"><img src="{src}" alt="{label}"></a>'
         return f"{pad}[![{label}]({src})]({src})"
     return f'{pad}<div class="use-img">figure {num}{": " + label if label else ""}</div>'
 
 
-FIGURES_RE = re.compile(r"^\{figures\s+([^:}]+):?\s*([^}]*)\}[ \t]*$", re.M)
+FIGURES_RE = re.compile(r"^( *)\{figures\s+([^}]*)\}[ \t]*$", re.M)
 
 
 def _figures(slug: str, m: re.Match) -> str:
-    """'{figures 02a=Profile 02b=Signature: label}': a row of small images, each captioned and linked to itself."""
-    label, cells = m.group(2).strip(), []
-    for item in m.group(1).split():
+    """'{figures 02a=Profile 02b=The signature: label}': a row of small images, each captioned and linked to itself.
+    Captions may hold spaces and colons; the label is the text after the last colon."""
+    pad = "    " if m.group(1) else ""
+    body, _, label = m.group(2).rpartition(":")
+    if not body:
+        body, label = label, ""
+    label, cells = label.strip(), []
+    for item in re.split(r"\s+(?=\d+[a-z]?=)", body.strip()):
         num, _, cap = item.partition("=")
+        num, cap = num.strip(), cap.strip()
         name = f"{slug}_fig{num}.jpg"
-        cap = cap.replace("_", " ")
         if (USING_IMG_DIR / name).exists():
             src = f"/static/images/using/{name}"
             body = f'<a href="{src}"><img src="{src}" alt="{cap or label}"></a>'
         else:
             body = f'<div class="use-img">figure {num}</div>'
         cells.append(f"<figure>{body}<figcaption>{cap}</figcaption></figure>")
-    return f'<div class="use-figrow" title="{label}">{"".join(cells)}</div>'
+    return f'{pad}<div class="use-figrow" title="{label}">{"".join(cells)}</div>'
 
 
 def _page_markdown(text: str, slug: str) -> str:
