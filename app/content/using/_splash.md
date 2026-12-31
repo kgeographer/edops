@@ -10,6 +10,8 @@ How far do environmental variables correspond with two cultural traits recorded 
 
 Do the pre-colonial African regions proposed by Lovejoy et al. reflect environmental differences, and how do they relate to cultural traits of the societies within them?
 
+![African Regions map](/static/images/using/africa_tile.jpg)
+
 ## Pueblo Migration
 
 Environmental factors in the movement of Pueblo peoples from the Mesa Verde region to the Rio Grande in the late 13th century, with Chaco's 12th-century decline as an earlier episode.
@@ -23,3 +25,5 @@ The environmental character of the territory the Northern Song gained between 96
 ## World Historical Gazetteer
 
 WHG's place pages draw on two EDOPS API endpoints: environmental values for charts, and a prose profile of each place's setting. Live in WHG's beta; public in a future release.
+
+![WHG Environment window, Charts tab](/static/images/using/whg_tile.jpg)
