@@ -73,4 +73,4 @@ The [Societies demonstrator](/demonstrators/societies) takes the same D-PLACE tr
 
 **Literature**
 
-- Lovejoy, H. B., Lovejoy, P. E., Hawthorne, W., Alpers, E. A., Candido, M., Hopper, M. S., Lydon, G., Kriger, C., & Thornton, J. (2021). Defining regions of pre-colonial Africa: A controlled vocabulary for linking open-source data for digital history projects. *History in Africa* 48: 9–34. [https://doi.org/10.1017/hia.2020.17](https://doi.org/10.1017/hia.2020.17)
+- Lovejoy, H. B., Lovejoy, P. E., Hawthorne, W., Alpers, E. A., Candido, M., Hopper, M. S., Lydon, G., Kriger, C. E., & Thornton, J. (2021). Defining regions of pre-colonial Africa: A controlled vocabulary for linking open-source data in digital history projects. *History in Africa* 48: 9–34. [https://doi.org/10.1017/hia.2020.17](https://doi.org/10.1017/hia.2020.17)
