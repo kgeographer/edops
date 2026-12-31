@@ -1,10 +1,10 @@
-"""Using EDOPS, WHG page, figure 02: how POST /api/profile treats several points for one place (Khartoum, Level 8).
+"""Using EDOPS, WHG page, figure 03: how POST /api/profile treats several points for one place (Khartoum, Level 8).
 
 Asks the running app for the locus result (medoid, points used and set aside, other basins and their relation), so the
 figure shows what the endpoint does; draws basins and rivers from the database. Redraws the WO-05 Khartoum map for the page.
 
 Usage: python -m scripts.edop.using.make_whg_locus_figure [--base http://localhost:8000]
-Writes app/static/images/using/whg_fig02.jpg
+Writes app/static/images/using/whg_fig03.jpg
 """
 import argparse
 import io
@@ -26,7 +26,7 @@ from scripts.shared.db_utils import db_connect
 
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURE = ROOT / 'docs/edop/_v1/whgmodal/whgm_wo05_loci_fixture.json'
-OUT = ROOT / 'app/static/images/using/whg_fig02.jpg'
+OUT = ROOT / 'app/static/images/using/whg_fig03.jpg'
 RELATION_WORDS = {'dn1': 'this basin drains into it', 'dnN': "this basin's water reaches it through others",
                   'up1': 'it drains into this basin', 'upN': "its water reaches this basin through others",
                   'same': "its water meets this basin's farther downstream",

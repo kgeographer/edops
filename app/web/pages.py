@@ -124,10 +124,30 @@ def _figure(slug: str, m: re.Match) -> str:
     return f'{pad}<div class="use-img">figure {num}{": " + label if label else ""}</div>'
 
 
+FIGURES_RE = re.compile(r"^\{figures\s+([^:}]+):?\s*([^}]*)\}[ \t]*$", re.M)
+
+
+def _figures(slug: str, m: re.Match) -> str:
+    """'{figures 02a=Profile 02b=Signature: label}': a row of small images, each captioned and linked to itself."""
+    label, cells = m.group(2).strip(), []
+    for item in m.group(1).split():
+        num, _, cap = item.partition("=")
+        name = f"{slug}_fig{num}.jpg"
+        cap = cap.replace("_", " ")
+        if (USING_IMG_DIR / name).exists():
+            src = f"/static/images/using/{name}"
+            body = f'<a href="{src}"><img src="{src}" alt="{cap or label}"></a>'
+        else:
+            body = f'<div class="use-img">figure {num}</div>'
+        cells.append(f"<figure>{body}<figcaption>{cap}</figcaption></figure>")
+    return f'<div class="use-figrow" title="{label}">{"".join(cells)}</div>'
+
+
 def _page_markdown(text: str, slug: str) -> str:
     """A Using page's markdown as HTML: a '{figure NN: label}' line becomes its image or a placeholder box, and a list
     item indented two or three spaces nests under the item above (Python-Markdown itself wants four)."""
     import markdown
+    text = FIGURES_RE.sub(lambda m: _figures(slug, m), text)
     text = FIGURE_RE.sub(lambda m: _figure(slug, m), text)
     text = NESTED_ITEM_RE.sub("    ", text)
     return EXTERNAL_LINK_RE.sub(r'<a target="_blank" rel="noopener" href="\1"', markdown.markdown(text))

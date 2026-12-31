@@ -4,9 +4,11 @@
 
 [World Historical Gazetteer](https://whgazetteer.org) (WHG) is an open gazetteer of historical places, linking place records contributed by many research projects into a single index. For years its place pages said little about a place's physical setting beyond the name of its ecoregion, a recurring topic between the project's principal investigator and its developers. A better environmental description for those pages was one of two motivations for building EDOPS; the other was a rigorous instrument for research on culture and environment.
 
-EDOPS has had a public signature endpoint (`/api/signature`) since its inception; its parameters and payloads have been refined as the core signature itself has grown. The prose description WHG needed is delivered by a second endpoint, the profile (`/api/profile`): an account a general reader can follow, for any place in the gazetteer, returned quickly enough to sit on a page. The two are now used in tandem in a private beta of WHG's version 4, where a place page draws charts from the signature's values and shows the profile as text. <span class="ph-inline">Stephen to confirm: v4 beta</span>
+EDOPS has had a public signature endpoint (`/api/signature`) since its inception; its parameters and payloads have been refined as the core signature itself has grown. The prose description WHG needed is delivered by a second endpoint, the profile (`/api/profile`): an account a general reader can follow, for any place in the gazetteer, returned quickly enough to sit on a page. The two are now used in tandem in the v4 beta of the WHG Atlas, a new lens on WHG's gazetteer data within the WHG site, where a place page shows the profile as text and draws charts from the signature's values.
 
-{figure 01: A WHG place page with EDOPS charts and profile (pending WHG's permission)}
+{figure 01: A WHG place page with EDOPS profile and charts}
+
+{figures 02a=Profile 02b=Signature 02c=Charts: The Environment window's three tabs}
 
 ## Two endpoints, one source
 
@@ -25,7 +27,7 @@ The profile endpoint answers in two ways.
 
 Both accept a level (6 or 8). WHG calls Level 8, the finer of the two, and sends no place name, so its profiles read "This place sits at…". The handling of missing names and multiple points was designed for WHG's records; single points with names work just as well.
 
-{figure 02: The points of one WHG place, the medoid, and the basins named (diagram)}
+{figure 03: The points of one WHG place, the medoid, and the basins named (diagram)}
 
 ## Things to keep in mind
 
