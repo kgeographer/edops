@@ -64,7 +64,7 @@ All maps share one extent and zoom, with the aridity index painted on each basin
    | Northern Han (970s) | 50 | 0.49 | 468 |
    | Northern Song, 980 | 2,848 | 1.02 | 1,119 |
 
-   *Area-weighted means of EDOPS Level 8 basin values (BasinATLAS) over each territory, for basins with data. The aridity index is precipitation divided by potential evapotranspiration: 1.0 means they balance; lower is drier. Values shown in the Dashboard may differ slightly.* <span class="ph-inline">CC to confirm values and wording against the Dashboard</span>
+   *Area-weighted means of EDOPS Level 8 basin values (BasinATLAS) over each territory, for basins with data. The aridity index is precipitation divided by potential evapotranspiration: 1.0 means they balance; lower is drier. The Dashboard shows these variables as percentile ranks against all basins worldwide; the table gives the values themselves, for comparing the territories with one another.*
 
 6. **The climate at the time.** The aridity maps describe present-day conditions: how wet each basin is now, compared with other places. They say nothing about whether the 960s and 970s were unusually wet or dry. For that, EDOPS draws on the Last Millennium Reanalysis (LMR), which gives temperature, precipitation and drought as departures from their long-term averages, year by year, in cells of about 2° (some 200 km). In the Dashboard this is the territory's Band T, here for 960 to 980. The two answer different questions: the maps show where the state reached, and LMR shows whether the climate of those years stood out.
 
